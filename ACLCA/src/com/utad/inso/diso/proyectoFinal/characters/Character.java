@@ -21,7 +21,7 @@ public abstract class Character {
 	protected Action action; //state
 	protected CharacterState currentState;
 	
-	public Character(String name, int maxHp, float dmg, float def, float agility, Weapon weapon, Action action, CharacterState currentState, int dodgeChance) {
+	public Character(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon, Action action, CharacterState currentState) {
 		this.name = name;
 		this.maxHp = maxHp;
 		this.currentHp = maxHp;
@@ -34,8 +34,8 @@ public abstract class Character {
 		this.dodgeChance = dodgeChance;
 	}
 	
-	public Character(String name, int maxHp, float dmg, float def, float agility, Weapon weapon, Action action, int dodgeChance) {
-		this(name, maxHp, dmg, def, agility, weapon, action, new NormalState(), dodgeChance);
+	public Character(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon, Action action) {
+		this(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, new NormalState());
 	}
 	
 	/*
@@ -63,6 +63,18 @@ public abstract class Character {
 	
 	public float getDef() {
 		return this.def;
+	}
+	
+	public Weapon getWeapon() {
+		return this.weapon;
+	}
+	
+	public String getName() {
+		return this.name;
+	}
+	
+	public int getDodgeChance() {
+		return this.dodgeChance;
 	}
 	
 

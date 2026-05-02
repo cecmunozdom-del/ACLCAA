@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.characters.enemies.bodyparts;
+package com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
@@ -7,10 +7,12 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public abstract class BodyPart extends Enemy{
 
-	public BodyPart(String name, int maxHp, float dmg, float def, float agility, Weapon weapon, Action action,
+	public BodyPart(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon, Action action,
 			CharacterState currentState) {
-		super(name, maxHp, dmg, def, agility, weapon, action, currentState);
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState);
 		// TODO Auto-generated constructor stub
 	}
+	
+	
 
 }
