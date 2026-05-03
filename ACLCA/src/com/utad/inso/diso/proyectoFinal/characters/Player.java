@@ -6,7 +6,7 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
 
 public class Player extends Character {
 
-	//protected Level level;
+	//protected Level level; TODO: parafernalia de los niveles (state)
 	protected Action action;
 	protected Inventory inventory;
 	
