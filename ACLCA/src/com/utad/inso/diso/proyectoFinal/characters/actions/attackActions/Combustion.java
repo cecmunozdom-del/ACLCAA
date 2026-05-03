@@ -1,5 +1,7 @@
 package com.utad.inso.diso.proyectoFinal.characters.actions.attackActions;
+
 import com.utad.inso.diso.proyectoFinal.characters.Character;
+
 public class Combustion extends AttackDecorator{
 
 	public Combustion(AttackAction base, float dmg) {
@@ -9,7 +11,7 @@ public class Combustion extends AttackDecorator{
 	
 	public void execute(Character you, Character other) {
 		// TODO Auto-generated method stub
-		other.takeDmg(dmg);
+		
 	}
 	
 	public AttackAction getBase() {

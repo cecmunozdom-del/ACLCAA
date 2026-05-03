@@ -13,6 +13,7 @@ public class BaseEnemy extends Enemy{
 	protected ArrayList<BodyPart> essentialBP;
 	protected ArrayList<BodyPart> miscBP;
 	protected ArrayList<BodyPart> balanceBP;
+
 	
 	public BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
 			Weapon weapon, Action action, CharacterState currentState,
@@ -25,7 +26,11 @@ public class BaseEnemy extends Enemy{
 		// TODO Auto-generated constructor stub
 	}
 	
-	public void turn(int turnCounter) {
+	public void turn(int turnCounter, Character other) {
+		
+		action = new Guard();
+		
+		action.execute(this, null);
 		
 	}
 
