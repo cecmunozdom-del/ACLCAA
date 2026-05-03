@@ -1,0 +1,36 @@
+package com.utad.inso.diso.proyectoFinal.characters.weapons;
+
+import java.util.*;
+import com.utad.inso.diso.proyectoFinal.characters.Character;
+
+public abstract class Weapon {
+	
+	protected float dmg;
+	protected int hitRate;
+	
+	public Weapon(float dmg, int hitRate){
+		this.dmg = dmg;
+		this.hitRate = hitRate;
+	}
+	public void attack(Character you, Character other) {
+		Random random = new Random();
+		
+		if(random.nextInt(100) > hitRate) {
+			//TODO obseervable???
+			System.out.println(you.getName() + " ha fallado el ataque...");
+			return;
+		}
+
+		if (random.nextInt(100) < other.getDodgeChance()) {
+			System.out.println("¡¡¡" + other.getName() + " ha esquivado el ataque!!!");
+			return;	
+		}
+		other.takeDmg(dmg / other.getDef());
+		
+		
+		
+		//if(random.nextInt(100) < dodgeChance) {
+			//takeDmg(actualDmg)
+	}
+
+}
