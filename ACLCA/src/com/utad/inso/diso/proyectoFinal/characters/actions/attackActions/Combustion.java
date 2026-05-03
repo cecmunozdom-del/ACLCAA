@@ -1,6 +1,6 @@
 package com.utad.inso.diso.proyectoFinal.characters.actions.attackActions;
 
-import com.utad.inso.diso.proyectoFinal.characters.Character;
+import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 
 public class Combustion extends AttackDecorator{
 

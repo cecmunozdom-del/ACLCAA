@@ -1,7 +1,8 @@
 package com.utad.inso.diso.proyectoFinal.characters.weapons;
 
 import java.util.*;
-import com.utad.inso.diso.proyectoFinal.characters.Character;
+
+import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 
 public abstract class Weapon {
 	

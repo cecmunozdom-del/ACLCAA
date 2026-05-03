@@ -1,6 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.characters;
-
-import java.util.*;
+package com.utad.inso.diso.proyectoFinal.characters.character;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
@@ -61,21 +59,42 @@ public abstract class Character {
 		if(this.currentHp <= 0) currentState = new DeadState();
 	}
 	
+	
+	//GETTERS
+	public String getName() {
+		return this.name;
+	}
+	
+	public int getMaxHp() {
+		return this.maxHp;
+	}
+	
+	public float getCurrentHP() {
+		return this.currentHp;
+	}
+	
+	public float getDmg() {
+		return this.dmg;
+	}
+	
 	public float getDef() {
 		return this.def;
 	}
 	
-	public Weapon getWeapon() {
-		return this.weapon;
-	}
-	
-	public String getName() {
-		return this.name;
+	public float getAgility() {
+		return this.agility;
 	}
 	
 	public int getDodgeChance() {
 		return this.dodgeChance;
 	}
-	
 
+	public Weapon getWeapon() {
+		return this.weapon;
+	}
+	
+	public Action getAction() {
+		return this.action;
+	}
+	
 }

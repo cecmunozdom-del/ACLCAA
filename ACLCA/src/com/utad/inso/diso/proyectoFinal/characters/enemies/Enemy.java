@@ -2,8 +2,8 @@ package com.utad.inso.diso.proyectoFinal.characters.enemies;
 
 import java.util.*;
 
-import com.utad.inso.diso.proyectoFinal.characters.Character;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
+import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 

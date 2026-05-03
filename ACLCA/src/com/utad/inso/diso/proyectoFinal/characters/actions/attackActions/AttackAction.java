@@ -1,7 +1,7 @@
 package com.utad.inso.diso.proyectoFinal.characters.actions.attackActions;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
-import com.utad.inso.diso.proyectoFinal.characters.Character;
+import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 
 public abstract class AttackAction implements Action{
 
