@@ -5,7 +5,6 @@ import java.util.*;
 import com.utad.inso.diso.proyectoFinal.characters.Character;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
-import com.utad.inso.diso.proyectoFinal.characters.enemies.bodyparts.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public abstract class Enemy extends Character{
