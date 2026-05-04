@@ -35,9 +35,13 @@ public class PlayerBase extends Player {
 		
 		//si elige opción ITEM:
 		inventory.showInventory();
+		
+		//se "resta el turno" (efectos de las pociones)
+		//if(other.instanceof(Player)) other.tickDecorator(); TODO: corregir esto porque necesitaría que fuera player
+		
 	}
 	
-	public Player tick() {
+	public Player tickDecorator() {
 		return this; //se devuelve él mismo (base)
 	}
 	

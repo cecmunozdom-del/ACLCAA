@@ -8,7 +8,7 @@ public abstract class Potion extends PlayerDecorator {
 	public static final String TYPE = "Using potion";
 	
 	public Potion(Player player) {
-		super(player); //TODO: corregir esta wea
+		super(player);
 		this.isPermanent = false;
 		// TODO Auto-generated constructor stub
 	}

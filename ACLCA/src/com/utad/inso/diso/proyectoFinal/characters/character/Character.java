@@ -1,6 +1,5 @@
 package com.utad.inso.diso.proyectoFinal.characters.character;
 
-import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 

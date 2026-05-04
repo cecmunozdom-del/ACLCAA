@@ -22,10 +22,10 @@ public abstract class PlayerDecorator extends Player {
 	
 	
 	@Override
-	public Player tick() {
+	public Player tickDecorator() {
 		
 	    //recursivamente va entrando en cada decoración
-	    player = player.tick();
+	    player = player.tickDecorator();
 	
 	    if (isPermanent) {
 	        return this;

@@ -15,6 +15,6 @@ public class DefencePotion extends Potion {
 
 	@Override
     public float getDef() {
-        return player.getDef() + 5;
+        return player.getDef() + EFFECT;
     }
 }
