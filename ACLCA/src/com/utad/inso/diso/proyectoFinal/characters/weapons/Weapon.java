@@ -27,11 +27,13 @@ public abstract class Weapon {
 			return;	
 		}
 		other.takeDmg(dmg / other.getDef());
-		
-		
-		
 		//if(random.nextInt(100) < dodgeChance) {
 			//takeDmg(actualDmg)
 	}
+	
+	public String WeaponString() {
+		return " con "; //Poner el principio en Armas para que quede cómo "X ha atacado a Y con ARMA" 
+	}
+	
 
 }
