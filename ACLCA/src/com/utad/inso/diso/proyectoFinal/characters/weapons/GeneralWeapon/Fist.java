@@ -1,0 +1,14 @@
+package com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon;
+
+import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
+
+public class Fist extends Weapon{
+
+	public Fist(float dmg, int hitRate) {
+		super(dmg, hitRate);
+	}
+	
+	public String WeaponString(){
+		return super.WeaponString()+" los puños";
+	}
+}
