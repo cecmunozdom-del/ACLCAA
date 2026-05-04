@@ -1,18 +1,21 @@
 package com.utad.inso.diso.proyectoFinal.characters.inventory.potions;
 
-import com.utad.inso.diso.proyectoFinal.characters.character.Character;
+import com.utad.inso.diso.proyectoFinal.characters.actions.Action;
+import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
 
 public class StrengthPotion extends Potion {
 
 	
-	public StrengthPotion(Character character, String description) {
-		super(character, "Poción de fuerza: ataque +10");
+
+	public StrengthPotion(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
+			Action action) {
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action);
 		// TODO Auto-generated constructor stub
 	}
 
 	@Override
     public float getDmg() {
-        return character.getDmg() + 10;
+        return player.getDmg() + 10;
     }
 
 }

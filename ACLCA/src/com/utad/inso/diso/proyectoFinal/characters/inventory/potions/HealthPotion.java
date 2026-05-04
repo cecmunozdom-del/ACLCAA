@@ -1,16 +1,18 @@
 package com.utad.inso.diso.proyectoFinal.characters.inventory.potions;
 
-import com.utad.inso.diso.proyectoFinal.characters.character.Character;
+import com.utad.inso.diso.proyectoFinal.characters.actions.Action;
+import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
 
 public class HealthPotion extends Potion {
 
-	public HealthPotion(Character character, String description) {
-		super(character, "Pocion curativa: +5 de HP");
+	public HealthPotion(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
+			Action action) {
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action);
 		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public float getCurrentHP() {
-		return character.getCurrentHP() + 15;
+		return player.getCurrentHP() + 15;
 	}
 }
