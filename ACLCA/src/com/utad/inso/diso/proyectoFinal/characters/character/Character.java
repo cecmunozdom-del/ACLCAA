@@ -97,4 +97,11 @@ public abstract class Character {
 		return this.action;
 	}
 	
+	public CharacterState getState() {
+		return this.currentState;
+	}
+	public void setState(CharacterState state) {
+		this.currentState = state;
+	}
+	
 }
