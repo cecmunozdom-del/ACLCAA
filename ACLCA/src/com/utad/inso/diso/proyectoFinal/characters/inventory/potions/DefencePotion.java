@@ -2,11 +2,14 @@ package com.utad.inso.diso.proyectoFinal.characters.inventory.potions;
 
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
-
 public class DefencePotion extends Potion {
 
-	public DefencePotion(Player player, String description) {
-		super(player, description);
+	public static final int EFFECT = 5;
+	public static final String DESCRIPTION = TYPE + ": defence +" + EFFECT;
+	
+	public DefencePotion(Player player) {
+		super(player);
+		this.isPermanent = false;
 		// TODO Auto-generated constructor stub
 	}
 

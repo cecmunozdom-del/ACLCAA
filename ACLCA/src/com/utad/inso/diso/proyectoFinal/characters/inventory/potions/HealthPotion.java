@@ -3,9 +3,13 @@ package com.utad.inso.diso.proyectoFinal.characters.inventory.potions;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
 public class HealthPotion extends Potion {
+	
+	public static final int EFFECT = 5;
+	public static final String DESCRIPTION = TYPE + ": HP +" + EFFECT;
 
-	public HealthPotion(Player player, String description) {
-		super(player, description);
+	public HealthPotion(Player player) {
+		super(player);
+		this.isPermanent = true;
 		// TODO Auto-generated constructor stub
 	}
 
@@ -13,4 +17,6 @@ public class HealthPotion extends Potion {
 	public float getCurrentHP() {
 		return player.getCurrentHP() + 15;
 	}
+	
+	
 }

@@ -3,9 +3,13 @@ package com.utad.inso.diso.proyectoFinal.characters.inventory.potions;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
 public class StrengthPotion extends Potion {
-
-	public StrengthPotion(Player player, String description) {
-		super(player, description);
+	
+	public static final int EFFECT = 5;
+	public static final String DESCRIPTION = TYPE + ": attack +" + EFFECT;
+	
+	public StrengthPotion(Player player) {
+		super(player);
+		this.isPermanent = false;
 		// TODO Auto-generated constructor stub
 	}
 

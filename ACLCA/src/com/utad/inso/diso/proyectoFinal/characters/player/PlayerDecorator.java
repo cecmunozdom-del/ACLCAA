@@ -1,13 +1,82 @@
 package com.utad.inso.diso.proyectoFinal.characters.player;
 
+import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
+
 public abstract class PlayerDecorator extends Player {
 	
 	protected Player player;
+	
+	public static final int EFFECT = 0; //entero que define el número de efecto (5 de daño, 10 de vida)
+	public static final String TYPE = ""; //tipo de buff (poción, arma, escudo)
+	public static final String DESCRIPTION = ""; //descripción del buff
+	
+	protected int effectTurnsDuration = 0;
+	protected boolean isPermanent = false;
 
 	public PlayerDecorator(Player player) {
-        super(player.getName(),  player.getMaxHp(), player.getDmg(), player.getDef(), player.getAgility(),
+        super(player.getName(),  player.getMaxHp(), player.getDmg(), 
+        		player.getDef(), player.getAgility(),
         		player.getDodgeChance(), player.getWeapon());
         this.player = player;
     }
+	
+	
+	@Override
+	public Player tick() {
+		
+	    //recursivamente va entrando en cada decoración
+	    player = player.tick();
+	
+	    if (isPermanent) {
+	        return this;
+	    }
+	
+	    //quita un turno, y si no quedan, se elimina el decorator
+	    effectTurnsDuration--;
+	    
+	    if (effectTurnsDuration <= 0) {
+	        return player;
+	    }
+	
+	    return this;
+	}
+	
+	
+	@Override
+    public String getName() {
+        return player.getName();
+    }
+
+    @Override
+    public int getMaxHp() {
+        return player.getMaxHp();
+    }
+
+    @Override
+    public float getDmg() {
+        return player.getDmg();
+    }
+
+    @Override
+    public float getDef() {
+        return player.getDef();
+    }
+
+    @Override
+    public float getAgility() {
+        return player.getAgility();
+    }
+
+    @Override
+    public int getDodgeChance() {
+        return player.getDodgeChance();
+    }
+
+    @Override
+    public Weapon getWeapon() {
+        return player.getWeapon();
+    }
+    
+    
 
 }
