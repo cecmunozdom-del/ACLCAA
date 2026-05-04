@@ -12,9 +12,8 @@ public abstract class Player extends Character {
 	protected Inventory inventory;
 	
 	
-	public Player(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-			Action action) {
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action);
+	public Player(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon) {
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon);
 		// TODO Auto-generated constructor stub
 	}
 	
