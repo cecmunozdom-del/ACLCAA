@@ -6,7 +6,11 @@ public class BleedingState implements CharacterState {
 
 	@Override
 	public void handle(CharacterState state, Character affected) {
-			affected.takeDmg(affected.getMaxHp()*0.2f);		
+			affected.setState(state);	
+	}
+	
+	public void applyState(Character affected) {
+		affected.takeDmg(affected.getMaxHp()*0.2f);		
 	}
 
 }
