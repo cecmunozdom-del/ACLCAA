@@ -11,4 +11,10 @@ public class AttackBase extends AttackAction{
 		
 	}
 
+	@Override
+	public void printSkill(int posicion) {
+		// TODO Auto-generated method stub
+			System.out.println(posicion + ". Ataque Base" );
+	}
+
 }

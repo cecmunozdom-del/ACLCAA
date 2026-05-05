@@ -11,11 +11,16 @@ public class Combustion extends AttackDecorator{
 	
 	public void execute(Character you, Character other) {
 		// TODO Auto-generated method stub
-		
 	}
 	
 	public AttackAction getBase() {
 		return this.base;
+	}
+	
+	public void printSkill(int posicion) {
+		System.out.println(posicion + ". Combustion");
+		posicion++;
+		base.printSkill(posicion);
 	}
 
 }

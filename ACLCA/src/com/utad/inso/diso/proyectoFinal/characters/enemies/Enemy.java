@@ -26,6 +26,8 @@ public abstract class Enemy extends Character{
 		}
 	}
 	*/
-	
+	public CombatAction getCombatAction() {
+		return this.action;
+	}
 	
 }
