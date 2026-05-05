@@ -4,7 +4,7 @@ import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
 public class HealthPotion extends Potion {
 	
-	public static final int EFFECT = 5;
+	public static final int EFFECT = 15;
 	public static final String DESCRIPTION = TYPE + ": HP +" + EFFECT;
 
 	public HealthPotion(Player player) {
@@ -15,7 +15,7 @@ public class HealthPotion extends Potion {
 
 	@Override
 	public float getCurrentHP() {
-		return player.getCurrentHP() + 15;
+		return player.getCurrentHP() + EFFECT;
 	}
 	
 	

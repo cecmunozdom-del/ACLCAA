@@ -4,7 +4,7 @@ import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
 public class StrengthPotion extends Potion {
 	
-	public static final int EFFECT = 5;
+	public static final int EFFECT = 10;
 	public static final String DESCRIPTION = TYPE + ": attack +" + EFFECT;
 	
 	public StrengthPotion(Player player) {
@@ -15,7 +15,7 @@ public class StrengthPotion extends Potion {
 
 	@Override
     public float getDmg() {
-        return player.getDmg() + 10;
+        return player.getDmg() + EFFECT;
     }
 
 }
