@@ -16,16 +16,13 @@ public class PlayerBase extends Player {
 		// TODO Auto-generated constructor stub
 	}
 	
+	public Player tickDecorator() {
+		return this; //se devuelve él mismo (base)
+	}
 	
-	/*TODO:
-	 *  Lógica inventario
-	 *  Lógica turnos
-	 *  podrían ir aquí, esto es común a todos los players
-	 */
-	
-	
-	
-	public void turn(Character other) {
+	public void playerTurn() {
+		
+		//LÓGICA DE TURNO PLAYER:
 		
 		//menu();
 		
@@ -39,11 +36,7 @@ public class PlayerBase extends Player {
 		//se "resta el turno" (efectos de las pociones)
 		//if(other.instanceof(Player)) other.tickDecorator(); TODO: corregir esto porque necesitaría que fuera player
 		
+		
 	}
-	
-	public Player tickDecorator() {
-		return this; //se devuelve él mismo (base)
-	}
-	
 	
 }
