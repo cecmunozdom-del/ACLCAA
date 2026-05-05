@@ -1,6 +1,5 @@
 package com.utad.inso.diso.proyectoFinal.characters.character;
 
-import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
@@ -16,10 +15,9 @@ public abstract class Character {
 	protected int dodgeChance;
 	
 	protected Weapon weapon; 
-	protected Action action; //state
 	protected CharacterState currentState;
 	
-	public Character(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon, Action action, CharacterState currentState) {
+	public Character(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon, CharacterState currentState) {
 		this.name = name;
 		this.maxHp = maxHp;
 		this.currentHp = maxHp;
@@ -27,13 +25,12 @@ public abstract class Character {
 		this.def = def;
 		this.agility = agility;
 		this.weapon = weapon;
-		this.action = action;
 		this.currentState = currentState;
 		this.dodgeChance = dodgeChance;
 	}
 	
-	public Character(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon, Action action) {
-		this(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, new NormalState());
+	public Character(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon) {
+		this(name, maxHp, dmg, def, agility, dodgeChance, weapon, new NormalState());
 	}
 	
 	/*

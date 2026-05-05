@@ -1,16 +1,22 @@
 package com.utad.inso.diso.proyectoFinal.characters.inventory.potions;
 
-import com.utad.inso.diso.proyectoFinal.characters.character.Character;
+import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
 public class HealthPotion extends Potion {
+	
+	public static final int EFFECT = 15;
+	public static final String DESCRIPTION = TYPE + ": HP +" + EFFECT;
 
-	public HealthPotion(Character character, String description) {
-		super(character, "Pocion curativa: +5 de HP");
+	public HealthPotion(Player player) {
+		super(player);
+		this.isPermanent = true;
 		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public float getCurrentHP() {
-		return character.getCurrentHP() + 15;
+		return player.getCurrentHP() + EFFECT;
 	}
+	
+	
 }

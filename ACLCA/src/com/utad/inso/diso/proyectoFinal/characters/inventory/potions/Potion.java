@@ -1,21 +1,16 @@
 package com.utad.inso.diso.proyectoFinal.characters.inventory.potions;
 
-import com.utad.inso.diso.proyectoFinal.characters.character.Character;
-import com.utad.inso.diso.proyectoFinal.characters.character.CharacterDecorator;
+import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
-public abstract class Potion extends CharacterDecorator {
 
-	private String description;
+public abstract class Potion extends PlayerDecorator {
+		
+	public static final String TYPE = "Using potion";
 	
-	public Potion(Character character, String description) {
-		super(character);
-		this.description = description;
+	public Potion(Player player) {
+		super(player);
+		this.isPermanent = false;
 		// TODO Auto-generated constructor stub
 	}
-	
-	@Override
-    public String toString() {
-        return this.description;
-    }
-	
+
 }

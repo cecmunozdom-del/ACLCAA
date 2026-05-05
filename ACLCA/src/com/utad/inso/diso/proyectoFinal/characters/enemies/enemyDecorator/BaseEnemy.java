@@ -13,26 +13,29 @@ public class BaseEnemy extends Enemy{
 	protected ArrayList<BodyPart> essentialBP;
 	protected ArrayList<BodyPart> miscBP;
 	protected ArrayList<BodyPart> balanceBP;
+	protected String descripction;
 
 	
 	public BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
-			Weapon weapon, Action action, CharacterState currentState,
-			ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP) 
+			Weapon weapon, CombatAction action, CharacterState currentState,
+			ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) 
 	{
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState);
 		this.essentialBP = essentialBP;
 		this.miscBP = miscBP;
 		this.balanceBP = balanceBP;
-		// TODO Auto-generated constructor stub
+		this.descripction = descripction;
+		
 	}
 	
+	/*
 	public void turn(int turnCounter, Character other) {
 		
-		action = new Guard();
+		
 		
 		action.execute(this, null);
 		
-	}
+	}*/
 
 
 }

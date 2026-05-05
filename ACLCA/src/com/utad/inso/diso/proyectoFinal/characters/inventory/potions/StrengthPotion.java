@@ -1,18 +1,21 @@
 package com.utad.inso.diso.proyectoFinal.characters.inventory.potions;
 
-import com.utad.inso.diso.proyectoFinal.characters.character.Character;
+import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
 public class StrengthPotion extends Potion {
-
 	
-	public StrengthPotion(Character character, String description) {
-		super(character, "Poción de fuerza: ataque +10");
+	public static final int EFFECT = 10;
+	public static final String DESCRIPTION = TYPE + ": attack +" + EFFECT;
+	
+	public StrengthPotion(Player player) {
+		super(player);
+		this.isPermanent = false;
 		// TODO Auto-generated constructor stub
 	}
 
 	@Override
     public float getDmg() {
-        return character.getDmg() + 10;
+        return player.getDmg() + EFFECT;
     }
 
 }
