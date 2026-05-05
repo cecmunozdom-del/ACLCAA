@@ -11,7 +11,7 @@ public class Sword extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" una una afilada espada ";
+		return super.toString()+" una afilada espada ";
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);

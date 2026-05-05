@@ -11,6 +11,6 @@ public class Pillar extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" una una afilada espada ";
+		return super.toString()+" un pilar descomunal";
 	}
 }

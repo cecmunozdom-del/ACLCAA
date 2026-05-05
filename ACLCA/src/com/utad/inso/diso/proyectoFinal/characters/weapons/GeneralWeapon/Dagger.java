@@ -11,7 +11,7 @@ public class Dagger extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" una daga envenenada";
+		return super.toString()+" una daga ";
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);

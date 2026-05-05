@@ -11,7 +11,7 @@ public class Scream extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" una una afilada espada ";
+		return super.toString()+" un terrible grito ";
 	}
 	
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
