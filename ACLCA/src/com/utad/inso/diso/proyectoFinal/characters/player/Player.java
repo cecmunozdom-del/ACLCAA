@@ -10,6 +10,7 @@ public abstract class Player extends Character {
 		// TODO Auto-generated constructor stub
 	}
 	
-	public abstract Player tickDecorator(); //método para quitar los decorators de player cada x turnos
+	public abstract Player tickDecorator(); //método para quitar los decorators de player cada x turno
+	public abstract void playerTurn(); //turno de player
 
 }

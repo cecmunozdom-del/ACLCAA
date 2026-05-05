@@ -18,4 +18,6 @@ public class StrengthEdible extends Edible {
         return player.getDmg() + EFFECT;
     }
 
+	
+
 }
