@@ -5,7 +5,7 @@ import com.utad.inso.diso.proyectoFinal.characters.player.*;
 public class AgilityEdible extends Edible {
 	
 	public static final int EFFECT = 5;
-	public static final String DESCRIPTION = TYPE + "agility +" + EFFECT;
+	public static final String DESCRIPTION = TYPE + "agilidad +" + EFFECT;
 	
 	public AgilityEdible(Player player) {
 		super(player);

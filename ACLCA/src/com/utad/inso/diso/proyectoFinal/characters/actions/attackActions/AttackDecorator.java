@@ -10,6 +10,7 @@ public abstract class AttackDecorator extends AttackAction{
 		this.dmg = dmg;
 	}
 	
+	public abstract void printSkill(int posicion);
 
 
 }

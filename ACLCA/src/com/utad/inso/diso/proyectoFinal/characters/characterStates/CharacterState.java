@@ -6,4 +6,6 @@ public interface CharacterState {
 	
 	//Para manejar el cambio de estado
 	public void handle(CharacterState  state, Character affected);
+	//Para que te de el efecto
+	public void applyState(Character affected);
 }

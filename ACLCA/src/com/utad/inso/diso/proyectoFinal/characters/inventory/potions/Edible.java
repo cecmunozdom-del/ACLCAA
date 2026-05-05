@@ -5,7 +5,7 @@ import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
 public abstract class Edible extends PlayerDecorator {
 		
-	public static final String TYPE = "Consuming edible:  ";
+	public static final String TYPE = "Consumible:  ";
 	
 	public Edible(Player player) {
 		super(player);

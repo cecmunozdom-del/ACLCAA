@@ -6,7 +6,12 @@ public class BurnedState implements CharacterState{
 
 	@Override
 	public void handle(CharacterState state, Character affected) {
-		affected.takeDmg(affected.getMaxHp()*0.5f);			
+		affected.setState(state);
+	}
+
+	@Override
+	public void applyState(Character affected) {
+		affected.takeDmg(affected.getMaxHp()*0.5f);					
 	}
 
 }

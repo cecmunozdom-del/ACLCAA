@@ -9,5 +9,7 @@ public abstract class AttackAction implements CombatAction{
 		// TODO Auto-generated method stub
 		you.getWeapon().attack(you, other);
 	}
+	
+	public abstract void printSkill(int posicion);
 
 }

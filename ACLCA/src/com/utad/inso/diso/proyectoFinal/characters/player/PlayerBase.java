@@ -1,5 +1,7 @@
 package com.utad.inso.diso.proyectoFinal.characters.player;
 
+import java.util.*;
+
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
@@ -16,34 +18,76 @@ public class PlayerBase extends Player {
 		// TODO Auto-generated constructor stub
 	}
 	
-	
-	/*TODO:
-	 *  Lógica inventario
-	 *  Lógica turnos
-	 *  podrían ir aquí, esto es común a todos los players
-	 */
-	
-	
-	
-	public void turn(Character other) {
-		
-		//menu();
-		
-		this.action = new AttackBase();
-		
-		//action.execute(this, other);
-		
-		//si elige opción ITEM:
-		inventory.showInventory();
-		
-		//se "resta el turno" (efectos de las pociones)
-		//if(other.instanceof(Player)) other.tickDecorator(); TODO: corregir esto porque necesitaría que fuera player
-		
-	}
-	
 	public Player tickDecorator() {
 		return this; //se devuelve él mismo (base)
 	}
 	
+	public void playerTurn() {
+		manageMenu();
+	}
+	
+	public void manageMenu() {
+		
+		Scanner sc = new Scanner(System.in);
+		int action = 0;
+		
+		do {
+			System.out.println("✧･ﾟ: *✧･ﾟ:* 𓆩 T U   T U R N O 𓆪 *:･ﾟ✧*:･ﾟ✧");
+			System.out.println("1 - Atacar \n2 - Defender \n3 - Analizar \n4 - Usar");
+			System.out.println("Elige tu acción: ");
+			action = sc.nextInt();
+		}while(action < 1 || action > 4);
+		
+		switch(action) {
+			
+		case 1 :  
+				attackAction(); 
+				break;
+			
+			case 2 :  
+				defenceAction(); 
+				break;
+				
+			case 3 :  
+				analyzeAction(); 
+				break;
+				
+			case 4 :  
+				itemAction(); 
+				break;
+				
+			default: System.out.println("Opción no válida.");
+		}
+		
+	}
+	
+	
+	public void attackAction() {
+		
+		System.out.println("Elegiste atacar.");
+		
+		//TODO lógica de ataque
+		this.action = new AttackBase();
+				
+	}
+	
+	public void defenceAction() {
+		
+		System.out.println("Elegiste defenderte.");
+		
+	}
+	
+	public void analyzeAction() {
+		
+		System.out.println("Elegiste analizar la situación.");
+		
+	}
+	
+	public void itemAction() {
+		
+		System.out.println("Elegiste usar algo de tu inventario.");
+		inventory.showInventory();
+		
+	}
 	
 }
