@@ -1,5 +1,10 @@
 package com.utad.inso.diso.proyectoFinal.characters.characterStates;
 
-public class NormalState implements CharacterState{
+import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 
+public class NormalState implements CharacterState{
+	
+	public void handle(CharacterState state, Character affected) {
+		//No te afecta nada por tanto no hay método	
+	}
 }

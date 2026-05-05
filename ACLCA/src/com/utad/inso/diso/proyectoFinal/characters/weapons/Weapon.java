@@ -3,6 +3,7 @@ package com.utad.inso.diso.proyectoFinal.characters.weapons;
 import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
+import com.utad.inso.diso.proyectoFinal.characters.characterStates.CharacterState;
 
 public abstract class Weapon {
 	
@@ -35,5 +36,6 @@ public abstract class Weapon {
 		return " con "; //Poner el principio en Armas para que quede cómo "X ha atacado a Y con ARMA" 
 	}
 	
+	public void weaponApplyState(Character other, CharacterState weaponApplyState) {}
 
 }
