@@ -17,7 +17,6 @@ public class Draugr extends BaseEnemy{
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP,
 				descripction);
 		
-		
 	}
 
 

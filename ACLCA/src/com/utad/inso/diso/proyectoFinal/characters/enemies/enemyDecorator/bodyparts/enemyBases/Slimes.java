@@ -10,16 +10,13 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Slimes extends BaseEnemy{
 	
-	private ArrayList<Slimes> reinforcements;
 
 	public Slimes(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
 			CombatAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
-			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction, ArrayList<Slimes> reinforcements) {
+			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) {
 		
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP,
 				descripction);
-		
-		this.reinforcements = reinforcements;
 	}
 
 }

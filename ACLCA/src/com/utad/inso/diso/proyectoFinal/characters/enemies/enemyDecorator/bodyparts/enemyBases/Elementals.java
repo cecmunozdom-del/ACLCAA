@@ -10,7 +10,6 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Elementals extends BaseEnemy{
 	
-	
 
 	public Elementals(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
 			CombatAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
