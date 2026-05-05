@@ -53,7 +53,10 @@ public abstract class Character {
 	}
 	
 	public void checkAlive() {
-		if(this.currentHp <= 0) currentState = new DeadState();
+		if(this.currentHp <= 0) {
+			currentState = new DeadState();
+		}
+		
 	}
 	
 	
@@ -93,6 +96,7 @@ public abstract class Character {
 	public CharacterState getState() {
 		return this.currentState;
 	}
+	
 	public void setState(CharacterState state) {
 		this.currentState = state;
 	}

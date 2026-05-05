@@ -12,6 +12,8 @@ public class Inventory {
 	
 	public void showInventory() {
 		
+		System.out.println("-- Mostrando inventario --\n");
+		
 		showPotions();
 		//showSwords();
 		//showShields();
@@ -20,7 +22,7 @@ public class Inventory {
 	
 	public void showPotions() {
 		
-		System.out.println("Showing potions: \n");
+		System.out.println("- Consumibles -\n");
 		for(Edible p : potions) {
 			System.out.println(p); //se van imprimiendo los toStrings de cada poti
 		}

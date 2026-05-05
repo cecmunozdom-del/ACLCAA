@@ -1,5 +1,6 @@
 package com.utad.inso.diso.proyectoFinal.characters.player;
 
+import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public abstract class PlayerDecorator extends Player {
@@ -41,6 +42,12 @@ public abstract class PlayerDecorator extends Player {
 	    return this;
 	}
 	
+	@Override
+	public void playerTurn() {
+		// TODO Auto-generated method stub
+		
+	}
+	
 	
 	@Override
     public String getName() {
@@ -77,6 +84,9 @@ public abstract class PlayerDecorator extends Player {
         return player.getWeapon();
     }
     
-    
+    @Override
+    public CharacterState getState() {
+		return this.currentState;
+	}
 
 }
