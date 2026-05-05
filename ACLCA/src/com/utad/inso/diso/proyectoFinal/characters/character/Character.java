@@ -90,10 +90,6 @@ public abstract class Character {
 		return this.weapon;
 	}
 	
-	public Action getAction() {
-		return this.action;
-	}
-	
 	public CharacterState getState() {
 		return this.currentState;
 	}
