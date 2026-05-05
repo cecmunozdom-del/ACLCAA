@@ -2,12 +2,12 @@ package com.utad.inso.diso.proyectoFinal.characters.inventory.potions;
 
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
-public class StrengthPotion extends Potion {
+public class StrengthEdible extends Edible {
 	
 	public static final int EFFECT = 10;
-	public static final String DESCRIPTION = TYPE + ": attack +" + EFFECT;
+	public static final String DESCRIPTION = TYPE + "attack +" + EFFECT;
 	
-	public StrengthPotion(Player player) {
+	public StrengthEdible(Player player) {
 		super(player);
 		this.isPermanent = false;
 		// TODO Auto-generated constructor stub

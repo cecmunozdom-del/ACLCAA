@@ -90,4 +90,11 @@ public abstract class Character {
 		return this.weapon;
 	}
 	
+	public CharacterState getState() {
+		return this.currentState;
+	}
+	public void setState(CharacterState state) {
+		this.currentState = state;
+	}
+	
 }

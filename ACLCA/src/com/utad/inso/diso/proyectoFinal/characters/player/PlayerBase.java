@@ -24,7 +24,7 @@ public class PlayerBase extends Player {
 	 */
 	
 	
-	//Aquí he comentado lo que daba errorcillo, a futuro ir quitando, besos BORRAR ESTE COMENTARIO RODRIGO NO DEBE VERLO
+	
 	public void turn(Character other) {
 		
 		//menu();
