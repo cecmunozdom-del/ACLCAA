@@ -24,5 +24,7 @@ public class Wolf extends BaseEnemy{
 	
 	
 	
+	
+	
 
 }

@@ -11,5 +11,11 @@ public class BalanceState implements EnemyState{
 		//base.getCombatAction().execute(base, character);
 	}
 
+	@Override
+	public void handle(BaseEnemy base) {
+		// TODO Auto-generated method stub
+		
+	}
+
 	
 }
