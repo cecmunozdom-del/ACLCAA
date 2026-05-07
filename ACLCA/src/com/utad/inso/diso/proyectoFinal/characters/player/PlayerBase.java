@@ -29,19 +29,20 @@ public class PlayerBase extends Player {
 	public void manageMenu() {
 		
 		Scanner sc = new Scanner(System.in);
-		int action = 0;
+		int selection = 0;
 		
 		do {
 			System.out.println("✧･ﾟ: *✧･ﾟ:* 𓆩 T U   T U R N O 𓆪 *:･ﾟ✧*:･ﾟ✧");
 			System.out.println("1 - Atacar \n2 - Defender \n3 - Analizar \n4 - Usar");
 			System.out.println("Elige tu acción: ");
-			action = sc.nextInt();
-		}while(action < 1 || action > 4);
+			selection = sc.nextInt();
+		}while(selection < 1 || selection > 4);
 		
-		switch(action) {
+		switch(selection) {
 			
 		case 1 :  
-				attackAction(); 
+				
+				attackAction();
 				break;
 			
 			case 2 :  
@@ -65,29 +66,36 @@ public class PlayerBase extends Player {
 	public void attackAction() {
 		
 		System.out.println("Elegiste atacar.");
-		
-		//TODO lógica de ataque
 		this.action = new AttackBase();
+		
+		action.execute(null, null); //TODO
 				
 	}
 	
 	public void defenceAction() {
 		
 		System.out.println("Elegiste defenderte.");
+		this.action = new GuardAction();
+		
+		action.execute(null, null); //TODO
 		
 	}
 	
 	public void analyzeAction() {
 		
-		System.out.println("Elegiste analizar la situación.");
+		System.out.println("Elegiste analizar al enemigo.");
+		//TODO
 		
 	}
 	
 	public void itemAction() {
 		
 		System.out.println("Elegiste usar algo de tu inventario.");
-		inventory.showInventory();
+		inventory.menuInventory();
+		inventory.logicaInventory();
 		
 	}
+	
+	
 	
 }

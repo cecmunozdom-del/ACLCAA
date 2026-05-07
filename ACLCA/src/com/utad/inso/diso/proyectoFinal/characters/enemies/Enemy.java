@@ -19,13 +19,13 @@ public abstract class Enemy extends Character{
 	}	
 	
 	
-	/*
-	public void turn() {
+	//Esto va a ser algo eventualmente confíen
+	public void enemyTturn() {
 		for (BodyPart bodypart : bodyparts) {
 			bodypart.executeAction(this);
 		}
 	}
-	*/
+	
 	public CombatAction getCombatAction() {
 		return this.action;
 	}

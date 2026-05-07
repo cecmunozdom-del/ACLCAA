@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.characters.inventory.potions;
+package com.utad.inso.diso.proyectoFinal.characters.inventory.edibles;
 
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
