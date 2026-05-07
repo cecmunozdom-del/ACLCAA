@@ -17,10 +17,5 @@ public class Combustion extends AttackDecorator{
 		return this.base;
 	}
 	
-	public void printSkill(int posicion) {
-		System.out.println(posicion + ". Combustion");
-		posicion++;
-		base.printSkill(posicion);
-	}
 
 }

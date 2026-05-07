@@ -10,6 +10,18 @@ public abstract class AttackAction implements CombatAction{
 		you.getWeapon().attack(you, other);
 	}
 	
-	public abstract void printSkill(int posicion);
+	public abstract void printSkill();
+	
+	public void printMenu() {
+		System.out.println("----ATAQUES----");
+		this.printSkill();
+	}
+	
+	public int getPos() {
+		return 1;
+	}
+
+	public abstract <T extends AttackAction> T findAttack(int pos);
+	
 
 }
