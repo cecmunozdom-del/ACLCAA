@@ -2,13 +2,12 @@ package com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon;
 
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.CharacterState;
-import com.utad.inso.diso.proyectoFinal.characters.weapons.PlayerWeapons;
-import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
+import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Fist extends PlayerWeapons{
 
-	public Fist(float dmg, int hitRate) {
-		super(dmg, hitRate);
+	public Fist(float dmg, int hitRate, WeaponType weapontype) {
+		super(dmg, hitRate, weapontype);
 	}
 	
 	public String WeaponString(){

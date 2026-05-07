@@ -2,12 +2,12 @@ package com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon;
 
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.CharacterState;
-import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
+import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Claw extends Weapon{
 
-	public Claw(float dmg, int hitRate) {
-		super(dmg, hitRate);
+	public Claw(float dmg, int hitRate, WeaponType weapontype) {
+		super(dmg, hitRate, weapontype);
 	}
 	
 	public String WeaponString(){
