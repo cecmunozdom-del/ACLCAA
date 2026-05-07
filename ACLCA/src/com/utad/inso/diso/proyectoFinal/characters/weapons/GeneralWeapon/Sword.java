@@ -10,8 +10,8 @@ public class Sword extends PlayerWeapons{
 
 	private WeaponType weapontype;
 	
-	public Sword(float dmg, int hitRate) {
-		super(dmg, hitRate);
+	public Sword(float dmg, int hitRate, WeaponType weapontype) {
+		super(dmg, hitRate, weapontype);
 	}
 	
 	public String WeaponString(){

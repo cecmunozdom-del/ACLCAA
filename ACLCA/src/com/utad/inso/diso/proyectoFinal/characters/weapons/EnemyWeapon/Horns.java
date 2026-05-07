@@ -1,12 +1,12 @@
 package com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon;
 
 
-import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
+import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Horns extends Weapon{
 
-	public Horns(float dmg, int hitRate) {
-		super(dmg, hitRate);
+	public Horns(float dmg, int hitRate, WeaponType weapontype) {
+		super(dmg, hitRate, weapontype);
 	}
 	
 	public String WeaponString(){

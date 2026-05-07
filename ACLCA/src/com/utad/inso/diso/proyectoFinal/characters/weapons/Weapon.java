@@ -9,10 +9,12 @@ public abstract class Weapon {
 	
 	protected float dmg;
 	protected int hitRate;
+	protected WeaponType weapontype;
 	
-	public Weapon(float dmg, int hitRate){
+	public Weapon(float dmg, int hitRate, WeaponType weapontype){
 		this.dmg = dmg;
 		this.hitRate = hitRate;
+		this.weapontype = weapontype;
 	}
 	public void attack(Character you, Character other) {
 		Random random = new Random();
