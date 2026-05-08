@@ -6,8 +6,7 @@ public class GuardAction implements Action{
 
 	@Override
 	public void execute(Character you, Character other) {
-		// TODO Auto-generated method stub
-		
+		you.setDef(you.getDef()+30);
 	}
 
 }

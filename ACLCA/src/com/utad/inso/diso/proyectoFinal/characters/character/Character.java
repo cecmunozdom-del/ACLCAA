@@ -105,4 +105,9 @@ public abstract class Character {
 		this.currentState = state;
 	}
 	
+	
+	public void setDef(float def) {
+		this.def=def;
+	}
+	
 }
