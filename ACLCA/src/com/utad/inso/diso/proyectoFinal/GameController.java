@@ -1,7 +1,9 @@
 package com.utad.inso.diso.proyectoFinal;
 
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
+import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 
 public class GameController {
@@ -29,12 +31,17 @@ public class GameController {
 		while(!(player.getState() instanceof DeadState) && !(enemy.getState() instanceof DeadState)) {
 			
 			//turno de player
-			((Player) player).playerTurn();
-			
+			Action playerAction = ((Player) player).playerLogic();
+			playerAction.execute(player, enemy);
+
 			//turno de enemigo
-			//enemy.turnEnemy();
+			Action enemyAction = ((Enemy) enemy).enemyLogic();
+			enemyAction.execute(player, enemy);
+						
+
 		}
 		
 	}
+	
 
 }

@@ -5,6 +5,7 @@ import java.util.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public abstract class Enemy extends Character{
@@ -26,8 +27,10 @@ public abstract class Enemy extends Character{
 		}
 	}
 	
+	public abstract Action enemyLogic();
+	
 	public CombatAction getCombatAction() {
 		return this.action;
 	}
-	
+
 }

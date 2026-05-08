@@ -1,5 +1,6 @@
 package com.utad.inso.diso.proyectoFinal.characters.player;
 
+import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
@@ -43,7 +44,8 @@ public abstract class PlayerDecorator extends Player {
 	}
 	
 	@Override
-	public void playerTurn() {
+	public Action playerLogic() {
+		return null;
 		// TODO Auto-generated method stub
 		
 	}

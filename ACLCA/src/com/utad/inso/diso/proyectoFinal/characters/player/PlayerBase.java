@@ -13,8 +13,11 @@ public class PlayerBase extends Player {
 	protected Action action;
 	protected Inventory inventory;
 	
+	Scanner sc = new Scanner(System.in);
+	
 	public PlayerBase(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon) {
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon);
+		this.inventory = new Inventory();
 		// TODO Auto-generated constructor stub
 	}
 	
@@ -22,13 +25,13 @@ public class PlayerBase extends Player {
 		return this; //se devuelve él mismo (base)
 	}
 	
-	public void playerTurn() {
-		manageMenu();
+	public Action playerLogic() {
+		int selection = menuSelection();
+		return menuLogic(selection);
 	}
 	
-	public void manageMenu() {
+	public int menuSelection() {
 		
-		Scanner sc = new Scanner(System.in);
 		int selection = 0;
 		
 		do {
@@ -38,10 +41,15 @@ public class PlayerBase extends Player {
 			selection = sc.nextInt();
 		}while(selection < 1 || selection > 4);
 		
+		return selection;
+		
+	}
+	
+	public Action menuLogic(int selection) {
+		
 		switch(selection) {
 			
-		case 1 :  
-				
+			case 1 :  
 				attackAction();
 				break;
 			
@@ -60,42 +68,45 @@ public class PlayerBase extends Player {
 			default: System.out.println("Opción no válida.");
 		}
 		
+		return action;
+		
 	}
 	
 	
-	public void attackAction() {
+	public Action attackAction() {
 		
 		System.out.println("Elegiste atacar.");
 		this.action = new AttackBase();
-		
-		action.execute(null, null); //TODO
+		return action;
 				
 	}
 	
-	public void defenceAction() {
+	public Action defenceAction() {
 		
 		System.out.println("Elegiste defenderte.");
 		this.action = new GuardAction();
-		
-		action.execute(null, null); //TODO
+		return action;
 		
 	}
 	
-	public void analyzeAction() {
+	public Action analyzeAction() {
 		
 		System.out.println("Elegiste analizar al enemigo.");
-		//TODO
+		this.action = new AttackBase();
+		return action;
 		
 	}
 	
-	public void itemAction() {
+	public Action itemAction() {
 		
 		System.out.println("Elegiste usar algo de tu inventario.");
 		inventory.menuInventory();
 		inventory.logicaInventory();
 		
+		this.action = new AttackBase();
+		return action;
+		
 	}
-	
 	
 	
 }

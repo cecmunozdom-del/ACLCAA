@@ -9,9 +9,16 @@ public class Inventory {
 	
 	Scanner sc = new Scanner (System.in);
 	
-	protected ArrayList<Edible> potions = new ArrayList<>();
-	protected ArrayList<PlayerWeapons> weapons = new ArrayList<>(); //esto igual sería más con la clase Weapon que me acabo de dar cuenta de que existe 
-	//protected ArrayList<Shield> shields = new ArrayList<>();
+	protected ArrayList<Edible> edibles;
+	protected ArrayList<PlayerWeapons> weapons;
+	//protected ArrayList<Armors> armors
+	
+	public Inventory() {
+		edibles = new ArrayList<>();
+	    weapons = new ArrayList<>();
+		//armors = new ArrayList<>();
+	}
+	
 	
 	/*
 	public void showInventory() {
@@ -28,7 +35,7 @@ public class Inventory {
 	public void showPotions() {
 		
 		System.out.println("- Consumibles -\n");
-		for(Edible p : potions) {
+		for(Edible p : edibles) {
 			System.out.println(p); //se van imprimiendo los toStrings de cada poti
 		}
 		
@@ -77,9 +84,8 @@ public class Inventory {
 		
 		public void logicaInventory() {
 			
-			//aquí ya le has mostrado todo lo que tienes, le tienes que dejar elegir:
 			System.out.println("¿Cuál eliges?");
-			//hmmmmmmmmmmmm
+			//TODO aquí ya le has mostrado todo lo que tienes, le tienes que dejar elegir:
 			
 		}
 	
