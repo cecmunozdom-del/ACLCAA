@@ -92,6 +92,10 @@ public abstract class Character {
 	public Weapon getWeapon() {
 		return this.weapon;
 	}
+
+	public void setWeapon(Weapon weapon) {
+		this.weapon = weapon;
+	}
 	
 	public CharacterState getState() {
 		return this.currentState;

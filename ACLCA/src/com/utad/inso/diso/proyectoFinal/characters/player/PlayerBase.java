@@ -92,7 +92,7 @@ public class PlayerBase extends Player {
 	public Action analyzeAction() {
 		
 		System.out.println("Elegiste analizar al enemigo.");
-		this.action = new AttackBase();
+		this.action = new AnalyzeAction();
 		return action;
 		
 	}
@@ -101,11 +101,14 @@ public class PlayerBase extends Player {
 		
 		System.out.println("Elegiste usar algo de tu inventario.");
 		inventory.menuInventory();
-		inventory.logicaInventory();
 		
-		this.action = new AttackBase();
+		this.action = new ItemAction();
 		return action;
 		
+	}
+	
+	public Inventory getInventory() {
+		return this.inventory;
 	}
 	
 	

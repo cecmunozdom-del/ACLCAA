@@ -16,6 +16,7 @@ public class GameController {
 		return gameController;
 	}
 	
+	
 	//faltan facade, observer
 	
 	//set up player
@@ -23,7 +24,6 @@ public class GameController {
 	//crear primer mundo (midgard)
 	
 	//empezamos las rondas
-	
 	
 	
 	public void battle(Character player, Character enemy) {
@@ -42,6 +42,7 @@ public class GameController {
 		}
 		
 	}
+	
 	
 
 }

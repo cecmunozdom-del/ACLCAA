@@ -19,24 +19,34 @@ public class Inventory {
 		//armors = new ArrayList<>();
 	}
 	
+	public int menuInventory() {
+		
+		int option = 0;
+		
+		do {
+			System.out.println("¿Qué quieres usar?");
+			System.out.println("1 - Comestibles");
+			System.out.println("2 - Armas");
+			System.out.println("3 - Armaduras");
+			option = sc.nextInt();
+		}while(option < 1 || option > 3);
 	
-	/*
-	public void showInventory() {
+		switch(option) {
+			case 1 : showPotions();  break;
+			case 2 : showWeapons(); break;
+			//case 3 : this.showArmors(); break;
+			default : System.out.println("Opción no válida"); 
+		}
 		
-		System.out.println("-- Mostrando inventario --\n");
-		
-		showPotions();
-		showWeapons();
-		//showShields();
+		return option;
 		
 	}
-	*/
 	
 	public void showPotions() {
 		
 		System.out.println("- Consumibles -\n");
-		for(Edible p : edibles) {
-			System.out.println(p); //se van imprimiendo los toStrings de cada poti
+		for(int i = 0; i < edibles.size(); i++) {
+			System.out.println((i+1) + " - " + edibles.get(i));
 		}
 		
 	}
@@ -44,49 +54,49 @@ public class Inventory {
 	public void showWeapons() {
 		
 		System.out.println("- Armas -\n");
-		for(PlayerWeapons w : weapons) {
-			System.out.println(w); //se van imprimiendo los toStrings de cada arma
+		for(int i = 0; i < weapons.size(); i++) {
+			System.out.println((i+1) + " - " + weapons.get(i));
 		}
 		
 	}
 	
+	/*
 	public void showArmors() {
 		
 		System.out.println("- Armaduras -\n");
 		
 		
 	}
+	*/
 	
+	public Edible chooseEdible() {
+		
+		int selected = 0;
+		
+		do {
+			System.out.println("¿Cuál eliges? ->");
+			selected = sc.nextInt();
+		}while(selected < 0 || selected > edibles.size());
+		
+		Edible edibleSelected = edibles.get(selected - 1);
+		System.out.println("Consumible aplicado");
+		return edibleSelected;
+		
+	}
 	
-	//esto siguiente podría moverse a Inventory:
-		public int menuInventory() {
-			
-			int option = 0;
-			
-			do {
-				System.out.println("¿Qué quieres usar?");
-				System.out.println("1 - Comestibles");
-				System.out.println("2 - Armas");
-				System.out.println("3 - Armaduras");
-				option = sc.nextInt();
-			}while(option < 1 || option > 3);
+	public PlayerWeapons choosePlayerWeapon() {
 		
-			switch(option) {
-				case 1 : this.showPotions(); break;
-				case 2 : this.showWeapons(); break;
-				case 3 : this.showArmors(); break;
-				default : System.out.println("Opción no válida"); 
-			}
-			
-			return option;
-			
-		}
+		int selected = 0;
 		
-		public void logicaInventory() {
-			
-			System.out.println("¿Cuál eliges?");
-			//TODO aquí ya le has mostrado todo lo que tienes, le tienes que dejar elegir:
-			
-		}
+		do {
+			System.out.println("¿Cuál eliges? ->");
+			selected = sc.nextInt();
+		}while(selected < 0 || selected > edibles.size());
+		
+		PlayerWeapons weaponSelected = weapons.get(selected - 1);
+		System.out.println("Arma equipada");
+		return weaponSelected;
+	
+	}
 	
 }
