@@ -59,6 +59,30 @@ public class BaseEnemy extends Enemy{
 		action.execute(this, null);
 		
 	}*/
+	
+	public void attachEssentialBP(BodyPart bodyPart) {
+		this.essentialBP.add(bodyPart);
+	}
+	
+	public void attachMiscBP(BodyPart bodyPart) {
+		this.miscBP.add(bodyPart);
+	}
+	
+	public void attachBalanceBP(BodyPart bodyPart) {
+		this.balanceBP.add(bodyPart);
+	}
+	
+	
+	public void removeEssentialBP(BodyPart bodyPart) {
+		this.essentialBP.remove(bodyPart);
+	}
+	
+	public void removeMiscBP(BodyPart bodyPart) {
+		this.miscBP.remove(bodyPart);
+	}
+	public void removeBalanceBP(BodyPart bodyPart) {
+		this.balanceBP.remove(bodyPart);
+	}
 
 
 }
