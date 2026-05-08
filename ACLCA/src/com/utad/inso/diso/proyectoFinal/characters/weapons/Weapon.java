@@ -38,6 +38,6 @@ public abstract class Weapon {
 		return " con "; //Poner el principio en Armas para que quede cómo "X ha atacado a Y con ARMA" 
 	}
 	
-	public void weaponApplyState(Character other, CharacterState weaponApplyState) {}
+	//public void weaponApplyState(Character other, CharacterState weaponApplyState) {}
 
 }

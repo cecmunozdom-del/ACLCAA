@@ -7,8 +7,6 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.WeaponType;
 
 public class Sword extends PlayerWeapons{
-
-	private WeaponType weapontype;
 	
 	public Sword(float dmg, int hitRate, WeaponType weapontype) {
 		super(dmg, hitRate, weapontype);
@@ -22,7 +20,5 @@ public class Sword extends PlayerWeapons{
 		other.setState(weaponApplyState);
 	}
 	
-	public void weaponType(Character other, CharacterState weaponApplyState) {
-		
-	}
+	//public void weaponType(Character other, CharacterState weaponApplyState) {}
 }
