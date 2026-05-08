@@ -5,7 +5,7 @@ import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
-public class Head  extends BodyPart {
+public class Head extends BodyPart {
 
 	public Head(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon, Action action,
 			CharacterState currentState) {
