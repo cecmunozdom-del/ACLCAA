@@ -3,7 +3,7 @@ package com.utad.inso.diso.proyectoFinal.characters.actions.attackActions;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 
-public abstract class AttackAction implements CombatAction{
+public abstract class AttackAction implements PlayerAction, EnemyAction{
 
 	public void execute(Character you, Character other) {
 		// TODO Auto-generated method stub
@@ -21,7 +21,7 @@ public abstract class AttackAction implements CombatAction{
 		return 1;
 	}
 
-	public abstract <T extends AttackAction> T findAttack(int pos);
+	public abstract AttackAction findAttack(int pos);
 	
 
 }

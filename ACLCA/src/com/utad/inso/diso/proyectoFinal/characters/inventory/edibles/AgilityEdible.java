@@ -1,21 +1,15 @@
 package com.utad.inso.diso.proyectoFinal.characters.inventory.edibles;
 
+import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
+import com.utad.inso.diso.proyectoFinal.characters.inventory.decorators.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
-public class AgilityEdible extends Edibles {
-	
-	public static final int EFFECT = 5;
-	public static final String DESCRIPTION = TYPE + "agilidad +" + EFFECT;
-	
-	public AgilityEdible(Player player) {
-		super(player);
-		this.isPermanent = false;
-		// TODO Auto-generated constructor stub
-	}
+public class AgilityEdible extends Edible {
 
-	public float getAgility() {
-		return player.getAgility() + EFFECT;
+	@Override
+	public Player applyEffect(Player player) {
+		return new AgilityDecorator(player);
 	}
-
+	
 
 }

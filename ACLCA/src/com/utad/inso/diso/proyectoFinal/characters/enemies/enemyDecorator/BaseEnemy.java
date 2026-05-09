@@ -101,6 +101,19 @@ public class BaseEnemy extends Enemy{
 	public void setAttackState(EnemyState attackState) {
 		this.currentAttackState = attackState;
 	}
+	
+	public ArrayList<BodyPart> getEssentialBP(){
+		return this.essentialBP;
+	}
+	
+	public ArrayList<BodyPart> getMiscBP(){
+		return this.miscBP;
+	}
+	
+	public ArrayList<BodyPart> getBalanceBP(){
+		return this.balanceBP;
+	}
+
 
 
 }

@@ -9,7 +9,7 @@ public abstract class PlayerDecorator extends Player {
 	protected Player player;
 	
 	public static final int EFFECT = 0; //entero que define el número de efecto (5 de daño, 10 de vida)
-	public static final String TYPE = ""; //tipo de buff (poción, arma, escudo)
+	public static final String TYPE = ""; //de esta forma admite otros tipos que no sean consumibles
 	public static final String DESCRIPTION = ""; //descripción del buff
 	
 	protected int effectTurnsDuration = 0;
@@ -44,7 +44,7 @@ public abstract class PlayerDecorator extends Player {
 	}
 	
 	@Override
-	public Action playerLogic() {
+	public PlayerAction playerLogic() {
 		return null;
 		// TODO Auto-generated method stub
 		

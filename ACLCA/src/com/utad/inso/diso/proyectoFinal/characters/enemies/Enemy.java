@@ -10,17 +10,22 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public abstract class Enemy extends Character{
 
-	protected CombatAction action; //esto es una combat accion para que el enemigo no pueda tener acciones del player como "Items"
+	protected EnemyAction action; //esto es una combat accion para que el enemigo no pueda tener acciones del player como "Items"
 	
 	
 	public Enemy(String name, int maxHp, float dmg, float def, float agility,  int dodgeChance,
-			     Weapon weapon, CombatAction action, CharacterState currentState) {
+			     Weapon weapon, EnemyAction action, CharacterState currentState) {
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, currentState);
 		this.action = action;
 	}	
 	
-	public CombatAction getCombatAction() {
+	public EnemyAction getCombatAction() {
 		return this.action;
+	}
+	
+	public void setCombatAction(EnemyAction action){
+		
+		this.action = action;
 	}
 
 }
