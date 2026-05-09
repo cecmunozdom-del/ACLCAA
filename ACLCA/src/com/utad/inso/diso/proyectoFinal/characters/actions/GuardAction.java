@@ -6,7 +6,7 @@ public class GuardAction implements Action{
 
 	@Override
 	public void execute(Character you, Character other) {
-		you.setDef(you.getDef()+30);
+		
 	}
 
 }

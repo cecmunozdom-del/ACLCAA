@@ -106,8 +106,4 @@ public abstract class Character {
 	}
 	
 	
-	public void setDef(float def) {
-		this.def=def;
-	}
-	
 }
