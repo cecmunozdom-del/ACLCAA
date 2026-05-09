@@ -1,5 +1,6 @@
 package com.utad.inso.diso.proyectoFinal.characters.enemies.enemyState;
 
+import com.utad.inso.diso.proyectoFinal.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
@@ -16,16 +17,19 @@ public class AgroState implements EnemyState{
 
 	@Override
 	public void setCombatActions(BaseEnemy base) {
+		
+		Calculator calc = Calculator.getInstance();
+		
 		for(BodyPart mbp : base.getMiscBP()) {
-			mbp.setCombatAction(mbp.getAttackAction());
+			mbp.setCombatAction(calc.chooseAttack(base.getAttackAction()));
 		}
 		
 		for(BodyPart ebp : base.getEssentialBP()) {
-			ebp.setCombatAction(ebp.getAttackAction());
+			ebp.setCombatAction(calc.chooseAttack(base.getAttackAction()));
 		}
 		
 		for(BodyPart bbp : base.getBalanceBP()) {
-			bbp.setCombatAction(bbp.getAttackAction());
+			bbp.setCombatAction(calc.chooseAttack(base.getAttackAction()));
 		}
 	}
 

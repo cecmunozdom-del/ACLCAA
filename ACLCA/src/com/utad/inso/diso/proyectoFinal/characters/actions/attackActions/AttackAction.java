@@ -5,6 +5,17 @@ import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 
 public abstract class AttackAction implements PlayerAction, EnemyAction{
 
+
+	protected float hitRate;
+	protected float dmg;
+	protected float effectRate;
+	
+	public AttackAction(float hitRate, float dmg, float effectRate) {
+		this.hitRate = hitRate;
+		this.dmg = dmg;
+		this.effectRate = effectRate;
+	}
+	
 	public void execute(Character you, Character other) {
 		// TODO Auto-generated method stub
 		you.getWeapon().attack(you, other);
@@ -23,5 +34,20 @@ public abstract class AttackAction implements PlayerAction, EnemyAction{
 
 	public abstract AttackAction findAttack(int pos);
 	
+	public float getHitRate() {
+		return this.hitRate;
+	}
+	
+	public float getDmg() {
+		return this.dmg;
+	}
+	
+	public void applyState(Character you, Character other) {
+		
+	}
+	
+	public float getEffectRate() {
+		return this.effectRate;
+	}
 
 }

@@ -29,11 +29,17 @@ public class Combustion extends AttackDecorator{
 			System.out.println(you.getName() + " se ha quemado");
 			other.setState(new BurnedState());
 		}
+		
+		applyState(other);
 		other.takeDmg(dmg / other.getDef());
 	}
 	
 	public AttackAction getBase() {
 		return this.base;
+	}
+	
+	public void applyState(Character other) {
+		other.setState(new BurnedState());
 	}
 	
 
