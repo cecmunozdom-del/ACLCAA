@@ -23,7 +23,7 @@ public class Hel extends BaseEnemy{
 	public String getEnemyDescription() {
 		return super.getEnemyDescription() + "la reina de los muertos. Mitad viva mitad muerta, con solo verla casi puedes sentir cómo te pudres.\n"
 				+ "Una diosa nórdica, con habilidades fuera de tu entendimiento.\n"
-				+ " En cada brazo se alza una espada descomunal, en el pecho de la diosa puedes sentir que surge un gran poder, en su espalda puedes apreciar una alas.\n";	
+				+ " En cada brazo se alza una espada descomunal, en el pecho de la diosa puedes sentir que surge un gran poder, en su espalda puedes apreciar unas alas.\n";	
 	}
 	
 	public void setEnemyDescription(String description) {
