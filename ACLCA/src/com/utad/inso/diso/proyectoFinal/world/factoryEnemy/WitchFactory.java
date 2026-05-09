@@ -51,7 +51,11 @@ public class WitchFactory implements FactoryEnemy{
 		//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
 		//EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
 		//ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)
-		return new Witch("Bruja Piruja", 0, 0f, 0f, 0f, 0, this.createWeapon(), new AttackBase(0f, 0f), new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
+		
+		//BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
+		//Weapon weapon, AttackAction attackAction, EnemyAction enemyAction, CharacterState currentState,
+		//ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)
+		return new Witch("Bruja Piruja", 0, 0f, 0f, 0f, 0, this.createWeapon(), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
 	}
 
 }
