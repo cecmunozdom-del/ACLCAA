@@ -16,14 +16,18 @@ public class ItemAction implements PlayerAction {
 		int option = inv.menuInventory();
 
 	    switch(option) {
-	    	case 1:
-	    		Edible chosenEdible = inv.chooseEdible();
-	    		chosenEdible.applyEffect(player);
-	    		break;
+	    		case 1:
+	    			inv.showEdibles();
+		    		Edible chosenEdible = inv.chooseEdible();
+		    		chosenEdible.applyEffect(player);
+		    		break;
 	    	
 		    case 2:
+		    		inv.showWeapons();
 	            player.changeWeapon();
 	            break;
+	            
+		    default : System.out.println("Opción no válida");
 	    }
 			
 			
