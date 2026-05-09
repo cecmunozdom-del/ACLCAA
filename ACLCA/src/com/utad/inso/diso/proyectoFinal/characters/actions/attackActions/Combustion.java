@@ -9,7 +9,6 @@ public class Combustion extends AttackDecorator{
 
 	public Combustion(AttackAction base, float dmg, float hitRate, float effectRate) {
 		super(base, dmg, hitRate, effectRate);
-		// TODO Auto-generated constructor stub
 	}
 	
 	public void execute(Character you, Character other) {
