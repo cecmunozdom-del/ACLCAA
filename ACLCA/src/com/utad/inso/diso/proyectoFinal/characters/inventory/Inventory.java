@@ -9,7 +9,7 @@ public class Inventory {
 	
 	Scanner sc = new Scanner (System.in);
 	
-	protected ArrayList<Edibles> edibles;
+	protected ArrayList<Edible> edibles;
 	protected ArrayList<PlayerWeapons> weapons;
 	//protected ArrayList<Armors> armors
 	
@@ -69,7 +69,7 @@ public class Inventory {
 	}
 	*/
 	
-	public Edibles chooseEdible() {
+	public Edible chooseEdible() {
 		
 		int selected = 0;
 		
@@ -78,7 +78,7 @@ public class Inventory {
 			selected = sc.nextInt();
 		}while(selected < 0 || selected > edibles.size());
 		
-		Edibles edibleSelected = edibles.get(selected - 1);
+		Edible edibleSelected = edibles.get(selected - 1);
 		System.out.println("Consumible aplicado");
 		return edibleSelected;
 		
@@ -101,7 +101,7 @@ public class Inventory {
 	}
 	
 	//Métodos add y remove de los ArrayList
-	public void addEdible(Edibles newEdible) {
+	public void addEdible(Edible newEdible) {
 		edibles.add(newEdible);
 	}
 	
