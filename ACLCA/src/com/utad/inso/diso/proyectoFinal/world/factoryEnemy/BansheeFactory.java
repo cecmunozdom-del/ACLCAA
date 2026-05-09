@@ -2,40 +2,57 @@ package com.utad.inso.diso.proyectoFinal.world.factoryEnemy;
 
 import java.util.*;
 
+import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
+import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.enemyBases.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
+import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
+import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
 
 public class BansheeFactory implements EnemyFactory{
 
 	@Override
 	public Weapon createWeapon() {
-		// TODO Auto-generated method stub
-		return null;
+		return new NoWeapon();
 	}
 
+	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
+	//		EnemyAction action, CharacterState currentState) 	
 	@Override
 	public ArrayList<BodyPart> createEssentialBP() {
-		// TODO Auto-generated method stub
-		return null;
+		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
+		//(float hitRate, float dmg)
+		essentialBP.add(new Head("Cabeza de Banshee", 0, 0f, 0f, 0f, 0, new Voice(0, 0, WeaponType.ROTTEN), new AttackBase(0f, 0f), new NormalState(), null));
+		return essentialBP;
 	}
 
 	@Override
 	public ArrayList<BodyPart> createMiscBP() {
-		// TODO Auto-generated method stub
-		return null;
+		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
+		//(float dmg, int hitRate, WeaponType weapontype);
+		miscBP.add(new Arm("Brazo derecha", 0, 0f, 0f, 0f, 0, new Claw(0f, 0, WeaponType.ROTTEN), new AttackBase(0f, 0f), new NormalState(), null));
+		miscBP.add(new Arm("Brazo izquierda", 0, 0f, 0f, 0f, 0, new Dagger(0f, 0, WeaponType.ROTTEN), new AttackBase(0f, 0f), new NormalState(), null));
+		return miscBP;
 	}
 
 	@Override
 	public ArrayList<BodyPart> createBalanceBP() {
-		// TODO Auto-generated method stub
-		return null;
+		ArrayList<BodyPart> balanceBP = new ArrayList<BodyPart>();
+		return balanceBP;
 	}
 
 	@Override
 	public Enemy createEnemy() {
-		// TODO Auto-generated method stub
-		return null;
+		//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
+		//EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
+		//ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)
+		
+		//BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
+		//Weapon weapon, AttackAction attackAction, EnemyAction enemyAction, CharacterState currentState,
+		//ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)
+		return new Banshee("Banshee", 0, 0f, 0f, 0f, 0, this.createWeapon(), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
 	}
-
 }
