@@ -20,7 +20,7 @@ public class BaseEnemy extends Enemy{
 
 	
 	public BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
-			Weapon weapon, CombatAction action, CharacterState currentState,
+			Weapon weapon, EnemyAction action, CharacterState currentState,
 			ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String description) 
 	{
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState);
@@ -114,6 +114,7 @@ public class BaseEnemy extends Enemy{
 		return this.balanceBP;
 	}
 
-
-
+	public String enemyDescription() {
+		return "Ante ti se encuentra ";
+	}
 }

@@ -11,13 +11,17 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 public class Draugr extends BaseEnemy{
 
 	public Draugr(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-			CombatAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
+			EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
 			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) {
 		
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP,
 				descripction);
 		
 	}
-
-
+	
+	public String enemyDescription() {
+		return super.enemyDescription() + "un guerrero caído. El olor a putrefacción es nauseabundo así como su aspecto\n "
+				+ "Un enemigo de fuerza sobre humana, aunque lentos y no muy resistentes.\n"
+				+ "Ante la apariencia descompuesta del Draugr, puedes observar cómo su hinchado brazo derecho sujeta una espada";
+	}
 }

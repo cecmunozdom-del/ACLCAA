@@ -11,11 +11,17 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 public class Banshee extends BaseEnemy{
 
 	public Banshee(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-			CombatAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
+			EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
 			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) {
 		
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP,
 				descripction);
+	}
+	
+	public String enemyDescription() {
+		return super.enemyDescription() + "el espírutu de una anciana vestida de luto. Su cabellera pelirroja está despeinada por un viento que no parece existir.\n"
+				+ "Un enemigo veloz y duradero, pero no muy resistentes\n"
+				+ "Su rostro espantoso parece captar gran parte de tu atención, junto a un tenue brillo promeniente de su pecho. Sus manos son decoradas por largas uñas";	
 	}
 
 }

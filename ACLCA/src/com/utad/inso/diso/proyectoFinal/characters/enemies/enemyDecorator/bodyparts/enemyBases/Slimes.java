@@ -12,7 +12,7 @@ public class Slimes extends BaseEnemy{
 	
 
 	public Slimes(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-			CombatAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
+			EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
 			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) {
 		
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP,
