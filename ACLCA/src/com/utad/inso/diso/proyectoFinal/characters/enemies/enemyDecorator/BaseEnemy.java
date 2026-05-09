@@ -10,7 +10,7 @@ import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodypa
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyState.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
-public class BaseEnemy extends Enemy{
+public abstract class BaseEnemy extends Enemy{
 
 	protected ArrayList<BodyPart> essentialBP;
 	protected ArrayList<BodyPart> miscBP;

@@ -12,14 +12,16 @@ public class LightElf extends BaseEnemy{
 
 	public LightElf(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
 			EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
-			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) {
+			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP) {
 		
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP);
-
+		this.description = this.getEnemyDescription();
 	}
 	
 	public String getEnemyDescription() {
-		return super.getEnemyDescription() + " ";	
+		return super.getEnemyDescription() + "un elfo alado. Una criatura de gran belleza, que cuenta con unas grandes alas.\n"
+				+ "Un enemigo temido por su agilidad pero debil a los ataques directos.\n"
+				+ "El elfo te apunta desde lo lejos con su arco, sus alas parecen cada vez brillar más.\n";	
 	}
 	
 	public void setEnemyDescription(String description) {
