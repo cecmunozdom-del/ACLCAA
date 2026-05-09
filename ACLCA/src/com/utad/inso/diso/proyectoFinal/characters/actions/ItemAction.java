@@ -12,7 +12,7 @@ public class ItemAction implements PlayerAction {
 	public void execute(Character you, Character other) {
 		// TODO Auto-generated method stub
 		
-		PlayerBase player = ((PlayerBase)you);
+		Player player = ((Player)you);
 
 		Inventory inv = player.getInventory();
 		int option = inv.menuInventory();

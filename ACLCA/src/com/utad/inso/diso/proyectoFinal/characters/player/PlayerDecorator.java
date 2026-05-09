@@ -2,6 +2,7 @@ package com.utad.inso.diso.proyectoFinal.characters.player;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public abstract class PlayerDecorator extends Player {
@@ -91,4 +92,12 @@ public abstract class PlayerDecorator extends Player {
 		return this.currentState;
 	}
 
+    public Inventory getInventory() {
+		return this.player.getInventory();
+	}
+    
+    public void changeWeapon() {
+    	this.player.changeWeapon();
+    }
+    
 }
