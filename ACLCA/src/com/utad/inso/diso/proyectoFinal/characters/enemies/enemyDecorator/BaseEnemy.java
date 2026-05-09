@@ -4,6 +4,7 @@ import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
+import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
@@ -20,14 +21,15 @@ public abstract class BaseEnemy extends Enemy{
 
 	
 	public BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
-			Weapon weapon, EnemyAction action, CharacterState currentState,
+			Weapon weapon, AttackAction attackAction, EnemyAction enemyAction, CharacterState currentState,
 			ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP) 
 	{
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState);
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction, currentState, enemyAction);
 		this.essentialBP = essentialBP;
 		this.miscBP = miscBP;
 		this.balanceBP = balanceBP;
 		this.currentAttackState = new AgroState();
+		this.description = this.getEnemyDescription();
 		
 	}
 	
