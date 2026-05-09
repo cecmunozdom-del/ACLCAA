@@ -22,7 +22,7 @@ public class Leshy extends BaseEnemy{
 	public String getEnemyDescription() {
 		return super.getEnemyDescription() + "un espíritu antiguo y poderoso. Posee un cráneo de venado como cabeza.\n"
 				+ "Un enemigo de características excepcionales, no muchos de los que se lo han encontrado han vivido para contarlo.\n"
-				+ "El cráneo de venado cuenta con algunas grietas antiguas,sus garras son de un inponente tamaño que podría rasgar hasta las pieles más duraderas.\n";	
+				+ "El cráneo de venado cuenta con algunas grietas antiguas,sus garras son de un imponente tamaño que podría rasgar hasta las pieles más duraderas.\n";	
 	}
 	
 	public void setEnemyDescription(String description) {
