@@ -21,14 +21,15 @@ public abstract class BaseEnemy extends Enemy{
 
 	
 	public BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
-			Weapon weapon, AttackAction attackAction, EnemyAction enemyAction,
+			Weapon weapon, AttackAction attackAction, EnemyAction enemyAction, CharacterState currentState,
 			ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP) 
 	{
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction, enemyAction);
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction, currentState, enemyAction);
 		this.essentialBP = essentialBP;
 		this.miscBP = miscBP;
 		this.balanceBP = balanceBP;
 		this.currentAttackState = new AgroState();
+		this.description = this.getEnemyDescription();
 		
 	}
 	
