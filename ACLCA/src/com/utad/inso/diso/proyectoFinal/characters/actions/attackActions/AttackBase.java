@@ -18,7 +18,7 @@ public class AttackBase extends AttackAction{
 	}
 
 	@Override
-	public <T extends AttackAction> T findAttack(int pos) {
+	public AttackAction findAttack(int pos) {
 		return this;
 	}
 

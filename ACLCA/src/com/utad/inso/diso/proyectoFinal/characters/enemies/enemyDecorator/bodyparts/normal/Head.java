@@ -7,10 +7,12 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Head extends BodyPart {
 
-	public Head(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon, Action action,
-			CharacterState currentState) {
+	public Head(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
+			CombatAction action, CharacterState currentState) {
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState);
 		// TODO Auto-generated constructor stub
 	}
+
+	
 
 }

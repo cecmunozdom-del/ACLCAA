@@ -6,13 +6,13 @@ import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 public class DefState implements EnemyState{
 
 	@Override
-	public void perform(BaseEnemy base, Character character) {
-		// TODO Auto-generated method stub
+	public void handle(BaseEnemy base) {
+		if((base.getCurrentHP() / base.getMaxHp()) > 0.3f) base.setAttackState(new AgroState());
 		
 	}
 
 	@Override
-	public void handle(BaseEnemy base) {
+	public void setCombatActions(BaseEnemy base) {
 		// TODO Auto-generated method stub
 		
 	}

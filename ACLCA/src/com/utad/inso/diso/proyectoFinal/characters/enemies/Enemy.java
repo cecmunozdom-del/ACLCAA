@@ -19,16 +19,6 @@ public abstract class Enemy extends Character{
 		this.action = action;
 	}	
 	
-	
-	//Esto va a ser algo eventualmente confíen
-	public void enemyTturn() {
-		for (BodyPart bodypart : bodyparts) {
-			bodypart.executeAction(this);
-		}
-	}
-	
-	public abstract Action enemyLogic();
-	
 	public CombatAction getCombatAction() {
 		return this.action;
 	}

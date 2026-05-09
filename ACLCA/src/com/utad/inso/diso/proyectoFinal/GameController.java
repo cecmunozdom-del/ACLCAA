@@ -2,6 +2,7 @@ package com.utad.inso.diso.proyectoFinal;
 
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
@@ -26,17 +27,17 @@ public class GameController {
 	//empezamos las rondas
 	
 	
-	public void battle(Character player, Character enemy) {
+	public void battle(Player player, BaseEnemy enemy) {
 		
 		while(!(player.getState() instanceof DeadState) && !(enemy.getState() instanceof DeadState)) {
 			
 			//turno de player
-			Action playerAction = ((Player) player).playerLogic();
+			Action playerAction =  player.playerLogic();
 			playerAction.execute(player, enemy);
 
 			//turno de enemigo
-			Action enemyAction = ((Enemy) enemy).enemyLogic();
-			enemyAction.execute(player, enemy);
+			enemy.enemyLogic();
+			enemy.bodyPartExecute(player);
 						
 
 		}

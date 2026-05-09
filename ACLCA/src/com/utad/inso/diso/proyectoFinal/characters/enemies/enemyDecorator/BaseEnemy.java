@@ -2,6 +2,7 @@ package com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator;
 
 import java.util.*;
 
+import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
@@ -49,16 +50,29 @@ public class BaseEnemy extends Enemy{
 			currentAttackState = new AgroState();
 		
 	}
+
+	public void enemyLogic() {
+		//miramos si está en el state correcto respecto a la vida
+		//cambia la variable current state y cambia la acción de las body parts
+		currentAttackState.handle(this);
+		
+	}
 	
-	
-	/*
-	public void turn(int turnCounter, Character other) {
+	//esto es lo que llama el GameController
+	public void bodyPartExecute(Character other) {
 		
+		for(BodyPart mbp : miscBP) {
+			mbp.getCombatAction().execute(this, other);
+		}
 		
+		for(BodyPart ebp : essentialBP) {
+			ebp.getCombatAction().execute(this, other);
+		}
 		
-		action.execute(this, null);
-		
-	}*/
+		for(BodyPart bbp : balanceBP) {
+			bbp.getCombatAction().execute(this, other);
+		}
+	}
 	
 	public void attachEssentialBP(BodyPart bodyPart) {
 		this.essentialBP.add(bodyPart);
@@ -82,6 +96,10 @@ public class BaseEnemy extends Enemy{
 	}
 	public void removeBalanceBP(BodyPart bodyPart) {
 		this.balanceBP.remove(bodyPart);
+	}
+	
+	public void setAttackState(EnemyState attackState) {
+		this.currentAttackState = attackState;
 	}
 
 
