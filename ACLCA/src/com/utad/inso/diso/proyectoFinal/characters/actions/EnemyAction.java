@@ -1,5 +1,5 @@
 package com.utad.inso.diso.proyectoFinal.characters.actions;
 
-public interface CombatAction extends Action{
+public interface EnemyAction extends Action{
 
 }

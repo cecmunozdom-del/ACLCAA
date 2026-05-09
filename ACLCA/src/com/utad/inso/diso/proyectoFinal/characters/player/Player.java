@@ -12,6 +12,6 @@ public abstract class Player extends Character {
 	}
 	
 	public abstract Player tickDecorator(); //método para quitar los decorators de player cada x turno
-	public abstract Action playerLogic(); //turno de player
+	public abstract PlayerAction playerLogic(); //turno de player
 
 }

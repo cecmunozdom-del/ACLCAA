@@ -6,13 +6,15 @@ import com.utad.inso.diso.proyectoFinal.characters.inventory.edibles.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
-public class ItemAction implements Action {
+public class ItemAction implements PlayerAction {
 
 	@Override
 	public void execute(Character you, Character other) {
 		// TODO Auto-generated method stub
+		
+		PlayerBase player = ((PlayerBase)you);
 
-		Inventory inv = ((PlayerBase)you).getInventory(); //TODO: ¿qué opinamos del cast?
+		Inventory inv = player.getInventory(); //TODO: ¿qué opinamos del cast?
 		int option = inv.menuInventory();
 
 	    switch(option) {
@@ -21,7 +23,7 @@ public class ItemAction implements Action {
             break;
 	    	
 	    case 2:
-            ((PlayerBase)you).changeWeapon(); //TODO: ¿qué opinamos del cast?
+            player.changeWeapon(); //TODO: ¿qué opinamos del cast?
             break;
             
 	    }

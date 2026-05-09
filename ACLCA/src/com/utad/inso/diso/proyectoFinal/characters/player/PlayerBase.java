@@ -11,7 +11,7 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 public class PlayerBase extends Player {
 
 	//protected Level level; TODO: parafernalia de los niveles (state)
-	protected Action action;
+	protected PlayerAction action;
 	protected Inventory inventory;
 	
 	Scanner sc = new Scanner(System.in);
@@ -26,7 +26,7 @@ public class PlayerBase extends Player {
 		return this; //se devuelve él mismo (base)
 	}
 	
-	public Action playerLogic() {
+	public PlayerAction playerLogic() {
 		int selection = menuSelection();
 		return menuLogic(selection);
 	}
@@ -46,7 +46,7 @@ public class PlayerBase extends Player {
 		
 	}
 	
-	public Action menuLogic(int selection) {
+	public PlayerAction menuLogic(int selection) {
 		
 		switch(selection) {
 			
@@ -74,7 +74,7 @@ public class PlayerBase extends Player {
 	}
 	
 	
-	public Action attackAction() {
+	public PlayerAction attackAction() {
 		
 		System.out.println("Elegiste atacar.");
 		this.action = new AttackBase();
@@ -82,7 +82,7 @@ public class PlayerBase extends Player {
 				
 	}
 	
-	public Action defenceAction() {
+	public PlayerAction defenceAction() {
 		
 		System.out.println("Elegiste defenderte.");
 		this.action = new GuardAction();
@@ -90,7 +90,7 @@ public class PlayerBase extends Player {
 		
 	}
 	
-	public Action analyzeAction() {
+	public PlayerAction analyzeAction() {
 		
 		System.out.println("Elegiste analizar al enemigo.");
 		this.action = new AnalyzeAction();
@@ -98,7 +98,7 @@ public class PlayerBase extends Player {
 		
 	}
 	
-	public Action itemAction() {
+	public PlayerAction itemAction() {
 		
 		System.out.println("Elegiste usar algo de tu inventario.");
 		inventory.menuInventory();

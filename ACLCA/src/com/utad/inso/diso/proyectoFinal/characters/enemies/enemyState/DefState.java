@@ -2,6 +2,7 @@ package com.utad.inso.diso.proyectoFinal.characters.enemies.enemyState;
 
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
 
 public class DefState implements EnemyState{
 
@@ -13,8 +14,17 @@ public class DefState implements EnemyState{
 
 	@Override
 	public void setCombatActions(BaseEnemy base) {
-		// TODO Auto-generated method stub
+		for(BodyPart mbp : base.getMiscBP()) {
+			mbp.setCombatAction(mbp.getAttackAction());
+		}
 		
+		for(BodyPart ebp : base.getEssentialBP()) {
+			ebp.setCombatAction(ebp.getAttackAction());
+		}
+		
+		for(BodyPart bbp : base.getBalanceBP()) {
+			bbp.setCombatAction(bbp.getAttackAction());
+		}
 	}
 
 }

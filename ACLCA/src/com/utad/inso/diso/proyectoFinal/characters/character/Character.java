@@ -104,6 +104,10 @@ public abstract class Character {
 		return this.currentState;
 	}
 	
+	public AttackAction getAttackAction() {
+		return this.attackAction;
+	}
+	
 	public void setState(CharacterState state) {
 		this.currentState = state;
 	}
