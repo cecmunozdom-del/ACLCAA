@@ -9,7 +9,7 @@ public class BlindState implements CharacterState{
 	float prevAgility;
 	int prevDodge;
 	
-	int newAgility;
+	float newAgility;
 	int newDodge;
 	
 	public BlindState() {
@@ -36,6 +36,9 @@ public class BlindState implements CharacterState{
 		if(!appliedState) {
 			prevAgility = affected.getAgility();
 			prevDodge = affected.getDodgeChance();
+			newAgility = newAgility * prevAgility / 100;
+			newDodge = newDodge * prevDodge / 100;
+			
 			affected.setAgility(newAgility);
 			affected.setDodge(newDodge);
 			appliedState = true;
