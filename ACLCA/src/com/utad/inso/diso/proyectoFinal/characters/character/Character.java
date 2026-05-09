@@ -118,4 +118,11 @@ public abstract class Character {
 		this.def = def;
 	}
 	
+	public void setAgility(float agility) {
+		this.agility = agility;
+	}
+	
+	public void setDodge(int dodge) {
+		this.dodgeChance = dodge;
+	}
 }
