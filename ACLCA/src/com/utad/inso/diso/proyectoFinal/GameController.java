@@ -32,7 +32,7 @@ public class GameController {
 		while(!(player.getState() instanceof DeadState) && !(enemy.getState() instanceof DeadState)) {
 			
 			//turno de player
-			Action playerAction =  player.playerLogic();
+			PlayerAction playerAction =  player.playerLogic();
 			playerAction.execute(player, enemy);
 
 			//turno de enemigo
