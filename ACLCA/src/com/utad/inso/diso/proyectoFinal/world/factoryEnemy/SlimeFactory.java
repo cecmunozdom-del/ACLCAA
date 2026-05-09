@@ -12,7 +12,7 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
 
 public class SlimeFactory implements EnemyFactory{
-
+	
 	@Override
 	public Weapon createWeapon() {
 		return new SlimeBall(5, 100, null);
@@ -21,7 +21,6 @@ public class SlimeFactory implements EnemyFactory{
 	@Override
 	public ArrayList<BodyPart> createEssentialBP() {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
-		essentialBP.add(new Head("Slime", 30, 5f, 5f, 20f, 5, this.createWeapon(), new AttackBase(100f, 5f), new NormalState(), null));
 		return essentialBP;
 	}
 
