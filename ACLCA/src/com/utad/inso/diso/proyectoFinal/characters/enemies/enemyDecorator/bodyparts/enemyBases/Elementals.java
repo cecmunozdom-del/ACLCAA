@@ -3,6 +3,7 @@ package com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyp
 import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
+import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
@@ -10,14 +11,15 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Elementals extends BaseEnemy{
 	
+
 	public Elementals(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-			EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
-			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP) {
-		
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP);
-		this.description = this.getEnemyDescription();
+			AttackAction attackAction, EnemyAction enemyAction, CharacterState currentState,
+			ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP) {
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction, enemyAction, currentState, essentialBP, miscBP,
+				balanceBP);
+		// TODO Auto-generated constructor stub
 	}
-	
+
 	public String getEnemyDescription() {
 		return super.getEnemyDescription() + "un espíritu guardián de este mundo. Con un aspecto indecriptible para la comprensión de un humano aparte de una composición elemental.\n "
 				+ "\n Un enemigo temible que no parece tener ningun aspecto a su contra.\n"

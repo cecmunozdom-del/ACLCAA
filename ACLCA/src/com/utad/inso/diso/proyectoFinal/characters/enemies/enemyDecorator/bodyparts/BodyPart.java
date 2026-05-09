@@ -1,15 +1,16 @@
 package com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
+import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public abstract class BodyPart extends Enemy{
 
-	public BodyPart(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon, EnemyAction action,
-			CharacterState currentState) {
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState);
+	public BodyPart(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, 
+			Weapon weapon, AttackAction attackAction, CharacterState currentState, EnemyAction enemyAction) {
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction, currentState, enemyAction);
 		// TODO Auto-generated constructor stub
 	}
 	
