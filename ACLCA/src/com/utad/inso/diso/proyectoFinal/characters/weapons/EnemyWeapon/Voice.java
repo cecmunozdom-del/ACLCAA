@@ -4,9 +4,9 @@ import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.CharacterState;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
-public class Scream extends Weapon{
+public class Voice extends Weapon{
 
-	public Scream(float dmg, int hitRate, WeaponType weapontype) {
+	public Voice(float dmg, int hitRate, WeaponType weapontype) {
 		super(dmg, hitRate, weapontype);
 	}
 	
