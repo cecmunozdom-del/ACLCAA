@@ -150,7 +150,7 @@ public abstract class BaseEnemy extends Enemy{
 	}
 	public void removeBalanceBP(BodyPart bodyPart) {
 		this.balanceBP.remove(bodyPart);
-	}
+	}*/
 	
 	public void setAttackState(EnemyState attackState) {
 		this.currentAttackState = attackState;
@@ -166,7 +166,7 @@ public abstract class BaseEnemy extends Enemy{
 	
 	public ArrayList<BodyPart> getBalanceBP(){
 		return this.balanceBP;
-	}*/
+	}
 
 	public String getEnemyDescription() {
 		return "Ante ti se encuentra ";
