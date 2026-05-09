@@ -1,10 +1,8 @@
 package com.utad.inso.diso.proyectoFinal.characters.skills;
 
-import java.util.Random;
 
 import com.utad.inso.diso.proyectoFinal.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
-import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackDecorator;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 

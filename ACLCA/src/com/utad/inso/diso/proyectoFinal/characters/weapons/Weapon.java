@@ -28,4 +28,7 @@ public abstract class Weapon {
 	
 	//public void weaponApplyState(Character other, CharacterState weaponApplyState) {}
 
+	public int getHitRate() {
+		return this.hitRate;
+	}
 }
