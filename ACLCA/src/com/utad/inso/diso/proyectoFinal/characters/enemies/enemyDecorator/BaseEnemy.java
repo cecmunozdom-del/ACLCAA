@@ -38,12 +38,6 @@ public abstract class BaseEnemy extends Enemy{
 	@Override
 	public void takeDmg(float dmg) {
 		super.takeDmg(dmg);
-<<<<<<< Updated upstream
-=======
-<<<<<<< HEAD
-=======
->>>>>>> Stashed changes
-		//checkStrat();
 	}
 	
 	//todos los métodos aquí dentro son protected para que no se lo puede 
@@ -64,20 +58,6 @@ public abstract class BaseEnemy extends Enemy{
 		if(essentialBP.size() <= 0) {
 			this.currentState = new DeadState();
 		}
-<<<<<<< Updated upstream
-		
-	}
-	
-	//si no hay partes del cuerpo que mantengan el balance del enemigo, las partes esenciales se vuelven vulnerables
-	protected void checkBalanceBP() {
-		if(balanceBP.size() <= 0 && hasBalance) {
-			for(BodyPart ebp : essentialBP) {
-				ebp.setDodge(5);
-			}
-			hasBalance = false;
-		}
-=======
->>>>>>> Stashed changes
 		
 	}
 	
@@ -90,7 +70,6 @@ public abstract class BaseEnemy extends Enemy{
 			hasBalance = false;
 		}
 		
->>>>>>> 8a6efd7ec037cb3fb5478018a3f1a3c3728bd382
 	}
 
 	//quitamos las partes del cuerpo que estén muertas
