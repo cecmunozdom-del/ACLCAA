@@ -21,7 +21,7 @@ public abstract class AttackAction implements PlayerAction, EnemyAction{
 		return 1;
 	}
 
-	public abstract <T extends AttackAction> T findAttack(int pos);
+	public abstract AttackAction findAttack(int pos);
 	
 
 }
