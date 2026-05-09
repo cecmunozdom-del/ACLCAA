@@ -14,8 +14,15 @@ public class Hel extends BaseEnemy{
 			EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
 			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) {
 		
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP,
-				descripction);
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP);
+
 	}
 
+	public String getEnemyDescription() {
+		return super.getEnemyDescription() + "";	
+	}
+	
+	public void setEnemyDescription(String description) {
+		this.description = description;
+	}	
 }

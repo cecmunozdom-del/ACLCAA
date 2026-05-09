@@ -15,9 +15,17 @@ public class Leshy extends BaseEnemy{
 			EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
 			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) {
 		
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP,
-				descripction);
-		
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP);
+	}
+	
+	public String getEnemyDescription() {
+		return super.getEnemyDescription() + "un espíritu "
+				+ "Un enemigo de características excepcionales, no muchos de los que se lo han encontrado han vivido para contarlo "
+				+ "";	
+	}
+	
+	public void setEnemyDescription(String description) {
+		this.description = description;
 	}
 
 }
