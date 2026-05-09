@@ -4,6 +4,11 @@ import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 
 public class AttackBase extends AttackAction{
 
+	public AttackBase(float hitRate, float dmg) {
+		super(hitRate, dmg, 0);
+		// TODO Auto-generated constructor stub
+	}
+
 	@Override
 	public void execute(Character you, Character other) {
 		// TODO Auto-generated method stub

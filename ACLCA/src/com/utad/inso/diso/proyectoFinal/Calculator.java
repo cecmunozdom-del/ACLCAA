@@ -15,24 +15,46 @@ public class Calculator {
 	
 	public static Calculator getInstance() {
 		if (instance == null) {
-			System.out.println("QuickSoup is null");
 			instance = new Calculator();
-		}
-		else 
-			System.out.println("QuickSoup exists");
-		
+		}	
 
 		return instance;
 	}
 	
-	public static void calculateDmg (Character you, Character other) {
-		float dmg = you.getDmg();
-		float def = other.getDef();
+	public void attackLogic (AttackAction attack, Character you, Character other) {
+	Random random = new Random();
 		
-		float actualDmg = dmg/def;
+	if(random.nextInt(100) > attack.getHitRate() * you.getWeapon().getHitRate()) {
+		//TODO observable???
+		System.out.println(you.getName() + " ha fallado el ataque...");
+		return;
+	}
+
+	if (random.nextInt(100) < other.getDodgeChance()) {
+		System.out.println("¡¡¡" + other.getName() + " ha esquivado el ataque!!!");
+		return;	
 	}
 	
-	public static AttackAction chooseAttack(AttackAction attacks, int numDecorators) {
+	if (random.nextInt(100) < attack.getEffectRate()) {
+		attack.applyState(you, other);
+	}
+		other.takeDmg(attack.getDmg() / other.getDef());
+		
+	}
+	
+	public AttackAction chooseAttack(AttackAction attacks) {
 		Random random = new Random();
+		int randomAttack = random.nextInt(attacks.getPos());
+		randomAttack++;
+		return attacks.findAttack(randomAttack);		
+		
+	}
+	
+	public boolean rngCalculator(int range, int value) {
+		Random random = new Random();
+		int rng = random.nextInt(range);
+		if(rng < value) 	return true;
+		else return false;
+		
 	}
 }

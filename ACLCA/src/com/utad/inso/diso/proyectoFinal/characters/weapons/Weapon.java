@@ -17,19 +17,7 @@ public abstract class Weapon {
 		this.weapontype = weapontype;
 	}
 	public void attack(Character you, Character other) {
-		Random random = new Random();
-		
-		if(random.nextInt(100) > hitRate) {
-			//TODO obseervable???
-			System.out.println(you.getName() + " ha fallado el ataque...");
-			return;
-		}
-
-		if (random.nextInt(100) < other.getDodgeChance()) {
-			System.out.println("¡¡¡" + other.getName() + " ha esquivado el ataque!!!");
-			return;	
-		}
-		other.takeDmg(dmg / other.getDef());
+	
 		//if(random.nextInt(100) < dodgeChance) {
 			//takeDmg(actualDmg)
 	}
@@ -40,4 +28,7 @@ public abstract class Weapon {
 	
 	//public void weaponApplyState(Character other, CharacterState weaponApplyState) {}
 
+	public int getHitRate() {
+		return this.hitRate;
+	}
 }

@@ -3,13 +3,11 @@ package com.utad.inso.diso.proyectoFinal.characters.actions.attackActions;
 public abstract class AttackDecorator extends AttackAction{
 	
 	protected AttackAction base;
-	protected float dmg;
-	protected float hitRate;
 	protected float effectRate;
 	
 	public AttackDecorator(AttackAction base, float dmg, float hitRate, float effectRate){
+		super(hitRate, dmg);
 		this.base = base;
-		this.dmg = dmg;
 		this.hitRate=hitRate;
 		this.effectRate=effectRate;
 	}
