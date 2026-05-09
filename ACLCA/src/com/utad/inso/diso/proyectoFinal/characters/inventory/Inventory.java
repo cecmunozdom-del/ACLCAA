@@ -7,16 +7,18 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Inventory {
 	
-	Scanner sc = new Scanner (System.in);
+	Scanner sc;
 	
 	protected ArrayList<Edible> edibles;
 	protected ArrayList<PlayerWeapons> weapons;
 	//protected ArrayList<Armors> armors
 	
 	public Inventory() {
-		edibles = new ArrayList<>();
-	    weapons = new ArrayList<>();
+		edibles = new ArrayList<Edible>();
+	    weapons = new ArrayList<PlayerWeapons>();
 		//armors = new ArrayList<>();
+	    
+	    sc = new Scanner (System.in);
 	}
 	
 	public int menuInventory() {
@@ -30,19 +32,12 @@ public class Inventory {
 			//System.out.println("3 - Armaduras");
 			option = sc.nextInt();
 		}while(option < 1 || option > 2);
-	
-		switch(option) {
-			case 1 : showPotions();  break;
-			case 2 : showWeapons(); break;
-			//case 3 : this.showArmors(); break;
-			default : System.out.println("Opción no válida"); 
-		}
 		
 		return option;
 		
 	}
 	
-	public void showPotions() {
+	public void showEdibles() {
 		
 		System.out.println("- Consumibles -\n");
 		for(int i = 0; i < edibles.size(); i++) {
@@ -79,6 +74,7 @@ public class Inventory {
 		}while(selected < 0 || selected > edibles.size());
 		
 		Edible edibleSelected = edibles.get(selected - 1);
+		edibles.remove(selected -1);
 		System.out.println("Consumible aplicado");
 		return edibleSelected;
 		

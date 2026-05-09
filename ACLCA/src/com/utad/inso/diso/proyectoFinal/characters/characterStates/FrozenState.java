@@ -6,13 +6,13 @@ public class FrozenState implements CharacterState{
 	
 	//Dismunuye agilidad
 	//Disminuye esquividad
-	boolean appliedState = false;
+	boolean appliedState;
 	float prevDef;
-	int newDef;
+	float newDef;
 
 	public FrozenState() {
 		prevDef = 0;
-		
+		appliedState = false;
 		//40% defense Reduction
 		newDef = 40;
 	}
@@ -32,6 +32,7 @@ public class FrozenState implements CharacterState{
 		
 		if(!appliedState) {
 			prevDef = affected.getDef();
+			newDef = newDef * prevDef/100;
 			affected.setDef(newDef);
 			appliedState = true;
 		}
