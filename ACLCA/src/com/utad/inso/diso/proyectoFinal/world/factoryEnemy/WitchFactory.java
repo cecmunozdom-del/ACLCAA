@@ -13,7 +13,7 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
 
-public class WitchFactory implements FactoryEnemy{
+public class WitchFactory implements EnemyFactory{
 
 	@Override
 	public Weapon createWeapon() {
