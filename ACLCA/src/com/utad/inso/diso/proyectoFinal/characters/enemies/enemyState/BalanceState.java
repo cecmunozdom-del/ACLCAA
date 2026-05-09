@@ -11,5 +11,11 @@ public class BalanceState implements EnemyState{
 		
 	}
 
+	@Override
+	public void setCombatActions(BaseEnemy base) {
+		// TODO Auto-generated method stub
+		
+	}
+
 	
 }
