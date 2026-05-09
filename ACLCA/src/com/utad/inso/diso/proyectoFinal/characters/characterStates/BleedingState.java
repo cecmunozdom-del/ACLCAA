@@ -10,6 +10,7 @@ public class BleedingState implements CharacterState {
 	}
 	
 	public void applyState(Character affected) {
+		//TODO esto le va a quitar un 20% de la vida queremos eso?
 		affected.takeDmg(affected.getMaxHp()*0.2f);		
 	}
 
