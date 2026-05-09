@@ -20,13 +20,11 @@ public class WitchFactory implements EnemyFactory{
 		return new NoWeapon();
 	}
 
-	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-	//		EnemyAction action, CharacterState currentState) 	
 	@Override
 	public ArrayList<BodyPart> createEssentialBP() {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
 		//(float hitRate, float dmg)
-		essentialBP.add(new Head("Cabeza de la bruja", 0, 0f, 0f, 0f, 0, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), null));
+		essentialBP.add(new Head("Cabeza de la bruja", 30, 0f, 2f, 0f, 40, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return essentialBP;
 	}
 
@@ -34,15 +32,15 @@ public class WitchFactory implements EnemyFactory{
 	public ArrayList<BodyPart> createMiscBP() {
 		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
 		//(float dmg, int hitRate, WeaponType weapontype);
-		miscBP.add(new Arm("Brazo derecha", 0, 0f, 0f, 0f, 0, new Wand(0f, 0, WeaponType.POISON), new AttackBase(0f, 0f), new NormalState(), null));
-		miscBP.add(new Arm("Brazo izquierda", 0, 0f, 0f, 0f, 0, new Dagger(0f, 0, WeaponType.POISON), new AttackBase(0f, 0f), new NormalState(), null));
+		miscBP.add(new Arm("Brazo derecha", 10, 2f, 5f, 0f, 5, new Wand(0f, 0, WeaponType.POISON), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		miscBP.add(new Arm("Brazo izquierda", 10, 2f, 5f, 0f, 5, new Dagger(0f, 0, WeaponType.POISON), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return miscBP;
 	}
 
 	@Override
 	public ArrayList<BodyPart> createBalanceBP() {
 		ArrayList<BodyPart> balanceBP = new ArrayList<BodyPart>();
-		balanceBP.add(new Legs("Piernas",  0, 0f, 0f, 0f, 0, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), null));
+		balanceBP.add(new Legs("Piernas", 15, 0f, 5f, 0f, 5, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return balanceBP;
 	}
 
@@ -55,7 +53,7 @@ public class WitchFactory implements EnemyFactory{
 		//BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
 		//Weapon weapon, AttackAction attackAction, EnemyAction enemyAction, CharacterState currentState,
 		//ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)
-		return new Witch("Bruja Piruja", 0, 0f, 0f, 0f, 0, this.createWeapon(), new AttackBase(100f, 5f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
+		return new Witch("Bruja Piruja", 100, 0f, 20f, 0f, 10, this.createWeapon(), new AttackBase(100f, 5f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
 	}
 
 }
