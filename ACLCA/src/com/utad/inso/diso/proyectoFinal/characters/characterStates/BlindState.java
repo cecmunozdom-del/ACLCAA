@@ -43,4 +43,5 @@ public class BlindState implements CharacterState{
 		
 	}
 	
+	
 }

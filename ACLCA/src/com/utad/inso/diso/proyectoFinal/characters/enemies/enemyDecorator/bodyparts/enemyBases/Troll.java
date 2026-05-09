@@ -23,7 +23,7 @@ public class Troll extends BaseEnemy{
 	public String getEnemyDescription() {
 		return super.getEnemyDescription() + "una gran montaña de carne. El olor es repulsivo.\n"
 				+ "Un enemigo de grandes dimensiones y con gran potencia de ataque.\n"
-				+ "El troll levanta en sus manos un gran pilar, parece que depende de sus piernas para no axabar aplastado por el mismo.\n";	
+				+ "El troll levanta en sus manos un gran pilar, parece que depende de sus piernas para no acabar aplastado por el mismo.\n";	
 	}
 	
 	public void setEnemyDescription(String description) {
