@@ -20,6 +20,12 @@ public abstract class Enemy extends Character{
 		this.action = enemyAction;
 	}
 	
+	public void armourUp() {
+		float defense = getDef() + 10;
+		
+		if(defense < 60)
+			setDef(getDef() + 10);
+	}
 	
 	/*
 	public Enemy(String name, int maxHp, float dmg, float def, float agility,  int dodgeChance,
