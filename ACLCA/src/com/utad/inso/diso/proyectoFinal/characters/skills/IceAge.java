@@ -1,13 +1,15 @@
-package com.utad.inso.diso.proyectoFinal.characters.actions.attackActions;
+package com.utad.inso.diso.proyectoFinal.characters.skills;
 
 import java.util.Random;
 
+import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
+import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackDecorator;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
-import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.characterStates.FrozenState;
 
-public class Combustion extends AttackDecorator{
+public class IceAge extends AttackDecorator{
 
-	public Combustion(AttackAction base, float dmg, float hitRate, float effectRate) {
+	public IceAge(AttackAction base, float dmg, float hitRate, float effectRate) {
 		super(base, dmg, hitRate, effectRate);
 	}
 	
@@ -24,8 +26,8 @@ public class Combustion extends AttackDecorator{
 			return;	
 		}
 		if(random.nextInt(100)<effectRate) {
-			System.out.println(you.getName() + " se ha quemado");
-			other.setState(new BurnedState());
+			System.out.println(you.getName() + " se ha congelado");
+			other.setState(new FrozenState());
 		}
 		other.takeDmg(dmg / other.getDef());
 	}
@@ -33,6 +35,5 @@ public class Combustion extends AttackDecorator{
 	public AttackAction getBase() {
 		return this.base;
 	}
-	
 
 }
