@@ -6,4 +6,5 @@ public class BlindState implements CharacterState{
 	//Dismunuye agilidad
 	//Disminuye esquividad
 	
+	
 }
