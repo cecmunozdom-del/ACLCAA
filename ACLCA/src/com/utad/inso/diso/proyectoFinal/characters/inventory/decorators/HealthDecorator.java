@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.characters.inventory;
+package com.utad.inso.diso.proyectoFinal.characters.inventory.decorators;
 
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 

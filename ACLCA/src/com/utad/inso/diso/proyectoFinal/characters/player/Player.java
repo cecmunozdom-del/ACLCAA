@@ -2,6 +2,7 @@ package com.utad.inso.diso.proyectoFinal.characters.player;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
+import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
 
 public abstract class Player extends Character {
@@ -13,5 +14,8 @@ public abstract class Player extends Character {
 	
 	public abstract Player tickDecorator(); //método para quitar los decorators de player cada x turno
 	public abstract PlayerAction playerLogic(); //turno de player
+	
+	public abstract Inventory getInventory();
+	public abstract void changeWeapon();
 
 }

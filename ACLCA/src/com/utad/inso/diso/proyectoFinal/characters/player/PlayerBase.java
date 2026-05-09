@@ -29,12 +29,9 @@ public class PlayerBase extends Player {
 	
 
 
-	public void useEdible() {
-		Edibles edibleSelected = inventory.chooseEdible();
-		
-		if(edibleSelected instanceof AgilityEdible) {
-			//esto lo tengo que pensar hold it
-		}
+	public Edible useEdible() {
+		Edible edibleSelected = inventory.chooseEdible();
+		return edibleSelected;
 	}
 	
 	public void changeWeapon() {

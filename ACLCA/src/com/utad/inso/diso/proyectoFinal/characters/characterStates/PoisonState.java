@@ -11,6 +11,7 @@ public class PoisonState implements CharacterState{
 
 	@Override
 	public void applyState(Character affected) {
+		//TODO esto le va a quitar el 70% de la vida máxima es demasiado
 		affected.takeDmg(affected.getMaxHp()*0.7f);		
 	}
 }
