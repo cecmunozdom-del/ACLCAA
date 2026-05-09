@@ -11,8 +11,6 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Wolf extends BaseEnemy{
 	
-
-
 	//Atributos
 	private Wolf wolf;
 	
