@@ -11,7 +11,8 @@ public class BurnedState implements DamageOverTimeState{
 
 	@Override
 	public void applyState(Character affected) {
-		affected.takeDmg(affected.getMaxHp()*0.5f);					
+		affected.takeDmg(affected.getMaxHp()*0.05f);			
+
 	}
 
 }

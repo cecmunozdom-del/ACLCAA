@@ -11,7 +11,6 @@ public class PoisonState implements DamageOverTimeState{
 
 	@Override
 	public void applyState(Character affected) {
-		//TODO esto le va a quitar el 70% de la vida máxima es demasiado
-		affected.takeDmg(affected.getMaxHp()*0.7f);		
+		affected.takeDmg(affected.getMaxHp()*0.07f);		
 	}
 }
