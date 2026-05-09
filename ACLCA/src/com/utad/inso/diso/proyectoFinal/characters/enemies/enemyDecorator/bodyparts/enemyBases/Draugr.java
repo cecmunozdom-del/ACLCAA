@@ -14,14 +14,16 @@ public class Draugr extends BaseEnemy{
 			EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
 			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) {
 		
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP,
-				descripction);
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP);
 		
 	}
 	
 	public String enemyDescription() {
-		return super.enemyDescription() + "un guerrero caído. El olor a putrefacción es nauseabundo así como su aspecto\n "
+		return super.getEnemyDescription() + "un guerrero caído. El olor a putrefacción es nauseabundo así como su aspecto\n "
 				+ "Un enemigo de fuerza sobre humana, aunque lentos y no muy resistentes.\n"
 				+ "Ante la apariencia descompuesta del Draugr, puedes observar cómo su hinchado brazo derecho sujeta una espada";
+	}
+	public void setEnemyDescription(String description) {
+		this.description = description;
 	}
 }

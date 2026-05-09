@@ -17,14 +17,16 @@ public class Wolf extends BaseEnemy{
 			EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
 			ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) {
 		
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP,
-				descripction);
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState, essentialBP, miscBP, balanceBP);
+
 		this.wolf = null; //esto empieza siendo null y luego guardará la referencia del lobo que llame si está herido
 	}
 	
+	public String getEnemyDescription() {
+		return super.getEnemyDescription() + " ";	
+	}
 	
-	
-	
-	
-
+	public void setEnemyDescription(String description) {
+		this.description = description;
+	}
 }

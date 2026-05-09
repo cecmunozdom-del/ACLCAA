@@ -21,13 +21,12 @@ public class BaseEnemy extends Enemy{
 	
 	public BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
 			Weapon weapon, EnemyAction action, CharacterState currentState,
-			ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String description) 
+			ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP) 
 	{
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState);
 		this.essentialBP = essentialBP;
 		this.miscBP = miscBP;
 		this.balanceBP = balanceBP;
-		this.description = description;
 		this.currentAttackState = new AgroState();
 		
 	}
@@ -114,7 +113,10 @@ public class BaseEnemy extends Enemy{
 		return this.balanceBP;
 	}
 
-	public String enemyDescription() {
+	public String getEnemyDescription() {
 		return "Ante ti se encuentra ";
+	}
+	public void setEnemyDescription(String description) {
+		this.description = description;
 	}
 }
