@@ -27,4 +27,10 @@ public class Banshee extends BaseEnemy{
 	public void setEnemyDescription(String description) {
 		this.description = description;
 	}
+	
+	@Override
+	//hacemos este override porque no tiene piernas
+	protected void checkBalanceBP() {
+		
+	}
 }
