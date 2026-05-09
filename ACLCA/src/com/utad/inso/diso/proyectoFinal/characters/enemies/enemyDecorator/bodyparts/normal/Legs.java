@@ -9,8 +9,8 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 public class Legs extends BodyPart{
 
 	public Legs(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-			AttackAction attackAction, CharacterState currentState, EnemyAction enemyAction) {
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction, currentState, enemyAction);
+			EnemyAction action, CharacterState currentState) {
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState);
 		// TODO Auto-generated constructor stub
 	}
 

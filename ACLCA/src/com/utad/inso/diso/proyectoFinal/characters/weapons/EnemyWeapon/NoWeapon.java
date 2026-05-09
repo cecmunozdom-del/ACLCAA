@@ -4,8 +4,8 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class NoWeapon extends Weapon{
 
-	public NoWeapon(float dmg, int hitRate, WeaponType weapontype) {
-		super(dmg, hitRate, weapontype);
+	public NoWeapon() {
+		super(0f, 0, WeaponType.NORMAL);
 	}
 
 }
