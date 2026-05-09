@@ -12,24 +12,18 @@ public class ItemAction implements Action {
 	public void execute(Character you, Character other) {
 		// TODO Auto-generated method stub
 
-		Inventory inv = ((PlayerBase)you).getInventory(); //TODO: ¿qué opinamos de esto?
+		Inventory inv = ((PlayerBase)you).getInventory(); //TODO: ¿qué opinamos del cast?
 		int option = inv.menuInventory();
 
 	    switch(option) {
 	    	case 1:
-	            Edible edible = inv.chooseEdible();
-	
-	            if(edible != null) {
-	                edible.use(((PlayerBase)you));
-	            }
+	            
             break;
 	    	
 	    case 2:
-            PlayerWeapons weapon = inv.choosePlayerWeapon();
-	            if(weapon != null) {
-	            	((PlayerBase)you).setWeapon(weapon);
-	            }
+            ((PlayerBase)you).changeWeapon(); //TODO: ¿qué opinamos del cast?
             break;
+            
 	    }
 			
 			

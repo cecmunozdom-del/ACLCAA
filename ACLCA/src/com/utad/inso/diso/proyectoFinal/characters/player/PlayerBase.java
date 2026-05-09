@@ -5,7 +5,8 @@ import java.util.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
-import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
+import com.utad.inso.diso.proyectoFinal.characters.inventory.edibles.*;
+import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class PlayerBase extends Player {
 
@@ -104,6 +105,24 @@ public class PlayerBase extends Player {
 		
 		this.action = new ItemAction();
 		return action;
+		
+	}
+	
+	public void useEdible() {
+		Edibles edibleSelected = inventory.chooseEdible();
+		
+		if(edibleSelected instanceof AgilityEdible) {
+			//esto lo tengo que pensar hold it
+		}
+	}
+	
+	public void changeWeapon() {
+		
+		Weapon actualWeapon = this.getWeapon();
+		PlayerWeapons newWeapon = inventory.choosePlayerWeapon();
+		
+		this.setWeapon(newWeapon); 
+		if(actualWeapon != null) inventory.addWeapon(actualWeapon); //se añade al arraylist el arma nueva
 		
 	}
 	

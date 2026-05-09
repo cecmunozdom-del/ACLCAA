@@ -9,7 +9,7 @@ public class Inventory {
 	
 	Scanner sc = new Scanner (System.in);
 	
-	protected ArrayList<Edible> edibles;
+	protected ArrayList<Edibles> edibles;
 	protected ArrayList<PlayerWeapons> weapons;
 	//protected ArrayList<Armors> armors
 	
@@ -27,9 +27,9 @@ public class Inventory {
 			System.out.println("¿Qué quieres usar?");
 			System.out.println("1 - Comestibles");
 			System.out.println("2 - Armas");
-			System.out.println("3 - Armaduras");
+			//System.out.println("3 - Armaduras");
 			option = sc.nextInt();
-		}while(option < 1 || option > 3);
+		}while(option < 1 || option > 2);
 	
 		switch(option) {
 			case 1 : showPotions();  break;
@@ -69,7 +69,7 @@ public class Inventory {
 	}
 	*/
 	
-	public Edible chooseEdible() {
+	public Edibles chooseEdible() {
 		
 		int selected = 0;
 		
@@ -78,7 +78,7 @@ public class Inventory {
 			selected = sc.nextInt();
 		}while(selected < 0 || selected > edibles.size());
 		
-		Edible edibleSelected = edibles.get(selected - 1);
+		Edibles edibleSelected = edibles.get(selected - 1);
 		System.out.println("Consumible aplicado");
 		return edibleSelected;
 		
@@ -94,9 +94,33 @@ public class Inventory {
 		}while(selected < 0 || selected > edibles.size());
 		
 		PlayerWeapons weaponSelected = weapons.get(selected - 1);
+		weapons.remove(selected - 1); //se quita del arraylist el arma antigua
 		System.out.println("Arma equipada");
 		return weaponSelected;
 	
 	}
+	
+	//Métodos add y remove de los ArrayList
+	public void addEdible(Edibles newEdible) {
+		edibles.add(newEdible);
+	}
+	
+	public void removeEdible(int index) {
+		edibles.remove(index); //revisar
+	}
+	
+	public void addWeapon(Weapon actualWeapon) {
+		weapons.add((PlayerWeapons) actualWeapon); //revisar casteo este
+	}
+	
+	public PlayerWeapons getWeapon(int index) {
+		return weapons.get(index);
+	}
+	
+	public void removeWeapon(int index) {
+		weapons.remove(index); //revisar
+	}
+
+	
 	
 }

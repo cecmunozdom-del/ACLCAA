@@ -2,7 +2,7 @@ package com.utad.inso.diso.proyectoFinal.characters.inventory.edibles;
 
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
-public class HealthEdible extends Edible {
+public class HealthEdible extends Edibles {
 	
 	public static final int EFFECT = 15;
 	public static final String DESCRIPTION = TYPE + "HP +" + EFFECT;
