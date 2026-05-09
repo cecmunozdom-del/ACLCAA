@@ -9,13 +9,9 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 public class Arm extends BodyPart{
 
 	public Arm(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-			EnemyAction action, CharacterState currentState) {
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, action, currentState);
+			AttackAction attackAction, CharacterState currentState, EnemyAction enemyAction) {
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction, currentState, enemyAction);
 		// TODO Auto-generated constructor stub
 	}
-
-
-
-	
 
 }
