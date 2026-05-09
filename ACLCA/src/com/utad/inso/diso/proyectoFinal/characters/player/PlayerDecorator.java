@@ -44,7 +44,7 @@ public abstract class PlayerDecorator extends Player {
 	}
 	
 	@Override
-	public Action playerLogic() {
+	public Action playerLogic () {
 		return null;
 		// TODO Auto-generated method stub
 		

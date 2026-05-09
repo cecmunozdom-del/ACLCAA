@@ -14,18 +14,18 @@ public class ItemAction implements PlayerAction {
 		
 		PlayerBase player = ((PlayerBase)you);
 
-		Inventory inv = player.getInventory(); //TODO: ¿qué opinamos del cast?
+		Inventory inv = player.getInventory();
 		int option = inv.menuInventory();
 
 	    switch(option) {
 	    	case 1:
-	            
-            break;
+	    		Edible chosenEdible = inv.chooseEdible();
+	    		chosenEdible.applyEffect(player);
+	    		break;
 	    	
-	    case 2:
-            player.changeWeapon(); //TODO: ¿qué opinamos del cast?
-            break;
-            
+		    case 2:
+	            player.changeWeapon();
+	            break;
 	    }
 			
 			
