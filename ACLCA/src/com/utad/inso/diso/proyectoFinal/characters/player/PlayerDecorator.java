@@ -1,6 +1,7 @@
 package com.utad.inso.diso.proyectoFinal.characters.player;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
+import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
@@ -19,8 +20,9 @@ public abstract class PlayerDecorator extends Player {
 	public PlayerDecorator(Player player) {
         super(player.getName(),  player.getMaxHp(), player.getDmg(), 
         		player.getDef(), player.getAgility(),
-        		player.getDodgeChance(), player.getWeapon());
+        		player.getDodgeChance(), player.getWeapon(), player.getAttackAction());
         this.player = player;
+
     }
 	
 	

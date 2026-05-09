@@ -11,17 +11,20 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class PlayerBase extends Player {
 
+
 	//protected Level level; TODO: parafernalia de los niveles (state)
 	protected Inventory inventory;
 	protected PlayerActionMenu menu;
 	
-	
-	public PlayerBase(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon) {
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon);
+	public PlayerBase(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
+			Weapon weapon, AttackAction attackAction) {
+		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction);
+
 		this.inventory = new Inventory();
 		this.menu = new PlayerActionMenu();
 		// TODO Auto-generated constructor stub
 	}
+
 	
 	public Player tickDecorator() {
 		return this; //se devuelve él mismo (base)

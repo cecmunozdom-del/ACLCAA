@@ -68,7 +68,7 @@ public class PlayerActionMenu {
 	public PlayerAction attackAction() {
 		
 		System.out.println("Elegiste atacar.");
-		this.action = new AttackBase();
+		this.action = new AttackBase(95, 1);
 		return action;
 				
 	}
