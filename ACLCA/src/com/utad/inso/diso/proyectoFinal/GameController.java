@@ -34,8 +34,7 @@ public class GameController {
 			playerAction.execute(player, enemy);
 
 			//turno de enemigo
-			enemy.enemyLogic();
-			enemy.bodyPartExecute(player);
+			enemy.enemyTurn(player);
 						
 
 		}
