@@ -12,17 +12,18 @@ import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
 public class Main {
 
 	public static void main(String[] args) {
+		System.out.println("PRUEBAS");
 		GameController game = GameController.getInstance();
 		
 		game.startGame();
 		
-		/*
+		
 		AttackAction a = new AttackBase(95, 10);
-		//a = new LokiCalvary(a, 20, 95, 95);
-		a = new Combustion(a, 30, 90, 90);
+		//a = new LokiCalvary(a);
+		a = new Combustion(a);
 		
 		Player player = new PlayerBase("Prueba", 100, 30, 10, 10, 5, new Sword(15, 95, WeaponType.FIRE), a);
-		BaseEnemy enemy = new WolfFactory().createEnemy();
+		BaseEnemy enemy = new WolfFactory().createEnemy(WeaponType.NORMAL);
 		
 		player.setPlayerAction(a);
 		
@@ -34,7 +35,7 @@ public class Main {
 		System.out.println(enemy.getCurrentHP());
 		
 		player.getPlayerAction().execute(player, enemy);
-		*/
+		
 	}
 
 }

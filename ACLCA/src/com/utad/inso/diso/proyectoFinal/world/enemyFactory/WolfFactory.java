@@ -50,7 +50,7 @@ public class WolfFactory implements EnemyFactory {
 
 	//@Override
 	public BaseEnemy createEnemy(WeaponType weaponType) {
-		return new Wolf("Lobo", 100, 0f, 40f, 0f, 10, this.createWeapon(weaponType), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(weaponType), this.createMiscBP(weaponType), this.createBalanceBP(weaponType));
+		return new Wolf("Lobo", 20, 0f, 40f, 0f, 10, this.createWeapon(weaponType), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(weaponType), this.createMiscBP(weaponType), this.createBalanceBP(weaponType));
 	}
 
 }

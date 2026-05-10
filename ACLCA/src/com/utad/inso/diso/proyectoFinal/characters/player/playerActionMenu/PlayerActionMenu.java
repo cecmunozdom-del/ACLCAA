@@ -6,6 +6,7 @@ import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
@@ -24,19 +25,68 @@ public class PlayerActionMenu {
 		menuLogic(selection, player);
 	}
 	
+	
+	//MENÚ PARA BODYPARTS
 	//este método devuelve qué bodypart queremos atacar si tenemos un attackAction, si no devuelve el enemy tal cual
 	public Enemy chooseAffectedBP(Player player, BaseEnemy enemy) {
 		
 		if(!(player.getPlayerAction() instanceof AttackAction)) return enemy;
 		else {
-			//TODO: hacer menu para que se puedan elegir las bodyparts
-			//que primero se elija el tipo de bodypart, luego se muestren los arrays y se elija de ahí
-			//se devuelve lo que se elija
-			return enemy;
+
+			int type = menuBPType();
+			ArrayList<BodyPart> selectedList = null;
+			
+			switch (type){
+				
+			case 1:
+				selectedList = enemy.getEssentialBP();
+				break;
+				
+			case 2:
+				selectedList = enemy.getMiscBP();
+				break;
+				
+			case 3:
+				selectedList = enemy.getBalanceBP();
+				break;
+				
+			}
+			
+			if (selectedList == null || selectedList.isEmpty()) {
+				return enemy;
+			}
+			
+			int option = 0;
+			do {
+				enemy.showBodyParts(selectedList);
+				System.out.println("Elige: ");
+				option = sc.nextInt();
+			}while (option < 1 || option > selectedList.size());
+			
+			return selectedList.get(option - 1);
+			
 		}
 		
 	}
 	
+	private int menuBPType() {
+		
+		int selected = 0;
+		
+		do {
+			System.out.println("Elige qué tipo de parte corporal vas a atacar: ");
+			System.out.println("1 - Esencial");
+			System.out.println("2 - Miscelánea");
+			System.out.println("3 - De balance");
+			selected = sc.nextInt();
+		}while(selected < 1 || selected > 3);
+	
+		return selected;
+		
+	}
+	
+	
+	//MENÚ DE TURNO PLAYER
 	private int menuSelection() {
 		
 		int selection = 0;
@@ -77,6 +127,7 @@ public class PlayerActionMenu {
 		
 	}
 	
+	//MENÚ DE TIPO DE ATAQUE
 	private void attackAction(Player player) {
 		
 		System.out.println("Elegiste atacar.");
@@ -128,5 +179,6 @@ public class PlayerActionMenu {
 		player.setPlayerAction(new ItemAction());
 		
 	}
+	
 	
 }

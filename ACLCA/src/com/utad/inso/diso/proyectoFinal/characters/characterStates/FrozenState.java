@@ -27,8 +27,6 @@ public class FrozenState implements CharacterState{
 
 	@Override
 	public void applyState(Character affected) {
-		// TODO Auto-generated method stub
-
 		
 		if(!appliedState) {
 			prevDef = affected.getDef();

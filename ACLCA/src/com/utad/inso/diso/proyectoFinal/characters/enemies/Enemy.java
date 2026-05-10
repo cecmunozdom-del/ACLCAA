@@ -13,6 +13,7 @@ public abstract class Enemy extends Character{
 
 	
 	protected EnemyAction action; //esto es una combat accion para que el enemigo no pueda tener acciones del player como "Items"
+	
 	public Enemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
 			AttackAction attackAction,  CharacterState currentState,EnemyAction enemyAction) {
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction);
@@ -27,13 +28,6 @@ public abstract class Enemy extends Character{
 			setDef(getDef() + 10);
 	}
 	
-	/*
-	public Enemy(String name, int maxHp, float dmg, float def, float agility,  int dodgeChance,
-			     Weapon weapon, EnemyAction action, CharacterState currentState) {
-		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, currentState);
-		this.action = action;
-	}	
-	*/
 	public EnemyAction getEnemyAction() {
 		return this.action;
 	}
