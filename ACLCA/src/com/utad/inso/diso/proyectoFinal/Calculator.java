@@ -53,7 +53,7 @@ public class Calculator {
 		
 		other.takeDmg(attack.getDmg() * (100 - other.getDef()) * 0.01f);
 		try {
-			Thread.sleep(3000);
+			Thread.sleep(1000);
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
