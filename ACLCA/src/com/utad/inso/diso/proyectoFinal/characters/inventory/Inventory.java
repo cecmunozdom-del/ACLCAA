@@ -63,7 +63,7 @@ public class Inventory {
 		do {
 			System.out.println("¿Cuál eliges? ->");
 			selected = sc.nextInt();
-		}while(selected < 0 || selected > edibles.size());
+		}while(selected <= 0 || selected > edibles.size());
 		
 		Edible edibleSelected = edibles.get(selected - 1);
 		edibles.remove(selected -1);
