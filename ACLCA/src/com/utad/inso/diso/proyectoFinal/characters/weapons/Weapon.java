@@ -17,14 +17,13 @@ public abstract class Weapon {
 		this.hitRate = hitRate;
 		this.weapontype = weapontype;
 	}
-	public void attack(Character you, Character other) {
-	
-		Calculator calc = Calculator.getInstance();
-		calc.attackLogic(this, you, other);
-	}
 	
 	public String WeaponString() {
 		return " con "; //Poner el principio en Armas para que quede cómo "X ha atacado a Y con ARMA" 
+	}
+	
+	public WeaponType getWeaponType() {
+		return this.weapontype;
 	}
 	
 	//public void weaponApplyState(Character other, CharacterState weaponApplyState) {}

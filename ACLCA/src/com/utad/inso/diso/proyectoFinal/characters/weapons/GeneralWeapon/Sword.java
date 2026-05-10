@@ -19,6 +19,4 @@ public class Sword extends PlayerWeapons{
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);
 	}
-	
-	//public void weaponType(Character other, CharacterState weaponApplyState) {}
 }

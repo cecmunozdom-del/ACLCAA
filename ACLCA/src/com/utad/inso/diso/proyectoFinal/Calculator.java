@@ -44,7 +44,7 @@ public class Calculator {
 			System.out.println("¡¡¡" + other.getName() + " no ha podido esquivar el ataque!!!");
 			
 			if (random.nextInt(100) < attack.getEffectRate()) {
-				attack.applyState(other);
+				attack.applyState(you, other);
 			}
 		}
 		
