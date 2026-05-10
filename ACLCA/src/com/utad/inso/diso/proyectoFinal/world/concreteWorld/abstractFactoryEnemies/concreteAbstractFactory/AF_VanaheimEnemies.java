@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.world.abstractFactory.concreteFactory;
+package com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.concreteAbstractFactory;
 
 import java.util.*;
 
@@ -7,10 +7,10 @@ import com.utad.inso.diso.proyectoFinal.characters.skills.Frozen.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Poison.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
-import com.utad.inso.diso.proyectoFinal.world.abstractFactory.*;
-import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
+import com.utad.inso.diso.proyectoFinal.enemyFactory.*;
+import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.*;
 
-public class AF_Vanaheim extends AbstractFactoryEnemy{
+public class AF_VanaheimEnemies extends AbstractFactoryEnemies{
 	
 	private final int TAM = 5;
 	

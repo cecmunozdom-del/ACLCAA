@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.world.abstractFactory.concreteFactory;
+package com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.concreteAbstractFactory;
 
 import java.util.*;
 
@@ -15,10 +15,10 @@ import com.utad.inso.diso.proyectoFinal.characters.skills.Bleeding.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
-import com.utad.inso.diso.proyectoFinal.world.abstractFactory.*;
-import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
+import com.utad.inso.diso.proyectoFinal.enemyFactory.*;
+import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.*;
 
-public class AF_Midgard extends AbstractFactoryEnemy{
+public class AF_MidgardEnemies extends AbstractFactoryEnemies{
 	
 	private final int TAM = 5;
 
