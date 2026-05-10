@@ -19,7 +19,7 @@ public class Banshee extends BaseEnemy{
 				balanceBP);
 		// TODO Auto-generated constructor stub
 	}
-	public String enemyDescription() {
+	public String getEnemyDescription() {
 		return super.getEnemyDescription() + "el espírutu de una anciana vestida de luto.\n"
 				+ "Su cabellera pelirroja está despeinada por un viento que no parece existir.\n"
 				+ "Un enemigo veloz y duradero, pero no muy resistentes.\n"
