@@ -20,8 +20,6 @@ public class LeshyFactory implements EnemyFactory{
 		return new PowerOfNature(60f, 85, WeaponType.NORMAL);
 	}
 
-	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-	//		EnemyAction action, CharacterState currentState) 	
 	@Override
 	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType) {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
@@ -48,13 +46,6 @@ public class LeshyFactory implements EnemyFactory{
 
 	@Override
 	public BaseEnemy createEnemy(WeaponType weaponType) {
-		//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-		//EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
-		//ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)
-		
-		//BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
-		//Weapon weapon, AttackAction attackAction, EnemyAction enemyAction, CharacterState currentState,
-		//ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)
 		return new Leshy("Leshy", 150, 0f, 50f, 25f, 85, this.createWeapon(weaponType), new AttackBase(0f, 0f), new AttackBase(0f, 0f), new NormalState(), this.createEssentialBP(weaponType), this.createMiscBP(weaponType), this.createBalanceBP(weaponType));
 	}
 }

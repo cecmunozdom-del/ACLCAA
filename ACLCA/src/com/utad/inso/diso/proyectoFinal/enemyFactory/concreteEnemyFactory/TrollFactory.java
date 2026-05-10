@@ -20,9 +20,7 @@ public class TrollFactory implements EnemyFactory {
 	public Weapon createWeapon(WeaponType weaponType) {
 		return new NoWeapon();
 	}
-
-	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-	//		EnemyAction action, CharacterState currentState) 	
+	
 	@Override
 	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType) {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();

@@ -21,8 +21,6 @@ public class BansheeFactory implements EnemyFactory{
 		return new NoWeapon();
 	}
 
-	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-	//		EnemyAction action, CharacterState currentState) 	
 	@Override
 	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType) {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
@@ -48,13 +46,6 @@ public class BansheeFactory implements EnemyFactory{
 
 	@Override
 	public BaseEnemy createEnemy(WeaponType weaponType) {
-		//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-		//EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
-		//ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)
-		
-		//BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
-		//Weapon weapon, AttackAction attackAction, EnemyAction enemyAction, CharacterState currentState,
-		//ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)
 		return new Banshee("Banshee", 50, 0f, 30f, 0f, 10, this.createWeapon(weaponType), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(weaponType), this.createMiscBP(weaponType), this.createBalanceBP(weaponType));
 	}
 }
