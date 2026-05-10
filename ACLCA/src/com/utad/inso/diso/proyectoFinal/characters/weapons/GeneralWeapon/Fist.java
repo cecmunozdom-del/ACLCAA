@@ -1,7 +1,5 @@
 package com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon;
 
-import com.utad.inso.diso.proyectoFinal.characters.character.Character;
-import com.utad.inso.diso.proyectoFinal.characters.characterStates.CharacterState;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Fist extends PlayerWeapons{
@@ -13,5 +11,7 @@ public class Fist extends PlayerWeapons{
 	public String WeaponString(){
 		return super.WeaponString()+" los puños"+"\n";
 	}
-
+	public String WeaponGetName(){
+		return "Puño";
+	}
 }

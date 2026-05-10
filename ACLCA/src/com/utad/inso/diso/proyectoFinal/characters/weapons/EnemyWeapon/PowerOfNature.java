@@ -16,4 +16,7 @@ public class PowerOfNature extends Weapon{
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);
 	}
+	public String WeaponGetName(){
+		return "Poder de la naturaleza";
+	}
 }

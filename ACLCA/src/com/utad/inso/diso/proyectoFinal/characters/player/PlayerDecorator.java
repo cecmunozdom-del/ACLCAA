@@ -1,7 +1,6 @@
 package com.utad.inso.diso.proyectoFinal.characters.player;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
-import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.*;
@@ -26,6 +25,9 @@ public abstract class PlayerDecorator extends Player {
 
     }
 	
+	public void showStats() {
+		this.player.showStats();
+	}
 	
 	@Override
 	public Player tickDecorator() {

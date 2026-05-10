@@ -1,20 +1,29 @@
 package com.utad.inso.diso.proyectoFinal;
 
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
+import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
+import com.utad.inso.diso.proyectoFinal.characters.inventory.edibles.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Bleeding.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Fire.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Frozen.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Light.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Poison.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.*;
 import com.utad.inso.diso.proyectoFinal.world.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.concreteAbstractFactory.*;
 
-import java.util.Scanner;
+import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 
 public class GameController {
+	
+	Random random = new Random();
 	
 	//singleton
 	private static GameController gameController;
@@ -40,12 +49,12 @@ public class GameController {
 		//Bucle while que lo juega 
 		while(i<6) {
 			levelCreation(i);
-			playLevel();
+			playLevel(player);
 			i++;
 		}		
 	}
 	
-	//Método para setear todos los parametros del player al inicar la partida
+	//Método para setear todos los parametros del player al iniciar la partida
 	private void playerSetUp(){
 		//Seteamos las Skills con las que empieza el Player
 		AttackAction a = new AttackBase(95, 10);
@@ -72,18 +81,33 @@ public class GameController {
 				this.currentWorld = new Midgard("Midgard", new AF_MidgardEnemies());
 				break;
 			case 1:
+				player.setAttackAction(new BloodBoon(player.getAttackAction()));
+				player.setAttackAction(new CorpsePiler(player.getAttackAction()));
+				player.setAttackAction(new LokiCalvary(player.getAttackAction()));
 				this.currentWorld = new Muspelheim("Muspelheim", new AF_MuspelheimEnemies());
 				break;
 			case 2:
+				player.setAttackAction(new Combustion(player.getAttackAction()));
+				player.setAttackAction(new RoilingMagma(player.getAttackAction()));
+				player.setAttackAction(new FlamesOfHelheim(player.getAttackAction()));
 				this.currentWorld = new Nilfheim("Nilfheim", new AF_NilfheimEnemies());
 				break;
 			case 3:
+				player.setAttackAction(new IceMist(player.getAttackAction()));
+				player.setAttackAction(new IceStorm(player.getAttackAction()));
+				player.setAttackAction(new IceAge(player.getAttackAction()));
 				this.currentWorld = new Vanaheim("Vanaheim", new AF_VanaheimEnemies());
 				break;
 			case 4:
+				player.setAttackAction(new PoisonMist(player.getAttackAction()));
+				player.setAttackAction(new GasSecrete(player.getAttackAction()));
+				player.setAttackAction(new JormungandrDecay(player.getAttackAction()));
 				this.currentWorld = new Alfheim("Alfheim", new AF_AlfheimEnemies());
 				break;
 			case 5:
+				player.setAttackAction(new LightBeam(player.getAttackAction()));
+				player.setAttackAction(new MimirWell(player.getAttackAction()));
+				player.setAttackAction(new ValhallaShine(player.getAttackAction()));
 				this.currentWorld = new Helheim("Helheim", new AF_HelheimEnemies());
 				break;
 			default:
@@ -91,7 +115,10 @@ public class GameController {
 		}
 	}
 	
-	private void playLevel() {
+	private void playLevel(Player player) {
+		
+		player.setCurrentHP(player.getMaxHp());
+		
 		do {
 			//sacamos el proximo enemigo, el primero en la lista
 			BaseEnemy nextEnemy = this.currentWorld.getEnemyList().getFirst();
@@ -102,16 +129,9 @@ public class GameController {
 		}while(this.currentWorld.getEnemyList().size() > 0);
 	}
 	
-	//faltan facade, observer
-	
-	//set up player
-	
-	//crear primer mundo (midgard)
-	
-	//empezamos las rondas
-	
-	
 	private void battle(Player player, BaseEnemy enemy) {
+		
+		System.out.println("Te enfrentas a "+ enemy.getName());
 		
 		//si el enemigo tiene más agilidad, empieza el
 		if(enemy.getAgility() > player.getAgility()) {
@@ -139,9 +159,46 @@ public class GameController {
 			//TODO: ENEMY APPLY STATE
 			player.getState().applyState(player);
 		}
+		
+		//Gestión de muerte de enemigo y loot
 		if(enemy.getState() instanceof DeadState) {
 			points+=1;
 			System.out.println(enemy.getName()+" ha sido derrotado\n");
+			System.out.println("Parece que ha soltado algo... Lo recoges.");
+			
+			int chance = random.nextInt(2);
+			
+			if(chance == 0) {
+				
+				ArrayList<Edible> edibles = new ArrayList<>();
+
+				edibles.add(new AgilityEdible());
+				edibles.add(new CureAll());
+				edibles.add(new DefenseEdible());
+				edibles.add(new HealthEdible());
+				edibles.add(new StrengthEdible());
+
+				int num = random.nextInt(edibles.size());
+
+				player.getInventory().addEdible(edibles.get(num));
+				System.out.println("Se ha añadido un nuevo consumible a tu inventario.");
+				
+			} else {
+				
+				ArrayList<PlayerWeapons> weapons = new ArrayList<>();
+
+				weapons.add(new Bow(20, 80, WeaponType.NORMAL));
+				weapons.add(new Dagger(20, 80, WeaponType.NORMAL));
+				weapons.add(new Fist(20, 80, WeaponType.NORMAL));
+				weapons.add(new Sword(20, 80, WeaponType.NORMAL));
+				
+				int num = random.nextInt(weapons.size());
+
+				player.getInventory().addWeapon(weapons.get(num));
+				System.out.println("Se ha añadido un nuevo consumible a tu inventario.");
+				
+			}
+				
 		}
 	}
 	
