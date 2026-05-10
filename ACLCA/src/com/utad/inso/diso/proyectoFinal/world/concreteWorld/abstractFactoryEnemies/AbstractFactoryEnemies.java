@@ -11,6 +11,7 @@ public abstract class AbstractFactoryEnemies {
 	
 	//Atributos
 	protected EnemyFactory factory;
+	protected int TAM = 5;
 	
 	//Métodos
 	public abstract ArrayList<BaseEnemy> createWorldEnemyList();
