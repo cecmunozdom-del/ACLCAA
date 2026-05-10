@@ -2,14 +2,16 @@ package com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.menu
 
 import java.util.*;
 
+import com.utad.inso.diso.proyectoFinal.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
 public class BodyPartsMenu implements MenuStrategy {
-
-	Scanner sc = new Scanner(System.in);
 	
 	@Override
 	public int showMenu(Player player) {
+		
+		Scanner sc = GameController.getInstance().getScanner();
+		
 		int selected = 0;
 		
 		do {
@@ -17,7 +19,7 @@ public class BodyPartsMenu implements MenuStrategy {
 			System.out.println("0 - Atrás \n1 - Esencial \n2 - Miscelánea\n 3 - De balance");
 			selected = sc.nextInt();
 		}while(selected < 1 || selected > 3);
-	
+		
 		return selected;
 		
 	}

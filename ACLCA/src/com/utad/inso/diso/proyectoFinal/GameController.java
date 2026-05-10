@@ -18,11 +18,13 @@ public class GameController {
 	
 	//singleton
 	private static GameController gameController;
+	private Scanner sc;
 	private Player player;
 	private World currentWorld;
 	private int points;
 	
 	private GameController() {
+		this.sc = new Scanner(System.in); //el ÚNICO scanner de toda la partida
 		
 	}
 	
@@ -52,12 +54,11 @@ public class GameController {
 		a = new SigurdStone(a);
 		
 		//Escaneamos para saber el nombre
-		Scanner sc = new Scanner(System.in);
 		System.out.print("Introduce tu nombre: ");
+		
         String nombre = sc.nextLine();
         //Creamos al Player
 		this.player = new PlayerBase(nombre, 100, 30, 10, 10, 5, new Sword(15, 95, WeaponType.NORMAL), a);
-		sc.close();
 	}
 	
 	//Metodo que crea el nivel
@@ -139,5 +140,9 @@ public class GameController {
 		System.out.println("\t \t FELICIDADES");
 		System.out.println("has acabado LAS MARAVILLOSAS AVENTURAS DE ODÍN Y SUS AMIGOS: DECORATORS Y PAQUETES, EL RETORNO DE ROYALBATTLE");
 		System.out.println("Tu puntuación final es de "+ points);
+	}
+	
+	public Scanner getScanner() {
+		return this.sc;
 	}
 }

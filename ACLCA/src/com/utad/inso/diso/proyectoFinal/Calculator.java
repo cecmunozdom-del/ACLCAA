@@ -50,7 +50,7 @@ public class Calculator {
 		
 		System.out.println("dmg: " +attack.getDmg() + " def: "+other.getDef()+" actualDmg: "+attack.getDmg() * (other.getDef() * 0.01f));
 		
-		other.takeDmg(attack.getDmg() * (other.getDef() * 0.01f));
+		other.takeDmg(attack.getDmg() * (100 - other.getDef()) * 0.01f);
 			
 		return true;
 			

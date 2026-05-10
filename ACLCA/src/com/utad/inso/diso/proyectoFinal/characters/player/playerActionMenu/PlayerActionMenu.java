@@ -2,6 +2,7 @@ package com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu;
 
 import java.util.*;
 
+import com.utad.inso.diso.proyectoFinal.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
@@ -17,7 +18,7 @@ public class PlayerActionMenu {
 	private MenuStrategy menuStrategy = new TurnMenu();;
 	
 	public PlayerActionMenu() {
-		sc = new Scanner(System.in);
+		sc = GameController.getInstance().getScanner();
 	}
 	
 	public void setStrategy(MenuStrategy menuStrategy) {
@@ -142,6 +143,7 @@ public class PlayerActionMenu {
 				if (selectedList == null || selectedList.isEmpty()) {
 					return enemy;
 				}
+				
 				
 				int option = 0;
 				do {

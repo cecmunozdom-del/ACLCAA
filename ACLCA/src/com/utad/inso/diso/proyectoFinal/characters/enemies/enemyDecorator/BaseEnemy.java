@@ -117,6 +117,7 @@ public abstract class BaseEnemy extends Enemy{
 		//miramos si está en el state correcto respecto a la vida
 		//cambia la variable current state y cambia la acción de las body parts
 		currentAttackBehaviour.handle(this);
+		currentAttackBehaviour.setCombatActions(this);
 		
 	}
 
