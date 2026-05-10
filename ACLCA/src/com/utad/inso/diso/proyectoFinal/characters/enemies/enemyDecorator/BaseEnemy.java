@@ -7,8 +7,8 @@ import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyBehaviour.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
-import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyState.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public abstract class BaseEnemy extends Enemy{
@@ -16,7 +16,7 @@ public abstract class BaseEnemy extends Enemy{
 	protected ArrayList<BodyPart> essentialBP;
 	protected ArrayList<BodyPart> miscBP;
 	protected ArrayList<BodyPart> balanceBP;
-	protected EnemyState currentAttackState;
+	protected EnemyBehaviour currentAttackState;
 	protected String description;
 	protected boolean hasBalance;
 
@@ -29,7 +29,7 @@ public abstract class BaseEnemy extends Enemy{
 		this.essentialBP = essentialBP;
 		this.miscBP = miscBP;
 		this.balanceBP = balanceBP;
-		this.currentAttackState = new AgroState();
+		this.currentAttackState = new AgroBehaviour();
 		this.description = this.getEnemyDescription();
 		this.hasBalance = true;
 		
@@ -151,7 +151,7 @@ public abstract class BaseEnemy extends Enemy{
 		this.balanceBP.remove(bodyPart);
 	}*/
 	
-	public void setAttackState(EnemyState attackState) {
+	public void setAttackState(EnemyBehaviour attackState) {
 		this.currentAttackState = attackState;
 	}
 	

@@ -1,9 +1,9 @@
-package com.utad.inso.diso.proyectoFinal.characters.enemies.enemyState;
+package com.utad.inso.diso.proyectoFinal.characters.enemies.enemyBehaviour;
 
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 
-public class BalanceState implements EnemyState{
+public class BalancedBehaviour implements EnemyBehaviour{
 
 	@Override
 	public void handle(BaseEnemy base) {
