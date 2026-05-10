@@ -13,7 +13,7 @@ public class PoisonMist extends Skills{
 	
 	@Override
 	public void applyState(Character you, Character other) {
-		other.setState(new PoisonState());
+		other.getState().handle(new PoisonState(), other);
 	}
 	
 	public AttackAction getBase() {

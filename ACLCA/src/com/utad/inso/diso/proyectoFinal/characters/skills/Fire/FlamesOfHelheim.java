@@ -13,7 +13,7 @@ public class FlamesOfHelheim extends Skills{
 	
 	@Override
 	public void applyState(Character you, Character other) {
-		other.setState(new BurnedState());
+		other.getState().handle(new BurnedState(), other);
 	}
 	
 	public AttackAction getBase() {

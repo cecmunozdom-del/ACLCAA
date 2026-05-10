@@ -13,7 +13,7 @@ public class NormalState implements CharacterState{
 		//No aplica nada		
 	}
 	@Override
-	public String StateDescription() {
+	public String stateDescription() {
 		return "";
 	}
 }

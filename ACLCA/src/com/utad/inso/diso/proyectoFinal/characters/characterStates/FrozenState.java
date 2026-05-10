@@ -36,7 +36,7 @@ public class FrozenState implements CharacterState{
 		}
 	}
 	@Override
-	public String StateDescription() {
+	public String stateDescription() {
 		return "está congelado";
 	}
 	
