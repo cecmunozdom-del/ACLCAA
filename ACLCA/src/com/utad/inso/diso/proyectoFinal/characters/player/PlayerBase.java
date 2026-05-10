@@ -42,6 +42,11 @@ public class PlayerBase extends Player {
 	public void changeWeapon() {
 		
 		Weapon actualWeapon = this.getWeapon();
+		if(inventory.getWeapons().isEmpty()) {
+			System.out.println("No tienes armas");
+			return;
+		}
+			
 		PlayerWeapons newWeapon = inventory.choosePlayerWeapon();
 		
 		this.setWeapon(newWeapon); 
