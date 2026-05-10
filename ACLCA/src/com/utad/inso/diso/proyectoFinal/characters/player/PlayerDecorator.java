@@ -3,7 +3,6 @@ package com.utad.inso.diso.proyectoFinal.characters.player;
 import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
-import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.*;
@@ -28,6 +27,9 @@ public abstract class PlayerDecorator extends Player {
 
     }
 	
+	public void showStats() {
+		this.player.showStats();
+	}
 	
 	@Override
 	public Player tickDecorator() {
@@ -140,9 +142,13 @@ public abstract class PlayerDecorator extends Player {
     public void setPlayerAction(PlayerAction action) {
     	this.player.setPlayerAction(action);
     }
+    
 	public PlayerAction getPlayerAction() {
 		return this.player.getPlayerAction();
 	}
-
-
+	
+	public void setCurrentHP(int hp) {
+		this.currentHp = hp;
+	}
+    
 }

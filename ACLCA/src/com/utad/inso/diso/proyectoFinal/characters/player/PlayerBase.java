@@ -1,20 +1,14 @@
 package com.utad.inso.diso.proyectoFinal.characters.player;
 
-import java.util.*;
-
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
-import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
-import com.utad.inso.diso.proyectoFinal.characters.inventory.edibles.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class PlayerBase extends Player {
 
-
-	//protected Level level; TODO: parafernalia de los niveles (state)
 	protected Inventory inventory;
 	protected PlayerActionMenu menu;
 	protected PlayerAction action;
@@ -94,5 +88,20 @@ public class PlayerBase extends Player {
 	}
 
 	
+	@Override
+	public void setCurrentHP(int hp) {
+		this.currentHp = hp;
+	}
+
+	@Override
+	public void showStats() {
+		System.out.println("\t Estadísticas de "+ name);
+		System.out.println("Vida actual: " + maxHp);
+		System.out.println("Daño: " + dmg);
+		System.out.println("Defensa " + def);
+		System.out.println("Agilidad: " + agility);
+		System.out.println("Posibiliad de esquive: " + dodgeChance);
+		System.out.println("Arma: " + weapon);
+	}
 	
 }

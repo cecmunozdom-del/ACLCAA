@@ -3,7 +3,7 @@ package com.utad.inso.diso.proyectoFinal.characters.player;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
-import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.Enemy;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.*;
@@ -17,6 +17,7 @@ public abstract class Player extends Character {
 	}
 	
 	public void playerTurn(BaseEnemy enemy) {
+		this.showStats();
 		this.getMenu().playerLogic(this);
 		//se le pasa el player con los decorators que tenga desde el que se llame este
 		Enemy target = this.getMenu().chooseAffectedBP(this, enemy);
@@ -29,7 +30,7 @@ public abstract class Player extends Character {
 	public abstract PlayerAction getPlayerAction();
 	public abstract void setPlayerAction(PlayerAction action);
 	public abstract PlayerActionMenu getMenu();
-	
+	public abstract void showStats();
 	//metodos en los que los decorators hacen su propia cosa
 	public abstract Player tickDecorator(); //método para quitar los decorators de player cada x turno
 

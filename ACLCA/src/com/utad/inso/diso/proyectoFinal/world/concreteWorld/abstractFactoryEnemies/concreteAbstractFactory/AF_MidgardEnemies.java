@@ -13,7 +13,6 @@ import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemi
 
 public class AF_MidgardEnemies extends AbstractFactoryEnemies{
 	
-	private final int TAM = 5;
 
 	@Override
 	public ArrayList<BaseEnemy> createWorldEnemyList() {

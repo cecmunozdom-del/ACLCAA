@@ -11,4 +11,7 @@ public class Pillar extends Weapon{
 	public String WeaponString(){
 		return super.toString()+" un pilar descomunal"+"\n";
 	}
+	public String WeaponGetName(){
+		return "Pilar";
+	}
 }

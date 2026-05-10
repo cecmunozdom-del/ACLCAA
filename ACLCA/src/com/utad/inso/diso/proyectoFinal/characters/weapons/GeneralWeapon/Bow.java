@@ -16,5 +16,7 @@ public class Bow extends PlayerWeapons{
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);
 	}
-
+	public String WeaponGetName(){
+		return "Arco";
+	}
 }

@@ -31,4 +31,7 @@ public abstract class Weapon {
 	public int getHitRate() {
 		return this.hitRate;
 	}
+	public String WeaponGetName(){
+		return "";
+	}
 }

@@ -1,6 +1,8 @@
 package com.utad.inso.diso.proyectoFinal;
 
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
+import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
+import com.utad.inso.diso.proyectoFinal.characters.inventory.edibles.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Bleeding.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Fire.*;
@@ -14,13 +16,15 @@ import com.utad.inso.diso.proyectoFinal.world.concreteWorld.*;
 import com.utad.inso.diso.proyectoFinal.world.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.concreteAbstractFactory.*;
 
-import java.util.Scanner;
+import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 
 public class GameController {
+	
+	Random random = new Random();
 	
 	//singleton
 	private static GameController gameController;
@@ -46,12 +50,12 @@ public class GameController {
 		//Bucle while que lo juega 
 		while(i<6) {
 			levelCreation(i);
-			playLevel();
+			playLevel(player);
 			i++;
 		}		
 	}
 	
-	//Método para setear todos los parametros del player al inicar la partida
+	//Método para setear todos los parametros del player al iniciar la partida
 	private void playerSetUp(){
 		//Seteamos las Skills con las que empieza el Player
 		AttackAction a = new AttackBase(95, 10);
@@ -112,7 +116,13 @@ public class GameController {
 		}
 	}
 	
-	private void playLevel() {
+	private void playLevel(Player player) {
+		
+		//se cura el player
+		player.setCurrentHP(player.getMaxHp());
+		
+		System.out.println("BIENVENIDO AL MUNDO " + currentWorld.getName());
+		
 		do {
 			//sacamos el proximo enemigo, el primero en la lista
 			BaseEnemy nextEnemy = this.currentWorld.getEnemyList().getFirst();
@@ -120,19 +130,15 @@ public class GameController {
 			
 			this.battle(player, nextEnemy);
 			
-		}while(this.currentWorld.getEnemyList().size() > 0);
+		} while(this.currentWorld.getEnemyList().size() > 0);
+		
+		//termina el mundo
+		System.out.println("¡HAS SALIDO DE ESTE MUNDO, CON NUEVAS HABILIDADES!");
 	}
 	
-	//faltan facade, observer
-	
-	//set up player
-	
-	//crear primer mundo (midgard)
-	
-	//empezamos las rondas
-	
-	
 	private void battle(Player player, BaseEnemy enemy) {
+		
+		System.out.println("Te enfrentas a "+ enemy.getName());
 		
 		//si el enemigo tiene más agilidad, empieza el
 		if(enemy.getAgility() > player.getAgility()) {
@@ -164,9 +170,46 @@ public class GameController {
 			//TODO: ENEMY APPLY STATE
 			player.getState().applyState(player);
 		}
+		
+		//Gestión de muerte de enemigo y loot
 		if(enemy.getState() instanceof DeadState) {
 			points+=1;
 			System.out.println(enemy.getName()+" ha sido derrotado\n");
+			System.out.println("Parece que ha soltado algo... Lo recoges.");
+			
+			int chance = random.nextInt(2);
+			
+			if(chance == 0) {
+				
+				ArrayList<Edible> edibles = new ArrayList<>();
+
+				edibles.add(new AgilityEdible());
+				edibles.add(new CureAll());
+				edibles.add(new DefenseEdible());
+				edibles.add(new HealthEdible());
+				edibles.add(new StrengthEdible());
+
+				int num = random.nextInt(edibles.size());
+
+				player.getInventory().addEdible(edibles.get(num));
+				System.out.println("Se ha añadido un nuevo consumible a tu inventario.");
+				
+			} else {
+				
+				ArrayList<PlayerWeapons> weapons = new ArrayList<>();
+
+				weapons.add(new Bow(20, 80, WeaponType.NORMAL));
+				weapons.add(new Dagger(20, 80, WeaponType.NORMAL));
+				weapons.add(new Fist(20, 80, WeaponType.NORMAL));
+				weapons.add(new Sword(20, 80, WeaponType.NORMAL));
+				
+				int num = random.nextInt(weapons.size());
+
+				player.getInventory().addWeapon(weapons.get(num));
+				System.out.println("Se ha añadido un nuevo consumible a tu inventario.");
+				
+			}
+				
 		}
 	}
 	
