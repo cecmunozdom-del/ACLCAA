@@ -13,4 +13,9 @@ public class BleedingState implements CharacterState {
 		affected.takeDmg(affected.getMaxHp()*0.02f);		
 	}
 
+	@Override
+	public String StateDescription() {
+		return "está sangrando";
+	}
+	
 }

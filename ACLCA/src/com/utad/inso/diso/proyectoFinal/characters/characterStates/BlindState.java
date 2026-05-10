@@ -45,6 +45,9 @@ public class BlindState implements CharacterState{
 		}
 		
 	}
-	
+	@Override
+	public String StateDescription() {
+		return "está cegado";
+	}
 	
 }

@@ -13,4 +13,8 @@ public class RottenState implements CharacterState {
 	public void applyState(Character affected) {
 		affected.takeDmg(affected.getMaxHp()*0.09f);			
 	}
+	@Override
+	public String StateDescription() {
+		return "está podrido";
+	}
 }

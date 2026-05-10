@@ -12,4 +12,8 @@ public class NormalState implements CharacterState{
 	public void applyState(Character affected) {
 		//No aplica nada		
 	}
+	@Override
+	public String StateDescription() {
+		return "";
+	}
 }
