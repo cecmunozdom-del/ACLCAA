@@ -28,9 +28,13 @@ public abstract class Skills extends AttackDecorator{
 		}
 		if(random.nextInt(100)<effectRate) {
 			System.out.println(other.getName() + " se ha quemado");
-			state.applyState(other);
+			applyState(other);
 		}
 		other.takeDmg(dmg / other.getDef());
+	}
+	
+	public void applyState(Character other) {
+		other.setState(null);
 	}
 
 }

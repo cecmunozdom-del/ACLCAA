@@ -25,12 +25,12 @@ public class AFMidgardEnemy extends AbstractFactoryEnemy{
 	@Override
 	public ArrayList<BaseEnemy> createWorldEnemyList() {
 		Random rand = new Random();
-		BaseEnemy baseEnemy;
 		ArrayList<BaseEnemy> enemyList = new ArrayList<BaseEnemy>();
 		for(int i = 0; i < TAM; i++) {
+			BaseEnemy baseEnemy;
 			if(i == TAM - 1) {
 				this.factory = new TrollFactory();
-				baseEnemy = factory.createEnemy();
+				baseEnemy = factory.createEnemy(WeaponType.NORMAL);
 				baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction(), 0f, 0f, 0f));
 				baseEnemy.setAttackAction(new CorpsePiler(baseEnemy.getAttackAction(), 0f, 0f, 0f));
 				baseEnemy.setAttackAction(new LokiCalvary(baseEnemy.getAttackAction(), 0f, 0f, 0f));
@@ -40,7 +40,7 @@ public class AFMidgardEnemy extends AbstractFactoryEnemy{
 				int numRandom = rand.nextInt(3);
 				if(numRandom == 0 || numRandom == 1) {
 					this.factory = new WolfFactory();
-					baseEnemy = factory.createEnemy();
+					baseEnemy = factory.createEnemy(WeaponType.NORMAL);
 					baseEnemy.setAttackAction(new FenrirRoar(baseEnemy.getAttackAction(), 0f, 0f, 0f));
 					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction(), 0f, 0f, 0f));
 					baseEnemy.setAttackAction(new BloodBoon(baseEnemy.getAttackAction(), 0f, 0f, 0f));
@@ -48,7 +48,7 @@ public class AFMidgardEnemy extends AbstractFactoryEnemy{
 					enemyList.add(baseEnemy);
 				}else {
 					this.factory = new DraugrFactory();
-					baseEnemy = factory.createEnemy();
+					baseEnemy = factory.createEnemy(WeaponType.NORMAL);
 					baseEnemy.setAttackAction(new BloodBoon(baseEnemy.getAttackAction(), 0f, 0f, 0f));
 					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction(), 0f, 0f, 0f));
 					baseEnemy.setAttackAction(new LokiCalvary(baseEnemy.getAttackAction(), 0f, 0f, 0f));

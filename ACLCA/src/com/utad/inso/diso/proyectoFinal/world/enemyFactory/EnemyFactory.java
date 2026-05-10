@@ -11,9 +11,9 @@ public interface EnemyFactory {
 	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
 	//EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
 	//ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction)
-	public Weapon createWeapon();
-	public ArrayList<BodyPart> createEssentialBP();
-	public ArrayList<BodyPart> createMiscBP();
-	public ArrayList<BodyPart> createBalanceBP();
-	public BaseEnemy createEnemy();
+	public Weapon createWeapon(WeaponType weaponType);
+	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType);
+	public ArrayList<BodyPart> createMiscBP(WeaponType weaponType);
+	public ArrayList<BodyPart> createBalanceBP(WeaponType weaponType);
+	public BaseEnemy createEnemy(WeaponType weaponType);
 }
