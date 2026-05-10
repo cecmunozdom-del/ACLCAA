@@ -1,6 +1,5 @@
 package com.utad.inso.diso.proyectoFinal.characters.skills.Frozen;
 
-import com.utad.inso.diso.proyectoFinal.Calculator;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
@@ -8,18 +7,13 @@ import com.utad.inso.diso.proyectoFinal.characters.skills.Skills;
 
 public class IceStorm extends Skills{
 
-	public IceStorm(AttackAction base, float dmg, float hitRate, float effectRate) {
-		super(base, dmg, hitRate, effectRate);
+	public IceStorm(AttackAction base) {
+		super(base, 37, 98, 90);
 	}
 	
 	@Override
-	public void execute(Character you, Character other, CharacterState state) {
-		Calculator calc = Calculator.getInstance();
-		calc.attackLogic(base, you, other);
-	}
-	
-	public void applyState(Character you, Character other) {
-		super.execute(you, other, new FrozenState());
+	public void applyState(Character other) {
+		other.setState(new FrozenState());
 	}
 	
 	public AttackAction getBase() {
