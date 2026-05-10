@@ -34,13 +34,14 @@ public abstract class Enemy extends Character{
 		this.action = action;
 	}	
 	*/
-	public EnemyAction getCombatAction() {
+	public EnemyAction getEnemyAction() {
 		return this.action;
 	}
 	
-	public void setCombatAction(EnemyAction action){
-		
+	public void setEnemyAction(EnemyAction action){
 		this.action = action;
 	}
+	
+	
 
 }

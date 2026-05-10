@@ -112,15 +112,15 @@ public abstract class BaseEnemy extends Enemy{
 	protected void bodyPartExecute(Character other) {
 		
 		for(BodyPart mbp : miscBP) {
-			mbp.getCombatAction().execute(this, other);
+			mbp.getEnemyAction().execute(this, other);
 		}
 		
 		for(BodyPart ebp : essentialBP) {
-			ebp.getCombatAction().execute(this, other);
+			ebp.getEnemyAction().execute(this, other);
 		}
 		
 		for(BodyPart bbp : balanceBP) {
-			bbp.getCombatAction().execute(this, other);
+			bbp.getEnemyAction().execute(this, other);
 		}
 		
 		
@@ -173,4 +173,6 @@ public abstract class BaseEnemy extends Enemy{
 	public void setEnemyDescription(String description) {
 		this.description = description;
 	}
+	
+	
 }

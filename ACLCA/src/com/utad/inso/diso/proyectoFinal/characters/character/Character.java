@@ -106,9 +106,6 @@ public abstract class Character {
 		return this.currentState;
 	}
 	
-	public AttackAction getAttackAction() {
-		return this.attackAction;
-	}
 	
 	public void setState(CharacterState state) {
 		this.currentState = state;
@@ -125,4 +122,14 @@ public abstract class Character {
 	public void setDodge(int dodge) {
 		this.dodgeChance = dodge;
 	}
+
+	public AttackAction getAttackAction() {
+		return attackAction;
+	}
+
+	public void setAttackAction(AttackAction attackAction) {
+		this.attackAction = attackAction;
+	}
+	
+	
 }

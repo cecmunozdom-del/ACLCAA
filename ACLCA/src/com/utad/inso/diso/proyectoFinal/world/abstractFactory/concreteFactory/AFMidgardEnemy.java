@@ -3,38 +3,62 @@ package com.utad.inso.diso.proyectoFinal.world.abstractFactory.concreteFactory;
 import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
+import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.enemyBases.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.normal.*;
+
+import com.utad.inso.diso.proyectoFinal.characters.skills.Bleeding.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
 import com.utad.inso.diso.proyectoFinal.world.abstractFactory.*;
+import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
 
 public class AFMidgardEnemy implements AbstractFactoryEnemy{
 	
 	private final int TAM = 5;
-	
-	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-	//CombatAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
-	//ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) 
+	private EnemyFactory factory;
 
-	/*
 	@Override
 	public ArrayList<BaseEnemy> createWorldEnemyList() {
 		Random rand = new Random();
+		BaseEnemy baseEnemy;
 		ArrayList<BaseEnemy> enemyList = new ArrayList<BaseEnemy>();
 		for(int i = 0; i < TAM; i++) {
 			if(i == TAM - 1) {
-				//String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon, Action action,
-				//CharacterState currentState
-				ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
-				essentialBP.add(new Head("Cabeza Troll", 50, 5f, 5f, 2f, 10, (Weapon) new NoWeapon(0f, 0, WeaponType.NORMAL), (Action) null, (CharacterState) new NormalState()));
-				//enemyList.add(new Troll("Troll de las montañas", 150, 15f, 15f, 6f, 5f, new NoWeapon(0f, 0, new NormalState()), );
+				this.factory = new TrollFactory();
+				baseEnemy = factory.createEnemy();
+				baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+				baseEnemy.setAttackAction(new CorpsePiler(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+				baseEnemy.setAttackAction(new LokiCalvary(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+				baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
+				enemyList.add(baseEnemy);
+			}else {
+				int numRandom = rand.nextInt(3);
+				if(numRandom == 0 || numRandom == 1) {
+					this.factory = new WolfFactory();
+					baseEnemy = factory.createEnemy();
+					baseEnemy.setAttackAction(new FenrirRoar(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+					baseEnemy.setAttackAction(new BloodBoon(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
+					enemyList.add(baseEnemy);
+				}else {
+					this.factory = new DraugrFactory();
+					baseEnemy = factory.createEnemy();
+					baseEnemy.setAttackAction(new BloodBoon(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+					baseEnemy.setAttackAction(new LokiCalvary(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
+					enemyList.add(baseEnemy);
+				}
 			}
 		}
 		return enemyList;
-	}*/
+	}
 
 }

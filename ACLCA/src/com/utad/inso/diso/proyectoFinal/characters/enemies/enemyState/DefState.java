@@ -24,28 +24,28 @@ public class DefState implements EnemyState{
 		
 		for(BodyPart mbp : base.getMiscBP()) {
 			if(calc.rngCalculator(100, 30)) {
-				mbp.setCombatAction(new DefenseAction());
+				mbp.setEnemyAction(new DefenseAction());
 			}
 			else {
-				mbp.setCombatAction(mbp.getAttackAction());
+				mbp.setEnemyAction(mbp.getAttackAction());
 			}
 		}
 		
 		for(BodyPart ebp : base.getEssentialBP()) {
 			if(calc.rngCalculator(100, 30)) {
-				ebp.setCombatAction(new DefenseAction());
+				ebp.setEnemyAction(new DefenseAction());
 			}
 			else {
-				ebp.setCombatAction(ebp.getAttackAction());
+				ebp.setEnemyAction(ebp.getAttackAction());
 			}
 		}
 		
 		for(BodyPart bbp : base.getBalanceBP()) {
 			if(calc.rngCalculator(100, 30)) {
-				bbp.setCombatAction(new DefenseAction());
+				bbp.setEnemyAction(new DefenseAction());
 			}
 			else {
-				bbp.setCombatAction(bbp.getAttackAction());
+				bbp.setEnemyAction(bbp.getAttackAction());
 			}
 		}
 		

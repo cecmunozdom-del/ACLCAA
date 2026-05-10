@@ -21,15 +21,15 @@ public class AgroState implements EnemyState{
 		Calculator calc = Calculator.getInstance();
 		
 		for(BodyPart mbp : base.getMiscBP()) {
-			mbp.setCombatAction(calc.chooseAttack(base.getAttackAction()));
+			mbp.setEnemyAction(calc.chooseAttack(base.getAttackAction()));
 		}
 		
 		for(BodyPart ebp : base.getEssentialBP()) {
-			ebp.setCombatAction(calc.chooseAttack(base.getAttackAction()));
+			ebp.setEnemyAction(calc.chooseAttack(base.getAttackAction()));
 		}
 		
 		for(BodyPart bbp : base.getBalanceBP()) {
-			bbp.setCombatAction(calc.chooseAttack(base.getAttackAction()));
+			bbp.setEnemyAction(calc.chooseAttack(base.getAttackAction()));
 		}
 	}
 
