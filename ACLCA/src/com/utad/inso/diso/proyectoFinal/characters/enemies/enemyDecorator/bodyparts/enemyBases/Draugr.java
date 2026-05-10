@@ -17,7 +17,6 @@ public class Draugr extends BaseEnemy{
 			ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP) {
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction, enemyAction, currentState, essentialBP, miscBP,
 				balanceBP);
-		// TODO Auto-generated constructor stub
 	}
 	public String enemyDescription() {
 		return super.getEnemyDescription() + "un guerrero caído.\n"
