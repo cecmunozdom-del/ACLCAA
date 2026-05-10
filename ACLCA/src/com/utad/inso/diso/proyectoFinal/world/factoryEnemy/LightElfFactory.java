@@ -2,11 +2,8 @@ package com.utad.inso.diso.proyectoFinal.world.factoryEnemy;
 
 import java.util.ArrayList;
 
-import com.utad.inso.diso.proyectoFinal.characters.actions.EnemyAction;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
-import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackBase;
-import com.utad.inso.diso.proyectoFinal.characters.characterStates.CharacterState;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.NormalState;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.Enemy;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
@@ -16,14 +13,12 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.WeaponType;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.Bow;
-import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyState.*;
-
 
 public class LightElfFactory implements EnemyFactory{
 
 	@Override
 	public Weapon createWeapon() {
-		return new NoWeapon();
+		return new LightWings(25, 95, WeaponType.LIGHT);
 	}
 	
 	@Override
