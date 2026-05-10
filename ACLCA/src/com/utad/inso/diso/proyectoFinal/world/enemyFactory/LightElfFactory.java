@@ -18,7 +18,7 @@ public class LightElfFactory implements EnemyFactory{
 
 	@Override
 	public Weapon createWeapon() {
-		return new LightWings(25, 95, WeaponType.LIGHT);
+		return new Wings(25, 95, WeaponType.LIGHT);
 	}
 	
 	@Override
@@ -48,3 +48,4 @@ public class LightElfFactory implements EnemyFactory{
 	}
 
 }
+

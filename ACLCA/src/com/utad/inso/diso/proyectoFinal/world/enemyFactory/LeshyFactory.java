@@ -16,7 +16,7 @@ public class LeshyFactory implements EnemyFactory{
 
 	@Override
 	public Weapon createWeapon() {
-		return new PowerOfNature(0f, 0, WeaponType.NORMAL);
+		return new PowerOfNature(60f, 85, WeaponType.NORMAL);
 	}
 
 	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
@@ -25,7 +25,7 @@ public class LeshyFactory implements EnemyFactory{
 	public ArrayList<BodyPart> createEssentialBP() {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
 		//(float hitRate, float dmg)
-		essentialBP.add(new Head("Cabeza de Leshy", 0, 0f, 0f, 0f, 0, new Horns(0f, 0, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), null));
+		essentialBP.add(new Head("Cabeza de Leshy", 70, 10f, 40f, 0f, 85, new Horns(30f, 85, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return essentialBP;
 	}
 
@@ -33,15 +33,15 @@ public class LeshyFactory implements EnemyFactory{
 	public ArrayList<BodyPart> createMiscBP() {
 		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
 		//(float dmg, int hitRate, WeaponType weapontype);
-		miscBP.add(new Arm("Brazo derecha", 0, 0f, 0f, 0f, 0, new RootClaws(0f, 0, WeaponType.POISON), new AttackBase(0f, 0f), new NormalState(), null));
-		miscBP.add(new Arm("Brazo izquierda", 0, 0f, 0f, 0f, 0, new RootClaws(0f, 0, WeaponType.POISON), new AttackBase(0f, 0f), new NormalState(), null));
+		miscBP.add(new Arm("Brazo derecha", 40, 20f, 20f, 0f, 85, new RootClaws(25f, 85, WeaponType.POISON), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		miscBP.add(new Arm("Brazo izquierda", 40, 20f, 20f, 0f, 85, new RootClaws(25f, 85, WeaponType.POISON), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return miscBP;
 	}
 
 	@Override
 	public ArrayList<BodyPart> createBalanceBP() {
 		ArrayList<BodyPart> balanceBP = new ArrayList<BodyPart>();
-		balanceBP.add(new Legs("Piernas",  0, 0f, 0f, 0f, 0, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), null));
+		balanceBP.add(new Legs("Piernas",  40, 0f, 30f, 0f, 95, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return balanceBP;
 	}
 
@@ -54,6 +54,6 @@ public class LeshyFactory implements EnemyFactory{
 		//BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
 		//Weapon weapon, AttackAction attackAction, EnemyAction enemyAction, CharacterState currentState,
 		//ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)
-		return new Leshy("Leshy", 0, 0f, 0f, 0f, 0, this.createWeapon(), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
+		return new Leshy("Leshy", 150, 0f, 50f, 25f, 85, this.createWeapon(), new AttackBase(0f, 0f), new AttackBase(0f, 0f), new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
 	}
 }
