@@ -19,7 +19,8 @@ public class ItemAction implements PlayerAction {
 	    		case 1:
 	    			inv.showEdibles();
 		    		Edible chosenEdible = inv.chooseEdible();
-		    		player = chosenEdible.applyEffect(player);
+		    		if(chosenEdible != null)
+		    			player = chosenEdible.applyEffect(player);
 		    		break;
 	    	
 		    case 2:
