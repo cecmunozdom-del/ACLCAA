@@ -25,9 +25,9 @@ public class AFMidgardEnemy extends AbstractFactoryEnemy{
 	@Override
 	public ArrayList<BaseEnemy> createWorldEnemyList() {
 		Random rand = new Random();
-		BaseEnemy baseEnemy;
 		ArrayList<BaseEnemy> enemyList = new ArrayList<BaseEnemy>();
 		for(int i = 0; i < TAM; i++) {
+			BaseEnemy baseEnemy;
 			if(i == TAM - 1) {
 				this.factory = new TrollFactory();
 				baseEnemy = factory.createEnemy();
