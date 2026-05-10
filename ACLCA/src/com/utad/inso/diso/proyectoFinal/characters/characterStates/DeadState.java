@@ -32,6 +32,9 @@ public class DeadState implements CharacterState{
 			}
 			System.exit(1); //Termina el programa de forma controlada
 		}
+		else {
+			System.out.println(affected.getName()+" ha sido derrotado\n");
+		}
 	}
 	@Override
 	public String StateDescription() {
