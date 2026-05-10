@@ -51,9 +51,11 @@ public abstract class Character {
 	}*/
 	
 	public void takeDmg(float dmg) {
-		//TODO redondear daño a dos decimales
+		//Redondeamos daño a 2 decimales
+		dmg = Math.round(dmg * 100) / 100;
 		this.currentHp -= dmg;
-		
+		if(currentHp < 0.1f)
+			currentHp = 0;
 		checkAlive();
 	}
 	
