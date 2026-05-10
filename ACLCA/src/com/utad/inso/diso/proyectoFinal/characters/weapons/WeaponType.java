@@ -20,7 +20,7 @@ public enum WeaponType {
 	
 	private String type() {
 		switch(this) {
-			case WeaponType.NORMAL: return " ";
+			case WeaponType.NORMAL: return "hierro";
 			case WeaponType.FIRE: return "fuego";
 			case WeaponType.ICE: return "hielo";
 			case WeaponType.POISON: return "veneno";

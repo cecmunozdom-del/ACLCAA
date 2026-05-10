@@ -79,7 +79,7 @@ public class Inventory {
 		do {
 			System.out.println("¿Cuál eliges? ->");
 			selected = sc.nextInt();
-		}while(selected < 0 || selected > edibles.size());
+		}while(selected < 0 || selected > weapons.size());
 		
 		PlayerWeapons weaponSelected = weapons.get(selected - 1);
 		weapons.remove(selected - 1); //se quita del arraylist el arma antigua
