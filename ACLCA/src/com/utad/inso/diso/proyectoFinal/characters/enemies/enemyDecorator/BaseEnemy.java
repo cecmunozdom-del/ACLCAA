@@ -53,6 +53,17 @@ public abstract class BaseEnemy extends Enemy{
 		}
 	}
 	
+	
+	public void showBodyParts(ArrayList<BodyPart> list) {
+		
+		int total = 1;
+		
+		for (BodyPart p : list) {
+			System.out.println(total + " - " + p);
+			total++;
+		}
+	}
+	
 	//si no tienes partes del cuerpo esenciales, todo el enemigo muere
 	protected void checkEssentialBP() {
 		if(essentialBP.size() <= 0) {
