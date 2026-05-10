@@ -17,5 +17,4 @@ public class RootClaws extends Weapon{
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);
 	}
-
 }

@@ -16,7 +16,20 @@ public class DeadState implements CharacterState{
 	@Override
 	public void applyState(Character affected) {
 		if(affected instanceof Player) {
+			for(int i=0;i<3;i++) {
+				System.out.println("\n.\n");
+				try {
+					Thread.sleep(1000);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+			}
 			System.out.println("\nHas sido aniquilado\n");
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
 			System.exit(1); //Termina el programa de forma controlada
 		}
 	}

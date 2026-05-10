@@ -12,7 +12,7 @@ public class RoilingMagma extends Skills{
 	}
 	
 	@Override
-	public void applyState(Character other) {
+	public void applyState(Character you, Character other) {
 		other.setState(new BurnedState());
 	}
 	

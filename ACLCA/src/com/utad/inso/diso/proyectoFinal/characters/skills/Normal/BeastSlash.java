@@ -11,7 +11,7 @@ public class BeastSlash extends Skills{
 	}
 	
 	@Override
-	public void applyState(Character other) {
+	public void applyState(Character you, Character other) {
 		//Aqui no es necesario porque no queremos aplicarle este estado, pero por si acaso da error al llamar a esta funcion, la dejamos vacia
 	}
 	
