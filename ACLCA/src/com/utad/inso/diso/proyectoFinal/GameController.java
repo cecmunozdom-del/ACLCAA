@@ -120,15 +120,26 @@ public class GameController {
 			
 			//turno de player
 			player.playerTurn(enemy);
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
 
 			//turno de enemigo
 			enemy.enemyTurn(player);
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
 			
 			//TODO: ENEMY APPLY STATE
 			player.getState().applyState(player);
 		}
 		if(enemy.getState() instanceof DeadState) {
 			points+=1;
+			System.out.println(enemy.getName()+" ha sido derrotado\n");
 		}
 	}
 	
