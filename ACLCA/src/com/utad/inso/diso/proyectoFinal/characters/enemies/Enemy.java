@@ -36,6 +36,12 @@ public abstract class Enemy extends Character{
 		this.action = action;
 	}
 	
-	
+	public void printStats() {
+		System.out.println();
+		System.out.println("Nombre: " + this.name);
+		System.out.println("Vida actual: " + this.currentHp);
+		System.out.println("Estado actual: " + this.currentState.stateDescription());
+		System.out.println();
+	}
 
 }

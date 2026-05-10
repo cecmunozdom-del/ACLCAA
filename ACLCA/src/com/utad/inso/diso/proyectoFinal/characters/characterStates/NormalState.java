@@ -14,6 +14,6 @@ public class NormalState implements CharacterState{
 	}
 	@Override
 	public String stateDescription() {
-		return "";
+		return "Ninguno";
 	}
 }

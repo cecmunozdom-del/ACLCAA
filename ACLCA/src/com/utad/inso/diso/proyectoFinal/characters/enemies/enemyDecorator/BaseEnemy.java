@@ -159,6 +159,22 @@ public abstract class BaseEnemy extends Enemy{
 		
 	}
 	
+	public void printAllStats() {
+		for(BodyPart mbp : miscBP) {
+			mbp.printStats();
+		}
+		
+		for(BodyPart ebp : essentialBP) {
+			ebp.printStats();
+		}
+		
+		for(BodyPart bbp : balanceBP) {
+			bbp.printStats();
+		}
+		
+		this.printStats();
+	}
+	
 		
 	public void setAttackBehaviour(EnemyBehaviour attackBehaviour) {
 		this.currentAttackBehaviour = attackBehaviour;

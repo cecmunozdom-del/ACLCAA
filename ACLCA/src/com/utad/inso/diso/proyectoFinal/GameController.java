@@ -200,6 +200,8 @@ public class GameController {
 				player = player.removeDecoration(player.findPos());
 			player.tickDecorator();
 			
+			enemy.printAllStats();
+			
 			playerAux = player; //se copia el player como esté
 			player.playerTurn(enemy);
 			player = playerAux; //playerAux es una variable temporal que permite poner Decorators al player con los execute
