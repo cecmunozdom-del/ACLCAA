@@ -19,11 +19,6 @@ public class WolfFactory implements EnemyFactory {
 	public Weapon createWeapon(WeaponType weaponType) {
 		return new NoWeapon();
 	}
-	
-	/*
-	public BodyPart(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, 
-			Weapon weapon, AttackAction attackAction, CharacterState currentState, EnemyAction enemyAction) {
-		*/
 
 	@Override
 	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType) {

@@ -21,12 +21,9 @@ public class DraugrFactory implements EnemyFactory {
 		return new NoWeapon();
 	}
 
-	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
-	//		EnemyAction action, CharacterState currentState) 	
 	@Override
 	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType) {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
-		//(float hitRate, float dmg)
 		essentialBP.add(new Head("Cabeza de Draugr", 30, 2f, 20f, 0f, 25, new Jaws(5, 85, weaponType), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return essentialBP;
 	}
@@ -35,7 +32,6 @@ public class DraugrFactory implements EnemyFactory {
 	@Override
 	public ArrayList<BodyPart> createMiscBP(WeaponType weaponType) {
 		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
-		//(float dmg, int hitRate, WeaponType weapontype);
 		miscBP.add(new Arm("Brazo derecha", 20, 20f, 10f, 0f, 15, new Sword(5f, 85, weaponType), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		miscBP.add(new Arm("Brazo izquierda", 20, 20f, 10f, 0f, 15, new Fist(10f, 85, weaponType), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return miscBP;
