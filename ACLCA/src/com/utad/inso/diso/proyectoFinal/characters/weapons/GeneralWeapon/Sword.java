@@ -19,6 +19,6 @@ public class Sword extends PlayerWeapons{
 		other.setState(weaponApplyState);
 	}
 	public String WeaponGetName(){
-		return "Espada";
+		return "Espada "+weapontype.whatType() +"\n";
 	}
 }

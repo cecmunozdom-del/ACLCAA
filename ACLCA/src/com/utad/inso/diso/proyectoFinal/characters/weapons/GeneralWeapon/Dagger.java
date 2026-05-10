@@ -17,6 +17,6 @@ public class Dagger extends PlayerWeapons{
 		other.setState(weaponApplyState);
 	}
 	public String WeaponGetName(){
-		return "Daga";
+		return "Daga "+weapontype.whatType() +"\n";
 	}
 }
