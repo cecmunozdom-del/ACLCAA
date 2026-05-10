@@ -123,7 +123,7 @@ public class GameController {
 			//turno de player
 			player.playerTurn(enemy);
 			try {
-				Thread.sleep(1000);
+				Thread.sleep(3000);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
@@ -131,7 +131,7 @@ public class GameController {
 			//turno de enemigo
 			enemy.enemyTurn(player);
 			try {
-				Thread.sleep(1000);
+				Thread.sleep(3000);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
