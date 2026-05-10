@@ -48,7 +48,7 @@ public class Inventory {
 		
 		System.out.println("- Armas -\n");
 		for(int i = 0; i < weapons.size(); i++) {
-			System.out.println((i+1) + " - " + weapons.get(i));
+			System.out.println((i+1) + " - " + weapons.get(i).WeaponGetName());
 		}
 		
 	}

@@ -12,6 +12,6 @@ public class Fist extends PlayerWeapons{
 		return super.WeaponString()+" los puños"+"\n";
 	}
 	public String WeaponGetName(){
-		return "Puño";
+		return "Puño "+weapontype.whatType() +"\n";
 	}
 }
