@@ -28,7 +28,7 @@ public abstract class Player extends Character {
 	public abstract PlayerAction getPlayerAction();
 	public abstract void setPlayerAction(PlayerAction action);
 	public abstract PlayerActionMenu getMenu();
-	
+	public abstract void showStats();
 	//metodos en los que los decorators hacen su propia cosa
 	public abstract Player tickDecorator(); //método para quitar los decorators de player cada x turno
 }
