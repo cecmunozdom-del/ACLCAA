@@ -47,7 +47,10 @@ public class Calculator {
 				attack.applyState(other);
 			}
 		}
-			other.takeDmg(attack.getDmg() / other.getDef());
+		
+		System.out.println("dmg: " +attack.getDmg() + " def: "+other.getDef()+" actualDmg: "+attack.getDmg() * (other.getDef() * 0.01f));
+		
+		other.takeDmg(attack.getDmg() * (other.getDef() * 0.01f));
 			
 		return true;
 			
