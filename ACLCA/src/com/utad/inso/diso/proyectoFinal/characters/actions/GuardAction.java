@@ -10,6 +10,8 @@ public class GuardAction implements PlayerAction{
 		// TODO Auto-generated method stub
 		
 		Player player = ((Player)you);
+		
+		player = new GuardDecorator(player);
 	}
 
 }

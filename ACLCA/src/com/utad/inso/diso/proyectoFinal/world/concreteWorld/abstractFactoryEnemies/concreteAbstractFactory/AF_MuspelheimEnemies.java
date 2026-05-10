@@ -8,7 +8,6 @@ import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Fire.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
-import com.utad.inso.diso.proyectoFinal.enemyFactory.*;
 import com.utad.inso.diso.proyectoFinal.enemyFactory.concreteEnemyFactory.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.*;
 

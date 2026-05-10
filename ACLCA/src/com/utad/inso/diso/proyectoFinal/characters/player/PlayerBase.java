@@ -72,8 +72,14 @@ public class PlayerBase extends Player {
 	}
 
 	@Override
-	public void setCurrentHP(int maxHp) {
-		this.maxHp = maxHp;
+	public void showStats() {
+		System.out.println("\t Estadísticas de "+ name);
+		System.out.println("Vida actual: " + maxHp);
+		System.out.println("Daño: " + dmg);
+		System.out.println("Defensa " + def);
+		System.out.println("Agilidad: " + agility);
+		System.out.println("Posibiliad de esquive: " + dodgeChance);
+		System.out.println("Arma: " + weapon);
 	}
 	
 	

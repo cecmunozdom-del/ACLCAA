@@ -16,5 +16,7 @@ public class Wings extends Weapon{
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);
 	}
-
+	public String WeaponGetName(){
+		return "Alas";
+	}
 }
