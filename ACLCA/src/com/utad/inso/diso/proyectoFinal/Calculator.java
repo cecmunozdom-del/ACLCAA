@@ -51,7 +51,11 @@ public class Calculator {
 		System.out.println("dmg: " +attack.getDmg() + " def: "+other.getDef()+" actualDmg: "+ attack.getDmg() *(100 - other.getDef()) * 0.01f);
 		
 		other.takeDmg(attack.getDmg() * (100 - other.getDef()) * 0.01f);
-			
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
 		return true;
 			
 	}
