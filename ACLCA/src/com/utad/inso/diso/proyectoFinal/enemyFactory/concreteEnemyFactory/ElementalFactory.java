@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.enemyFactory;
+package com.utad.inso.diso.proyectoFinal.enemyFactory.concreteEnemyFactory;
 
 import java.util.ArrayList;
 
@@ -11,6 +11,7 @@ import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodypa
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
+import com.utad.inso.diso.proyectoFinal.enemyFactory.*;
 
 public class ElementalFactory implements EnemyFactory{
 

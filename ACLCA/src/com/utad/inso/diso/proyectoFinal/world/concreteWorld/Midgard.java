@@ -7,7 +7,7 @@ import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemi
 public class Midgard extends World{
 
 	public Midgard(String name, AbstractFactoryEnemies factory) {
-		super("Midgard", new AFMidgardEnemy());
+		super("Midgard", new AF_MidgardEnemies());
 	}
 
 }

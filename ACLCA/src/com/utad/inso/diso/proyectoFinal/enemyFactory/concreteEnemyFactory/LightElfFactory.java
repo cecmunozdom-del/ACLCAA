@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.enemyFactory;
+package com.utad.inso.diso.proyectoFinal.enemyFactory.concreteEnemyFactory;
 
 import java.util.ArrayList;
 
@@ -14,6 +14,7 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.WeaponType;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.Bow;
+import com.utad.inso.diso.proyectoFinal.enemyFactory.*;
 
 public class LightElfFactory implements EnemyFactory{
 

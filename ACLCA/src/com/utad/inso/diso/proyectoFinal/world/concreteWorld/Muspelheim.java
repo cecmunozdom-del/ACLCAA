@@ -7,7 +7,7 @@ import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemi
 public class Muspelheim extends World{
 
 	public Muspelheim(String name, AbstractFactoryEnemies factory) {
-		super("Muspelheim", new AFMuspelheimEnemy());
+		super("Muspelheim", new AF_MuspelheimEnemies());
 	}
 
 }

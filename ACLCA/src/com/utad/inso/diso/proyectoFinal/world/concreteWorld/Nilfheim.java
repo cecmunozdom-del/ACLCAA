@@ -7,7 +7,7 @@ import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemi
 public class Nilfheim extends World{
 
 	public Nilfheim(String name, AbstractFactoryEnemies factory) {
-		super("Nilfheim", new AFNilfheimEnemy());
+		super("Nilfheim", new AF_NilfheimEnemies());
 	}
 
 }

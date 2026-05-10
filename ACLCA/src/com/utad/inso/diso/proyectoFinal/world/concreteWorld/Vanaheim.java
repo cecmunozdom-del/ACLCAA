@@ -7,7 +7,7 @@ import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemi
 public class Vanaheim extends World{
 
 	public Vanaheim(String name, AbstractFactoryEnemies factory) {
-		super("Vanaheim", new AFVanaheimEnemy());
+		super("Vanaheim", new AF_VanaheimEnemies());
 	}
 
 }

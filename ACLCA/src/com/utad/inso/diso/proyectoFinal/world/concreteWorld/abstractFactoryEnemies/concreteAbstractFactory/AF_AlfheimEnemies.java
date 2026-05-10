@@ -3,11 +3,11 @@ package com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnem
 import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
-import com.utad.inso.diso.proyectoFinal.characters.skills.Frozen.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Light.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.enemyFactory.*;
+import com.utad.inso.diso.proyectoFinal.enemyFactory.concreteEnemyFactory.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.*;
 
 public class AF_AlfheimEnemies extends AbstractFactoryEnemies{
@@ -23,9 +23,9 @@ private final int TAM = 5;
 			if(i == TAM - 1) {
 				this.factory = new LightElfFactory();
 				baseEnemy = factory.createEnemy(WeaponType.LIGHT);
-				baseEnemy.setAttackAction(new LightBeam(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-				baseEnemy.setAttackAction(new MimirWell(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-				baseEnemy.setAttackAction(new ValhallaShine(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+				baseEnemy.setAttackAction(new LightBeam(baseEnemy.getAttackAction()));
+				baseEnemy.setAttackAction(new MimirWell(baseEnemy.getAttackAction()));
+				baseEnemy.setAttackAction(new ValhallaShine(baseEnemy.getAttackAction()));
 				baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 				enemyList.add(baseEnemy);
 			}else {
@@ -33,18 +33,18 @@ private final int TAM = 5;
 				if(numRandom >= 0 && numRandom <=5) {
 					this.factory = new TrollFactory();
 					baseEnemy = factory.createEnemy(WeaponType.LIGHT);
-					baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-					baseEnemy.setAttackAction(new LightBeam(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-					baseEnemy.setAttackAction(new ValhallaShine(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+					baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new LightBeam(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new ValhallaShine(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}
 				if(numRandom == 6 || numRandom == 7) {
 					this.factory = new DraugrFactory();
 					baseEnemy = factory.createEnemy(WeaponType.LIGHT);
-					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-					baseEnemy.setAttackAction(new LightBeam(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-					baseEnemy.setAttackAction(new ValhallaShine(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new LightBeam(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new ValhallaShine(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}

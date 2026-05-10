@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.enemyFactory;
+package com.utad.inso.diso.proyectoFinal.enemyFactory.concreteEnemyFactory;
 
 import java.util.*;
 
@@ -12,6 +12,7 @@ import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodypa
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
+import com.utad.inso.diso.proyectoFinal.enemyFactory.*;
 
 public class DraugrFactory implements EnemyFactory {
 

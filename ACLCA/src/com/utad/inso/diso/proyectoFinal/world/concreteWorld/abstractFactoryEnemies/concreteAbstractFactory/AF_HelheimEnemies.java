@@ -7,6 +7,7 @@ import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Rotten.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.enemyFactory.*;
+import com.utad.inso.diso.proyectoFinal.enemyFactory.concreteEnemyFactory.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.*;
 
 public class AF_HelheimEnemies extends AbstractFactoryEnemies{
@@ -22,9 +23,9 @@ private final int TAM = 5;
 			if(i == TAM - 1) {
 				this.factory = new HelFactory();
 				baseEnemy = factory.createEnemy(WeaponType.ROTTEN);
-				baseEnemy.setAttackAction(new GarmrBreath(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-				baseEnemy.setAttackAction(new PestThreads(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-				baseEnemy.setAttackAction(new ScarletAeonia(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+				baseEnemy.setAttackAction(new GarmrBreath(baseEnemy.getAttackAction()));
+				baseEnemy.setAttackAction(new PestThreads(baseEnemy.getAttackAction()));
+				baseEnemy.setAttackAction(new ScarletAeonia(baseEnemy.getAttackAction()));
 				baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 				enemyList.add(baseEnemy);
 			}else {
@@ -32,27 +33,27 @@ private final int TAM = 5;
 				if(numRandom >= 0 && numRandom <=6) {
 					this.factory = new WitchFactory();
 					baseEnemy = factory.createEnemy(WeaponType.ROTTEN);
-					baseEnemy.setAttackAction(new GarmrBreath(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-					baseEnemy.setAttackAction(new PestThreads(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-					baseEnemy.setAttackAction(new ScarletAeonia(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+					baseEnemy.setAttackAction(new GarmrBreath(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new PestThreads(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new ScarletAeonia(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}
 				if(numRandom == 7 || numRandom ==8) {
 					this.factory = new TrollFactory();
 					baseEnemy = factory.createEnemy(WeaponType.ROTTEN);
-					baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-					baseEnemy.setAttackAction(new GarmrBreath(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-					baseEnemy.setAttackAction(new PestThreads(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+					baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new GarmrBreath(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new PestThreads(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}
 				if(numRandom == 9) {
 					this.factory = new DraugrFactory();
 					baseEnemy = factory.createEnemy(WeaponType.ROTTEN);
-					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-					baseEnemy.setAttackAction(new PestThreads(baseEnemy.getAttackAction(), 0f, 0f, 0f));
-					baseEnemy.setAttackAction(new ScarletAeonia(baseEnemy.getAttackAction(), 0f, 0f, 0f));
+					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new PestThreads(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new ScarletAeonia(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}
