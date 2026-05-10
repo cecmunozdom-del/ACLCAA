@@ -18,7 +18,7 @@ public class Draugr extends BaseEnemy{
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction, enemyAction, currentState, essentialBP, miscBP,
 				balanceBP);
 	}
-	public String enemyDescription() {
+	public String getEnemyDescription() {
 		return super.getEnemyDescription() + "un guerrero caído.\n"
 				+ "El olor a putrefacción es nauseabundo así como su aspecto.\n "
 				+ "Un enemigo de fuerza sobre humana, aunque lentos y no muy resistentes.\n"
