@@ -110,8 +110,9 @@ public class GameController {
 			
 			//TODO: ENEMY APPLY STATE
 			player.getState().applyState(player);
-						
-
+		}
+		if(enemy.getState() instanceof DeadState) {
+			points+=1;
 		}
 	}
 	
