@@ -2,7 +2,12 @@ package com.utad.inso.diso.proyectoFinal;
 
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Bleeding.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Fire.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Frozen.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Light.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Poison.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.*;
@@ -72,18 +77,33 @@ public class GameController {
 				this.currentWorld = new Midgard("Midgard", new AF_MidgardEnemies());
 				break;
 			case 1:
+				player.setAttackAction(new BloodBoon(player.getAttackAction()));
+				player.setAttackAction(new CorpsePiler(player.getAttackAction()));
+				player.setAttackAction(new LokiCalvary(player.getAttackAction()));
 				this.currentWorld = new Muspelheim("Muspelheim", new AF_MuspelheimEnemies());
 				break;
 			case 2:
+				player.setAttackAction(new Combustion(player.getAttackAction()));
+				player.setAttackAction(new RoilingMagma(player.getAttackAction()));
+				player.setAttackAction(new FlamesOfHelheim(player.getAttackAction()));
 				this.currentWorld = new Nilfheim("Nilfheim", new AF_NilfheimEnemies());
 				break;
 			case 3:
+				player.setAttackAction(new IceMist(player.getAttackAction()));
+				player.setAttackAction(new IceStorm(player.getAttackAction()));
+				player.setAttackAction(new IceAge(player.getAttackAction()));
 				this.currentWorld = new Vanaheim("Vanaheim", new AF_VanaheimEnemies());
 				break;
 			case 4:
+				player.setAttackAction(new PoisonMist(player.getAttackAction()));
+				player.setAttackAction(new GasSecrete(player.getAttackAction()));
+				player.setAttackAction(new JormungandrDecay(player.getAttackAction()));
 				this.currentWorld = new Alfheim("Alfheim", new AF_AlfheimEnemies());
 				break;
 			case 5:
+				player.setAttackAction(new LightBeam(player.getAttackAction()));
+				player.setAttackAction(new MimirWell(player.getAttackAction()));
+				player.setAttackAction(new ValhallaShine(player.getAttackAction()));
 				this.currentWorld = new Helheim("Helheim", new AF_HelheimEnemies());
 				break;
 			default:
