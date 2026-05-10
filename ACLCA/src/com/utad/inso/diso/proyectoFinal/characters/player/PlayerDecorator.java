@@ -147,5 +147,12 @@ public abstract class PlayerDecorator extends Player {
 		return this.player.getPlayerAction();
 	}
 
+	public void setCurrentHP(float hp) {
+		this.currentHp = hp;
+	}
+	
+	public float getCurrentHP(float hp) {
+		return player.getCurrentHP();
+	}
     
 }
