@@ -7,7 +7,7 @@ import com.utad.inso.diso.proyectoFinal.characters.skills.Bleeding.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Fire.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
-import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
+import com.utad.inso.diso.proyectoFinal.enemyFactory.*;
 
 public class Main {
 

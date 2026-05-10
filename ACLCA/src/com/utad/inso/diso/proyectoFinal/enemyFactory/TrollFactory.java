@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.world.enemyFactory;
+package com.utad.inso.diso.proyectoFinal.enemyFactory;
 
 import java.util.*;
 
@@ -12,45 +12,42 @@ import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodypa
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
 
-public class WolfFactory implements EnemyFactory {
-
+public class TrollFactory implements EnemyFactory {
+	
 	@Override
 	public Weapon createWeapon(WeaponType weaponType) {
 		return new NoWeapon();
 	}
-	
-	/*
-	public BodyPart(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, 
-			Weapon weapon, AttackAction attackAction, CharacterState currentState, EnemyAction enemyAction) {
-		*/
 
+	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
+	//		EnemyAction action, CharacterState currentState) 	
 	@Override
 	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType) {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
-		
-		essentialBP.add(new Head("Cabeza del lobo", 50, 10f, 2f, 0f, 40, new Jaws(5, 95, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		//(float hitRate, float dmg)
+		essentialBP.add(new Head("Cabeza de Troll", 35, 0f, 10f, 0f, 5, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return essentialBP;
 	}
+
 
 	@Override
 	public ArrayList<BodyPart> createMiscBP(WeaponType weaponType) {
 		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
-		
-		miscBP.add(new Arm("Patas delantera derecha", 10, 0f, 5f, 0f, 15, new Claw(5f, 80, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
-		miscBP.add(new Arm("Patas delantera izquierda", 10, 0f, 5f, 0f, 15, new Claw(5f, 80, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		//(float dmg, int hitRate, WeaponType weapontype);
+		miscBP.add(new Arm("Brazo derecha", 40, 0f, 10f, 0f, 10, new Pillar(25, 75, weaponType), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		miscBP.add(new Arm("Brazo izquierda", 40, 15f, 10f, 0f, 10, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return miscBP;
 	}
 
 	@Override
 	public ArrayList<BodyPart> createBalanceBP(WeaponType weaponType) {
 		ArrayList<BodyPart> balanceBP = new ArrayList<BodyPart>();
-		balanceBP.add(new Legs("Patas traseras del lobo", 0, 5f, 0f, 0f, 10, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		balanceBP.add(new Legs("Piernas", 50, 0f, 40f, 0f, 5, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return balanceBP;
 	}
-
-	//@Override
+	
+	@Override
 	public BaseEnemy createEnemy(WeaponType weaponType) {
-		return new Wolf("Lobo", 20, 0f, 40f, 0f, 10, this.createWeapon(weaponType), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(weaponType), this.createMiscBP(weaponType), this.createBalanceBP(weaponType));
+		return new Troll("Troll", 100, 0f, 30f, 0f, 10, this.createWeapon(weaponType), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(weaponType), this.createMiscBP(weaponType), this.createBalanceBP(weaponType));
 	}
-
 }

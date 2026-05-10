@@ -6,7 +6,7 @@ import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
 import com.utad.inso.diso.proyectoFinal.world.*;
-import com.utad.inso.diso.proyectoFinal.world.abstractFactory.concreteFactory.*;
+import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.concreteAbstractFactory.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 

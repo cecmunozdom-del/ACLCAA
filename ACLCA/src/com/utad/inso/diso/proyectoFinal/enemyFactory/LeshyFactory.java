@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.world.enemyFactory;
+package com.utad.inso.diso.proyectoFinal.enemyFactory;
 
 import java.util.*;
 
@@ -11,13 +11,12 @@ import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodypa
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
-import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
 
-public class BansheeFactory implements EnemyFactory{
+public class LeshyFactory implements EnemyFactory{
 
 	@Override
 	public Weapon createWeapon(WeaponType weaponType) {
-		return new NoWeapon();
+		return new PowerOfNature(60f, 85, WeaponType.NORMAL);
 	}
 
 	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
@@ -26,7 +25,7 @@ public class BansheeFactory implements EnemyFactory{
 	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType) {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
 		//(float hitRate, float dmg)
-		essentialBP.add(new Head("Cabeza de Banshee", 40, 0f, 30f, 0f, 40, new Voice(0, 0, WeaponType.ROTTEN), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		essentialBP.add(new Head("Cabeza de Leshy", 70, 10f, 40f, 0f, 85, new Horns(30f, 85, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return essentialBP;
 	}
 
@@ -34,14 +33,15 @@ public class BansheeFactory implements EnemyFactory{
 	public ArrayList<BodyPart> createMiscBP(WeaponType weaponType) {
 		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
 		//(float dmg, int hitRate, WeaponType weapontype);
-		miscBP.add(new Arm("Brazo derecha", 20, 0f, 10f, 0f, 15, new Claw(5f, 85, WeaponType.ROTTEN), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
-		miscBP.add(new Arm("Brazo izquierda", 20, 0f, 10f, 0f, 15, new Dagger(10f, 85, WeaponType.ROTTEN), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		miscBP.add(new Arm("Brazo derecha", 40, 20f, 20f, 0f, 85, new RootClaws(25f, 85, WeaponType.POISON), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		miscBP.add(new Arm("Brazo izquierda", 40, 20f, 20f, 0f, 85, new RootClaws(25f, 85, WeaponType.POISON), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return miscBP;
 	}
 
 	@Override
 	public ArrayList<BodyPart> createBalanceBP(WeaponType weaponType) {
 		ArrayList<BodyPart> balanceBP = new ArrayList<BodyPart>();
+		balanceBP.add(new Legs("Piernas",  40, 0f, 30f, 0f, 95, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return balanceBP;
 	}
 
@@ -54,6 +54,6 @@ public class BansheeFactory implements EnemyFactory{
 		//BaseEnemy(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
 		//Weapon weapon, AttackAction attackAction, EnemyAction enemyAction, CharacterState currentState,
 		//ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)
-		return new Banshee("Banshee", 50, 0f, 30f, 0f, 10, this.createWeapon(weaponType), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(weaponType), this.createMiscBP(weaponType), this.createBalanceBP(weaponType));
+		return new Leshy("Leshy", 150, 0f, 50f, 25f, 85, this.createWeapon(weaponType), new AttackBase(0f, 0f), new AttackBase(0f, 0f), new NormalState(), this.createEssentialBP(weaponType), this.createMiscBP(weaponType), this.createBalanceBP(weaponType));
 	}
 }
