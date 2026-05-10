@@ -14,7 +14,7 @@ public class Bow extends PlayerWeapons{
 		return super.toString()+" una flecha "+weapontype.whatType() +"\n";
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
-		other.setState(weaponApplyState);
+		other.getState().handle(weaponApplyState, other);
 	}
 	public String WeaponGetName(){
 		return "Arco "+weapontype.whatType() +"\n";

@@ -15,7 +15,7 @@ public class RootClaws extends Weapon{
 		return super.toString()+" ramas afiladas de arbol"+"\n";
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
-		other.setState(weaponApplyState);
+		other.getState().handle(weaponApplyState, other);
 	}
 	public String WeaponGetName(){
 		return "Garras de raíz";

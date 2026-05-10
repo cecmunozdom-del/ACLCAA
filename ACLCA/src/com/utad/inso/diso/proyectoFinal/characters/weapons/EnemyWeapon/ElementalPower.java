@@ -14,7 +14,7 @@ public class ElementalPower extends Weapon{
 		return super.toString()+" un poder elemental de "+weapontype.whatType() +"\n" ;
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
-		other.setState(weaponApplyState);
+		other.getState().handle(weaponApplyState, other);
 	}	
 	public String WeaponGetName(){
 		return "Poder elemental";
