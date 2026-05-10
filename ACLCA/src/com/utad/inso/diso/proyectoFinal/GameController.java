@@ -117,7 +117,10 @@ public class GameController {
 	
 	private void playLevel(Player player) {
 		
+		//se cura el player
 		player.setCurrentHP(player.getMaxHp());
+		
+		System.out.println("BIENVENIDO AL MUNDO " + currentWorld.getName());
 		
 		do {
 			//sacamos el proximo enemigo, el primero en la lista
@@ -126,7 +129,10 @@ public class GameController {
 			
 			this.battle(player, nextEnemy);
 			
-		}while(this.currentWorld.getEnemyList().size() > 0);
+		} while(this.currentWorld.getEnemyList().size() > 0);
+		
+		//termina el mundo
+		System.out.println("¡HAS SALIDO DE ESTE MUNDO, CON NUEVAS HABILIDADES!");
 	}
 	
 	private void battle(Player player, BaseEnemy enemy) {

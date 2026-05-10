@@ -70,6 +70,11 @@ public class PlayerBase extends Player {
 		this.action = action;
 		
 	}
+	
+	@Override
+	public void setCurrentHP(int hp) {
+		this.currentHp = hp;
+	}
 
 	@Override
 	public void showStats() {
@@ -81,6 +86,5 @@ public class PlayerBase extends Player {
 		System.out.println("Posibiliad de esquive: " + dodgeChance);
 		System.out.println("Arma: " + weapon);
 	}
-	
 	
 }

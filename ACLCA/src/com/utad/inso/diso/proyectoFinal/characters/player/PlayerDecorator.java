@@ -108,8 +108,13 @@ public abstract class PlayerDecorator extends Player {
     public void setPlayerAction(PlayerAction action) {
     	this.player.setPlayerAction(action);
     }
+    
 	public PlayerAction getPlayerAction() {
 		return this.player.getPlayerAction();
+	}
+	
+	public void setCurrentHP(int hp) {
+		this.currentHp = hp;
 	}
     
 }

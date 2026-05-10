@@ -22,5 +22,9 @@ public abstract class World {
 	public ArrayList<BaseEnemy> getEnemyList(){
 		return this.enemyList;
 	}
+	
+	public String getName() {
+		return name;
+	}
 
 }
