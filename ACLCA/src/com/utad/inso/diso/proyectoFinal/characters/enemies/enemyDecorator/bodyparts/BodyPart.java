@@ -13,7 +13,4 @@ public abstract class BodyPart extends Enemy{
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction, currentState, enemyAction);
 		// TODO Auto-generated constructor stub
 	}
-	
-	
-
 }
