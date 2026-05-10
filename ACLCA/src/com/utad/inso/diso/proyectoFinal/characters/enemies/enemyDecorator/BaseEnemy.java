@@ -138,31 +138,25 @@ public abstract class BaseEnemy extends Enemy{
 		
 	}
 	
-	/*
-	public void attachEssentialBP(BodyPart bodyPart) {
-		this.essentialBP.add(bodyPart);
+	public void bodyPartApplyState(Character other) {
+		
+		for(BodyPart mbp : miscBP) {
+			mbp.getState().applyState(mbp);
+		}
+		
+		for(BodyPart ebp : essentialBP) {
+			ebp.getState().applyState(ebp);
+		}
+		
+		for(BodyPart bbp : balanceBP) {
+			bbp.getState().applyState(bbp);
+		}
+		
+		this.getState().applyState(this);
+		
 	}
 	
-	public void attachMiscBP(BodyPart bodyPart) {
-		this.miscBP.add(bodyPart);
-	}
-	
-	public void attachBalanceBP(BodyPart bodyPart) {
-		this.balanceBP.add(bodyPart);
-	}
-	
-	
-	public void removeEssentialBP(BodyPart bodyPart) {
-		this.essentialBP.remove(bodyPart);
-	}
-	
-	public void removeMiscBP(BodyPart bodyPart) {
-		this.miscBP.remove(bodyPart);
-	}
-	public void removeBalanceBP(BodyPart bodyPart) {
-		this.balanceBP.remove(bodyPart);
-	}*/
-	
+		
 	public void setAttackBehaviour(EnemyBehaviour attackBehaviour) {
 		this.currentAttackBehaviour = attackBehaviour;
 	}

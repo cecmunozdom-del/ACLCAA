@@ -167,7 +167,10 @@ public class GameController {
 				e.printStackTrace();
 			}
 			
-			//TODO: ENEMY APPLY STATE
+			//Enemy apply state
+			enemy.bodyPartApplyState(enemy);
+			
+			//Player apply state
 			player.getState().applyState(player);
 		}
 		
