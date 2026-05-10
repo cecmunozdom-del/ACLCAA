@@ -19,7 +19,7 @@ public class Slime extends BaseEnemy{
 		// TODO Auto-generated constructor stub
 	}
 
-	public String getEnemyDescription(String tipo) {
+	public String getEnemyDescription() {
 		return super.getEnemyDescription() + " una pequeña bola de baba.\n"
 				+ "Un enemigo debil y pequeño.\n"
 				+ "El slime parece burbujear listo para atacar.\n";	
