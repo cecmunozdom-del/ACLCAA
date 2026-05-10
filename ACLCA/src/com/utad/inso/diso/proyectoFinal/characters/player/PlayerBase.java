@@ -76,6 +76,23 @@ public class PlayerBase extends Player {
 		this.action = action;
 		
 	}
+
+	@Override
+	public Player removeDecoration(int pos) {
+		return this;
+	}
+
+	@Override
+	public int findPos() {
+		return 1;
+	}
+
+	@Override
+	public Player findDecorator(int pos) {
+		// TODO Auto-generated method stub
+		return this;
+	}
+
 	
 	
 }

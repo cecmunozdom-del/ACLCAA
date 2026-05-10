@@ -16,6 +16,7 @@ import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemi
 
 import java.util.Scanner;
 
+import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 
@@ -141,6 +142,10 @@ public class GameController {
 		while(!(player.getState() instanceof DeadState) && !(enemy.getState() instanceof DeadState)) {
 			
 			//turno de player
+			if(player instanceof GuardDecorator)
+				player = player.removeDecoration(player.findPos());
+			player.tickDecorator();
+			
 			player.playerTurn(enemy);
 			try {
 				Thread.sleep(3000);
