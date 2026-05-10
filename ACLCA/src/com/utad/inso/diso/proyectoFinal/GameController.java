@@ -43,7 +43,7 @@ public class GameController {
 	
 	private void levelCreation() {
 		//TODO: elegir el mundo que se crea ahora (puede depender del nivel)
-		this.currentWorld = new World("Midgard", new AFFakeMidgardFactory());
+		this.currentWorld = new World("Midgard", new AF_FakeMidgard());
 	}
 	
 	private void playLevel() {

@@ -9,7 +9,7 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.world.abstractFactory.*;
 import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
 
-public class AFHelheimEnemy extends AbstractFactoryEnemy{
+public class AF_Helheim extends AbstractFactoryEnemy{
 
 private final int TAM = 5;
 	

@@ -18,7 +18,7 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
 import com.utad.inso.diso.proyectoFinal.world.abstractFactory.*;
 import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
 
-public class AFMidgardEnemy extends AbstractFactoryEnemy{
+public class AF_Midgard extends AbstractFactoryEnemy{
 	
 	private final int TAM = 5;
 

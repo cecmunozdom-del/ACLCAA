@@ -7,7 +7,7 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.world.abstractFactory.*;
 import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
 
-public class AFFakeMidgardFactory extends AbstractFactoryEnemy{
+public class AF_FakeMidgard extends AbstractFactoryEnemy{
 
 	private EnemyFactory f;
 	
