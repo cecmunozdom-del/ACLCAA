@@ -56,7 +56,10 @@ public class Inventory {
 	public Edible chooseEdible() {
 		
 		int selected = 0;
-		
+		if(edibles.size() <= 0) {
+			System.out.println("No tienes nada que elegir");
+			return null;
+		}
 		do {
 			System.out.println("¿Cuál eliges? ->");
 			selected = sc.nextInt();
