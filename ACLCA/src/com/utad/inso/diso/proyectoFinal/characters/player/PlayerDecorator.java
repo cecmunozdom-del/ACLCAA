@@ -4,6 +4,7 @@ import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
+import com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public abstract class PlayerDecorator extends Player {
@@ -46,14 +47,14 @@ public abstract class PlayerDecorator extends Player {
 	    return this;
 	}
 	
-	@Override
-	public PlayerAction playerLogic() {
-		return null;
-		// TODO Auto-generated method stub
-		
-	}
+	public void changeWeapon() {
+    	this.player.changeWeapon();
+    }
 	
 	
+	
+	
+	//GETTERS Y SETTERS
 	@Override
     public String getName() {
         return player.getName();
@@ -91,15 +92,22 @@ public abstract class PlayerDecorator extends Player {
     
     @Override
     public CharacterState getState() {
-		return this.currentState;
+		return player.getState();
 	}
 
     public Inventory getInventory() {
 		return this.player.getInventory();
 	}
     
-    public void changeWeapon() {
-    	this.player.changeWeapon();
+    public PlayerActionMenu getMenu() {
+    	return this.player.getMenu();
     }
+    
+    public void setPlayerAction(PlayerAction action) {
+    	this.player.setPlayerAction(action);
+    }
+	public PlayerAction getPlayerAction() {
+		return this.player.getPlayerAction();
+	}
     
 }

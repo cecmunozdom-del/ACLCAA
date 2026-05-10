@@ -4,6 +4,8 @@ import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
+import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.edibles.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.*;
@@ -15,6 +17,7 @@ public class PlayerBase extends Player {
 	//protected Level level; TODO: parafernalia de los niveles (state)
 	protected Inventory inventory;
 	protected PlayerActionMenu menu;
+	protected PlayerAction action;
 	
 	public PlayerBase(String name, int maxHp, float dmg, float def, float agility, int dodgeChance,
 			Weapon weapon, AttackAction attackAction) {
@@ -22,14 +25,19 @@ public class PlayerBase extends Player {
 
 		this.inventory = new Inventory();
 		this.menu = new PlayerActionMenu();
+		this.action = attackAction; //la acción por defecto es atacar
 		// TODO Auto-generated constructor stub
+	}
+	
+	public void playerTurn(Enemy enemy) {
+		this.getMenu().playerLogic(this);
+		this.action.execute(this, enemy); //con esto le pasamos el player sin sus decorators
 	}
 
 	
 	public Player tickDecorator() {
 		return this; //se devuelve él mismo (base)
 	}
-	
 
 
 	public Edible useEdible() {
@@ -47,14 +55,26 @@ public class PlayerBase extends Player {
 		
 	}
 	
+	//GETTERS Y SETTERS
 	public Inventory getInventory() {
 		return this.inventory;
 	}
+	
+	@Override
+	public PlayerActionMenu getMenu() {
+		// TODO Auto-generated method stub
+		return this.menu;
+	}
 
 	@Override
-	public PlayerAction playerLogic() {
-		// TODO Auto-generated method stub
-		return menu.playerLogic(this.getInventory());
+	public PlayerAction getPlayerAction() {
+		return this.action;
+	}
+	
+	@Override
+	public void setPlayerAction(PlayerAction action) {
+		this.action = action;
+		
 	}
 	
 	

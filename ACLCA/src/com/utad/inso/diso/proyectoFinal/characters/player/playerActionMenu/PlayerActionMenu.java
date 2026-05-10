@@ -5,18 +5,24 @@ import java.util.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
+import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
 public class PlayerActionMenu {
 
-
-	private PlayerAction action;
 	private Scanner sc;
+	
 	public PlayerActionMenu() {
 		sc = new Scanner(System.in);
 	}
 	
+	//le pasamos el player en vez de guardarlo en la clase porque si no 
+	//tendríamos el player cuando se construyó, sin decorators
+	public void playerLogic(Player player) {
+		int selection = menuSelection();
+		menuLogic(selection, player);
+	}
 	
-	public int menuSelection() {
+	private int menuSelection() {
 		
 		int selection = 0;
 		
@@ -31,71 +37,80 @@ public class PlayerActionMenu {
 		
 	}
 
-	public PlayerAction menuLogic(int selection, Inventory inventory) {
+	private void menuLogic(int selection, Player player) {
 		
 		switch(selection) {
 			
 			case 1 :  
-				attackAction();
+				attackAction(player);
 				break;
 			
 			case 2 :  
-				defenceAction(); 
+				defenceAction(player); 
 				break;
 				
 			case 3 :  
-				analyzeAction(); 
+				analyzeAction(player); 
 				break;
 				
 			case 4 :  
-				itemAction(inventory); 
+				itemAction(player); 
 				break;
 				
 			default: System.out.println("Opción no válida.");
 		}
 		
-		return action;
-		
 	}
 	
-
-	
-	public PlayerAction playerLogic(Inventory inventory) {
-		int selection = menuSelection();
-		return menuLogic(selection, inventory);
-	}
-	
-	public PlayerAction attackAction() {
+	private void attackAction(Player player) {
 		
 		System.out.println("Elegiste atacar.");
-		this.action = new AttackBase(95, 1);
-		return action;
+		//se settea su ataque decorado
+		player.setPlayerAction(attackMenuLogic(player)); 
 				
 	}
 	
-	public PlayerAction defenceAction() {
+	private AttackAction attackMenuLogic(Player player) {
+		
+		int selection = menuAttackSelection(player);
+		
+		return player.getAttackAction().findAttack(selection);
+		
+	}
+	
+	private int menuAttackSelection(Player player) {
+		
+		int selection = 0;
+		
+		do {
+			player.getAttackAction().printMenu();
+			selection = sc.nextInt();
+		}while(selection < 1 || selection > player.getAttackAction().getPos());
+		
+		return selection;
+		
+	}
+	
+	private void defenceAction(Player player) {
 		
 		System.out.println("Elegiste defenderte.");
-		this.action = new GuardAction();
-		return action;
+		player.setPlayerAction(new GuardAction());
 		
 	}
 	
-	public PlayerAction analyzeAction() {
+	private void analyzeAction(Player player) {
 		
 		System.out.println("Elegiste analizar al enemigo.");
-		this.action = new AnalyzeAction();
-		return action;
+		player.setPlayerAction(new AnalyzeAction());
 		
 	}
 	
-	public PlayerAction itemAction(Inventory inventory) {
+	private void itemAction(Player player) {
 		
 		System.out.println("Elegiste usar algo de tu inventario.");
-		inventory.menuInventory();
+		player.getInventory().menuInventory();
 		
-		this.action = new ItemAction();
-		return action;
+		player.setPlayerAction(new ItemAction());
 		
 	}
 	
