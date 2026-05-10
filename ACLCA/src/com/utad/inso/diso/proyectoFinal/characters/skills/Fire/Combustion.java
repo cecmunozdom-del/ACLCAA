@@ -1,13 +1,14 @@
-package com.utad.inso.diso.proyectoFinal.characters.skills;
+package com.utad.inso.diso.proyectoFinal.characters.skills.Fire;
 
 import com.utad.inso.diso.proyectoFinal.Calculator;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Skills;
 
-public class FenrirRoar extends Skills{
+public class Combustion extends Skills{
 
-	public FenrirRoar(AttackAction base, float dmg, float hitRate, float effectRate) {
+	public Combustion(AttackAction base, float dmg, float hitRate, float effectRate) {
 		super(base, dmg, hitRate, effectRate);
 	}
 	
@@ -18,7 +19,7 @@ public class FenrirRoar extends Skills{
 	}
 	
 	public void applyState(Character you, Character other) {
-		super.execute(you, other, new NormalState());
+		super.execute(you, other, new FrozenState());
 	}
 	
 	public AttackAction getBase() {

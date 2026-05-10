@@ -1,13 +1,14 @@
-package com.utad.inso.diso.proyectoFinal.characters.skills;
+package com.utad.inso.diso.proyectoFinal.characters.skills.Frozen;
 
 import com.utad.inso.diso.proyectoFinal.Calculator;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Skills;
 
-public class ScarletAeonia extends Skills{
+public class IceMist extends Skills{
 
-	public ScarletAeonia(AttackAction base, float dmg, float hitRate, float effectRate) {
+	public IceMist(AttackAction base, float dmg, float hitRate, float effectRate) {
 		super(base, dmg, hitRate, effectRate);
 	}
 	
@@ -18,12 +19,11 @@ public class ScarletAeonia extends Skills{
 	}
 	
 	public void applyState(Character you, Character other) {
-		super.execute(you, other, new RottenState());
+		super.execute(you, other, new FrozenState());
 	}
 	
 	public AttackAction getBase() {
 		return this.base;
 	}
-	
 
 }

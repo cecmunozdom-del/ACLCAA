@@ -1,14 +1,14 @@
-package com.utad.inso.diso.proyectoFinal.characters.skills;
+package com.utad.inso.diso.proyectoFinal.characters.skills.Fire;
 
-
-import com.utad.inso.diso.proyectoFinal.*;
+import com.utad.inso.diso.proyectoFinal.Calculator;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Skills;
 
-public class GasSecrete extends Skills{
+public class FlamesOfHelhaim extends Skills{
 
-	public GasSecrete(AttackAction base, float dmg, float hitRate, float effectRate) {
+	public FlamesOfHelhaim(AttackAction base, float dmg, float hitRate, float effectRate) {
 		super(base, dmg, hitRate, effectRate);
 	}
 	
@@ -19,11 +19,12 @@ public class GasSecrete extends Skills{
 	}
 	
 	public void applyState(Character you, Character other) {
-		super.execute(you, other, new PoisonState());
+		super.execute(you, other, new BurnedState());
 	}
 	
 	public AttackAction getBase() {
 		return this.base;
 	}
+	
 
 }

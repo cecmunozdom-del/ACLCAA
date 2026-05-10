@@ -1,13 +1,14 @@
-package com.utad.inso.diso.proyectoFinal.characters.skills;
+package com.utad.inso.diso.proyectoFinal.characters.skills.Rotten;
 
 import com.utad.inso.diso.proyectoFinal.Calculator;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Skills;
 
-public class Combustion extends Skills{
+public class ScarletAeonia extends Skills{
 
-	public Combustion(AttackAction base, float dmg, float hitRate, float effectRate) {
+	public ScarletAeonia(AttackAction base, float dmg, float hitRate, float effectRate) {
 		super(base, dmg, hitRate, effectRate);
 	}
 	
@@ -18,7 +19,7 @@ public class Combustion extends Skills{
 	}
 	
 	public void applyState(Character you, Character other) {
-		super.execute(you, other, new FrozenState());
+		super.execute(you, other, new RottenState());
 	}
 	
 	public AttackAction getBase() {

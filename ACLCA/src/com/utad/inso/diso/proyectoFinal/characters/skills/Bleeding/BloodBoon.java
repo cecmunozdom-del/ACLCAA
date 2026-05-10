@@ -1,9 +1,10 @@
-package com.utad.inso.diso.proyectoFinal.characters.skills;
+package com.utad.inso.diso.proyectoFinal.characters.skills.Bleeding;
 
 import com.utad.inso.diso.proyectoFinal.Calculator;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Skills;
 
 public class BloodBoon extends Skills{
 

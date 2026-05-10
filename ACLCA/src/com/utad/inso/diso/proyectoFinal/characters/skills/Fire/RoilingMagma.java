@@ -1,13 +1,14 @@
-package com.utad.inso.diso.proyectoFinal.characters.skills;
+package com.utad.inso.diso.proyectoFinal.characters.skills.Fire;
 
 import com.utad.inso.diso.proyectoFinal.Calculator;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Skills;
 
-public class LightBeam extends Skills{
+public class RoilingMagma extends Skills{
 
-	public LightBeam(AttackAction base, float dmg, float hitRate, float effectRate) {
+	public RoilingMagma(AttackAction base, float dmg, float hitRate, float effectRate) {
 		super(base, dmg, hitRate, effectRate);
 	}
 	
@@ -18,12 +19,11 @@ public class LightBeam extends Skills{
 	}
 	
 	public void applyState(Character you, Character other) {
-		super.execute(you, other, new BlindState());
+		super.execute(you, other, new BurnedState());
 	}
 	
 	public AttackAction getBase() {
 		return this.base;
 	}
-	
 
 }

@@ -1,15 +1,14 @@
-package com.utad.inso.diso.proyectoFinal.characters.skills;
-
+package com.utad.inso.diso.proyectoFinal.characters.skills.Frozen;
 
 import com.utad.inso.diso.proyectoFinal.Calculator;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
-import com.utad.inso.diso.proyectoFinal.characters.characterStates.CharacterState;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Skills;
 
-public class IceAge extends Skills{
+public class IceStorm extends Skills{
 
-	public IceAge(AttackAction base, float dmg, float hitRate, float effectRate) {
+	public IceStorm(AttackAction base, float dmg, float hitRate, float effectRate) {
 		super(base, dmg, hitRate, effectRate);
 	}
 	
