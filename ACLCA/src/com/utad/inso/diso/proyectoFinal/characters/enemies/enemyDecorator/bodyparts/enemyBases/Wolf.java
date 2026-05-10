@@ -11,16 +11,11 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Wolf extends BaseEnemy{
 	
-	//Atributos
-	private Wolf wolf;
-	
 	public Wolf(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
 			AttackAction attackAction, EnemyAction enemyAction, CharacterState currentState,
 			ArrayList<BodyPart> essentialBP, ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP) {
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction, enemyAction, currentState, essentialBP, miscBP,
 				balanceBP);
-		// TODO Auto-generated constructor stub
-		this.wolf = null;
 	}
 
 	
