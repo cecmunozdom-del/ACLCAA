@@ -3,7 +3,6 @@ package com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.CharacterState;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.PlayerWeapons;
-import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.WeaponType;
 
 public class Sword extends PlayerWeapons{
