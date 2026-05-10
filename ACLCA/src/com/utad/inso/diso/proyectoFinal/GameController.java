@@ -2,13 +2,11 @@ package com.utad.inso.diso.proyectoFinal;
 
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
-import com.utad.inso.diso.proyectoFinal.characters.skills.Bleeding.*;
-import com.utad.inso.diso.proyectoFinal.characters.skills.Fire.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
 import com.utad.inso.diso.proyectoFinal.world.*;
 import com.utad.inso.diso.proyectoFinal.world.abstractFactory.concreteFactory.*;
-import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 
@@ -18,6 +16,7 @@ public class GameController {
 	private static GameController gameController;
 	private Player player;
 	private World currentWorld;
+	private int points;
 	
 	private GameController() {
 		
@@ -36,8 +35,9 @@ public class GameController {
 	
 	private void playerSetUp(){
 		AttackAction a = new AttackBase(95, 10);
-		a = new LokiCalvary(a, 20, 95, 95);
-		a = new Combustion(a, 30, 90, 90);
+		a = new BeastSlash(a);
+		a = new FenrirRoar(a);
+		a = new SigurdStone(a);
 		this.player = new PlayerBase("Prueba", 100, 30, 10, 10, 5, new Sword(15, 95, WeaponType.FIRE), a);
 	}
 	
@@ -86,9 +86,11 @@ public class GameController {
 						
 
 		}
-		
 	}
 	
+	public int getPoints() {
+		return this.points;
+	}
 	
 
 }
