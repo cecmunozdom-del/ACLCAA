@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.world.factoryEnemy;
+package com.utad.inso.diso.proyectoFinal.world.enemyFactory;
 
 import java.util.ArrayList;
 

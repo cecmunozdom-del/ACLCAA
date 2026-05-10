@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.world.factoryEnemy;
+package com.utad.inso.diso.proyectoFinal.world.enemyFactory;
 
 import java.util.*;
 
@@ -35,21 +35,21 @@ public class WolfFactory implements EnemyFactory {
 	public ArrayList<BodyPart> createMiscBP() {
 		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
 		
-		miscBP.add(new Arm("Pata derecha", 0, 5f, 5f, 0f, 5, new Claw(10f, 80, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
-		miscBP.add(new Arm("Pata izquierda", 0, 5f, 5f, 0f, 5, new Claw(10f, 80, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		miscBP.add(new Arm("Pata delantera derecha", 10, 0f, 5f, 0f, 15, new Claw(5f, 80, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		miscBP.add(new Arm("Pata delantera izquierda", 10, 0f, 5f, 0f, 15, new Claw(5f, 80, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return miscBP;
 	}
 
 	@Override
 	public ArrayList<BodyPart> createBalanceBP() {
 		ArrayList<BodyPart> balanceBP = new ArrayList<BodyPart>();
-		balanceBP.add(new Legs("Patas del lobo", 0, 5f, 0f, 0f, 5, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		balanceBP.add(new Legs("Patas traseras del lobo", 0, 5f, 0f, 0f, 10, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return balanceBP;
 	}
 
 	@Override
 	public Enemy createEnemy() {
-		return new Wolf("Lobo", 100, 0f, 40f, 0f, 5, this.createWeapon(), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
+		return new Wolf("Lobo", 100, 0f, 40f, 0f, 10, this.createWeapon(), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
 	}
 
 }
