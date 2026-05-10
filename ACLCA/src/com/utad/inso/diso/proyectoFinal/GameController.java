@@ -158,6 +158,8 @@ public class GameController {
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
+			
+			System.out.println(player.getClass());
 
 			//turno de enemigo
 			enemy.enemyTurn(player);
