@@ -28,6 +28,7 @@ public abstract class AttackAction implements PlayerAction, EnemyAction{
 		this.printSkill();
 	}
 	
+	//este get posicion tambien nos vale para ver el número de decorators que hay
 	public int getPos() {
 		return 1;
 	}

@@ -3,21 +3,31 @@ package com.utad.inso.diso.proyectoFinal.characters.player;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
+import com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
 
 public abstract class Player extends Character {
-
 	
 	public Player(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, 
 			Weapon weapon, AttackAction attackAction) {
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction);
-		// TODO Auto-generated constructor stub
 	}
-	public abstract Player tickDecorator(); //método para quitar los decorators de player cada x turno
-	public abstract PlayerAction playerLogic(); //turno de player
 	
+	public void playerTurn(Enemy enemy) {
+		this.getMenu().playerLogic(this);
+		//se le pasa el player con los decorators que tenga desde el que se llame este
+		this.getPlayerAction().execute(this, enemy);
+	}
+	
+	//metodos en los que los decorators se llaman hasta llegar a la base
 	public abstract Inventory getInventory();
 	public abstract void changeWeapon();
-
+	public abstract PlayerAction getPlayerAction();
+	public abstract void setPlayerAction(PlayerAction action);
+	public abstract PlayerActionMenu getMenu();
+	
+	//metodos en los que los decorators hacen su propia cosa
+	public abstract Player tickDecorator(); //método para quitar los decorators de player cada x turno
 }
