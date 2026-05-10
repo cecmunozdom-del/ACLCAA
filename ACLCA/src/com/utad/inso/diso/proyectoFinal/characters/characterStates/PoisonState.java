@@ -13,4 +13,8 @@ public class PoisonState implements CharacterState{
 	public void applyState(Character affected) {
 		affected.takeDmg(affected.getMaxHp()*0.07f);		
 	}
+	@Override
+	public String StateDescription() {
+		return "está envenenado";
+	}
 }

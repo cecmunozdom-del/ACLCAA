@@ -33,4 +33,8 @@ public class DeadState implements CharacterState{
 			System.exit(1); //Termina el programa de forma controlada
 		}
 	}
+	@Override
+	public String StateDescription() {
+		return "está muerto";
+	}
 }

@@ -14,5 +14,8 @@ public class BurnedState implements CharacterState{
 		affected.takeDmg(affected.getMaxHp()*0.05f);			
 
 	}
-
+	@Override
+	public String StateDescription() {
+		return "está quemado";
+	}
 }
