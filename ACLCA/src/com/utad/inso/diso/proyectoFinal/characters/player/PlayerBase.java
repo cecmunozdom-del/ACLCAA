@@ -87,11 +87,6 @@ public class PlayerBase extends Player {
 		return this;
 	}
 
-	
-	@Override
-	public void setCurrentHP(int hp) {
-		this.currentHp = hp;
-	}
 
 	@Override
 	public void showStats() {
