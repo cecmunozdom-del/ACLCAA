@@ -14,13 +14,14 @@ public class GasSecrete extends Skills{
 	}
 	
 	@Override
-	public void execute(Character you, Character other, CharacterState state) {
+	public void execute(Character you, Character other) {
 		Calculator calc = Calculator.getInstance();
 		calc.attackLogic(base, you, other);
 	}
 	
-	public void applyState(Character you, Character other) {
-		super.execute(you, other, new PoisonState());
+	@Override
+	public void applyState(Character other) {
+		other.setState(new PoisonState());
 	}
 	
 	public AttackAction getBase() {
