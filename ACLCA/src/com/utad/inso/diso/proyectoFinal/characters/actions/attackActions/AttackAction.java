@@ -43,7 +43,7 @@ public abstract class AttackAction implements PlayerAction, EnemyAction{
 		return this.dmg;
 	}
 	
-	public void applyState(Character you, Character other) {
+	public void applyState(Character other) {
 		
 	}
 	
