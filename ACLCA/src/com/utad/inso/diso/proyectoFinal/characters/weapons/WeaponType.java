@@ -5,7 +5,7 @@ import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 public enum WeaponType {
 
 	NORMAL(new NormalState()) ,ICE(new FrozenState()) ,
-	FIRE(new BurnedState()),POISON(new PoisonState()), 
+	FIRE(new BurningState()),POISON(new PoisonState()), 
 	ROTTEN(new RottenState()), LIGHT(new BlindState());
 
 	private CharacterState state;
