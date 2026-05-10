@@ -10,4 +10,7 @@ public class SlimeBall extends Weapon {
 	public String WeaponString(){
 		return super.WeaponString()+" una bola de slime"+weapontype.whatType() +"\n";
 	}
+	public String WeaponGetName(){
+		return "Bolas de slime";
+	}
 }
