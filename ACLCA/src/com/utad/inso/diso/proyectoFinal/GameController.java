@@ -65,22 +65,30 @@ public class GameController {
 		a = new MyriadTruths(a);
 		a = new Peck(a);
 		
-		System.out.println("Introduca los datos, los recomendados son, en orden, 200, 30, 25, 10, 5");
+		String name="";
+        int hp=0;
+        float dmg=0;
+        float def=0;
+        float agi=0;
+        int dodge=0;
+        
+		while(((hp<=0)||(hp>1000))&&((dodge<=0)||(dodge>100))) {
+		System.out.println("Introduca los datos entre 1 y 1000, los recomendados son, en orden, 200, 30, 25, 10, 5");
 		//Escaneamos para saber el nombre
 		System.out.print("Introduce tu nombre: ");
 		
-        String name = sc.nextLine();
+        name = sc.nextLine();
         System.out.print("Introduce tu vida: ");
-        int hp = sc.nextInt();
+        hp = sc.nextInt();
         System.out.print("Introduce tu ataque: ");
-        float dmg = sc.nextFloat();
+        dmg = sc.nextFloat();
         System.out.print("Introduce tu defensa: ");
-        float def = sc.nextFloat();
+        def = sc.nextFloat();
         System.out.print("Introduce tu agilidad: ");
-        float agi = sc.nextFloat();
+        agi = sc.nextFloat();
         System.out.print("Introduce tu esquive: ");
-        int dodge = sc.nextInt();
-        
+        dodge = sc.nextInt();
+		}
         
         System.out.println("Elige el arma: ");
         System.out.println("1. Espada\n 2.Arco \n 3.Daga \n 4.Puños");
@@ -168,6 +176,9 @@ public class GameController {
 			
 		} while(this.currentWorld.getEnemyList().size() > 0);
 		
+		if(this.currentWorld instanceof Helheim) {
+            printEndGame();
+        }
 		//termina el mundo
 		System.out.println("¡HAS SALIDO DE ESTE MUNDO, CON NUEVAS HABILIDADES!");
 	}
