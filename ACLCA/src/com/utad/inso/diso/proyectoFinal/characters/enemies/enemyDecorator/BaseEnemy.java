@@ -59,7 +59,7 @@ public abstract class BaseEnemy extends Enemy{
 		int total = 1;
 		
 		for (BodyPart p : list) {
-			System.out.println(total + " - " + p);
+			System.out.println(total + " - " + p.getName());
 			total++;
 		}
 	}
