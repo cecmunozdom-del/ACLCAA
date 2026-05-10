@@ -1,4 +1,5 @@
 package com.utad.inso.diso.proyectoFinal.characters.characterStates;
+import com.utad.inso.diso.proyectoFinal.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 public class DeadState implements CharacterState{
@@ -30,6 +31,8 @@ public class DeadState implements CharacterState{
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
+			GameController controller = GameController.getInstance();
+			System.out.println("\nHas conseguido una puntuación de:"+controller.getPoints()+"\n");
 			System.exit(1); //Termina el programa de forma controlada
 		}
 	}
