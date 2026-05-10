@@ -2,6 +2,7 @@ package com.utad.inso.diso.proyectoFinal.characters.weapons;
 
 import java.util.*;
 
+import com.utad.inso.diso.proyectoFinal.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.CharacterState;
 
@@ -18,8 +19,8 @@ public abstract class Weapon {
 	}
 	public void attack(Character you, Character other) {
 	
-		//if(random.nextInt(100) < dodgeChance) {
-			//takeDmg(actualDmg)
+		Calculator calc = Calculator.getInstance();
+		calc.attackLogic(this, you, other);
 	}
 	
 	public String WeaponString() {
