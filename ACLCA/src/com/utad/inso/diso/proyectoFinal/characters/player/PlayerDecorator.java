@@ -24,7 +24,6 @@ public abstract class PlayerDecorator extends Player {
         		player.getDef(), player.getAgility(),
         		player.getDodgeChance(), player.getWeapon(), player.getAttackAction());
         this.player = player;
-
     }
 	
 	public void showStats() {
@@ -148,7 +147,7 @@ public abstract class PlayerDecorator extends Player {
 	}
 
 	public void setCurrentHP(float hp) {
-		this.currentHp = hp;
+		player.setCurrentHP(hp);
 	}
 	
 	public float getCurrentHP(float hp) {
