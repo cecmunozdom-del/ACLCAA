@@ -28,9 +28,14 @@ public class GameController {
 	}
 	
 	public void startGame() {
-		playerSetUp();
-		levelCreation();
-		playLevel();
+		
+		int i=0;
+		while(i<6) {
+			playerSetUp();
+			levelCreation(i);
+			playLevel();
+			i++;
+		}		
 	}
 	
 	private void playerSetUp(){
@@ -41,9 +46,31 @@ public class GameController {
 		this.player = new PlayerBase("Prueba", 100, 30, 10, 10, 5, new Sword(15, 95, WeaponType.FIRE), a);
 	}
 	
-	private void levelCreation() {
-		//TODO: elegir el mundo que se crea ahora (puede depender del nivel)
-		this.currentWorld = new World("Midgard", new AF_FakeMidgard());
+	private void levelCreation(int number) {
+		
+		
+		switch(number) {
+			case 0:
+				this.currentWorld = new Midgard("Midgard", new AF_Midgard());
+				break;
+			case 1:
+				this.currentWorld = new Muspelheim("Muspelheim", new AF_Muspelheim());
+				break;
+			case 2:
+				this.currentWorld = new Nilfheim("Nilfheim", new AF_Nilfheim());
+				break;
+			case 3:
+				this.currentWorld = new Vanaheim("Vanaheim", new AF_Vanaheim());
+				break;
+			case 4:
+				this.currentWorld = new Alfheim("Alfheim", new AF_Alfheim());
+				break;
+			case 5:
+				this.currentWorld = new Helheim("Helheim", new AF_Helheim());
+				break;
+			default:
+				break;
+		}
 	}
 	
 	private void playLevel() {
@@ -92,5 +119,9 @@ public class GameController {
 		return this.points;
 	}
 	
-
+	public void printEndGame() {
+		System.out.println("\t \t FELICIDADES");
+		System.out.println("has acabado LAS MARAVILLOSAS AVENTURAS DE ODÍN Y SUS AMIGOS: DECORATORS Y PAQUETES, EL RETORNO DE ROYALBATTLE");
+		System.out.println("Tu puntuación final es de "+ points);
+	}
 }
