@@ -16,6 +16,7 @@ import com.utad.inso.diso.proyectoFinal.world.concreteWorld.*;
 import com.utad.inso.diso.proyectoFinal.world.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.concreteAbstractFactory.*;
 
+import java.lang.reflect.*;
 import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
@@ -249,6 +250,56 @@ public class GameController {
 				
 			}
 				
+		}
+	}
+	
+	public  <T extends PlayerDecorator> void decoratePlayer(Class<T> decorator) {
+		try {
+			this.player = decorator.getConstructor(Player.class).newInstance(this.player);
+			System.out.println(player.getClass());
+		} catch (InstantiationException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IllegalArgumentException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (InvocationTargetException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (NoSuchMethodException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (SecurityException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
+	public  <T extends PlayerDecorator> void decoratePlayer(Class<T> decorator) {
+		try {
+			this.player = decorator.getConstructor(Player.class).newInstance(this.player);
+			System.out.println(player.getClass());
+		} catch (InstantiationException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IllegalArgumentException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (InvocationTargetException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (NoSuchMethodException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (SecurityException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
 	}
 	
