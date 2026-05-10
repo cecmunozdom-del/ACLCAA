@@ -83,7 +83,6 @@ public class PlayerActionMenu {
 	private void itemAction(Player player) {
 		
 		System.out.println("Elegiste usar algo de tu inventario.");
-		player.getInventory().menuInventory();
 		
 		player.setPlayerAction(new ItemAction());
 		
