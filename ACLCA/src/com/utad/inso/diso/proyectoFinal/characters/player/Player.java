@@ -19,7 +19,8 @@ public abstract class Player extends Character {
 	public void playerTurn(BaseEnemy enemy) {
 		this.getMenu().playerLogic(this);
 		//se le pasa el player con los decorators que tenga desde el que se llame este
-		this.getPlayerAction().execute(this, enemy);
+		Enemy target = this.getMenu().chooseAffectedBP(this, enemy);
+		this.getPlayerAction().execute(this, target);
 	}
 	
 	//metodos en los que los decorators se llaman hasta llegar a la base

@@ -1,7 +1,8 @@
 package com.utad.inso.diso.proyectoFinal.characters.actions;
 
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
-public abstract class GuardDecorator extends PlayerDecorator{
+
+public class GuardDecorator extends PlayerDecorator{
 
 	public static final int EFFECT = 30;
 	
