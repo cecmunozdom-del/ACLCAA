@@ -2,7 +2,7 @@ package com.utad.inso.diso.proyectoFinal.characters.characterStates;
 
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 
-public class PoisonState implements DamageOverTimeState{
+public class PoisonState implements CharacterState{
 
 	@Override
 	public void handle(CharacterState state, Character affected) {

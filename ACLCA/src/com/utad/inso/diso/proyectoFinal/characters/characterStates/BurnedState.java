@@ -2,7 +2,7 @@ package com.utad.inso.diso.proyectoFinal.characters.characterStates;
 
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 
-public class BurnedState implements DamageOverTimeState{
+public class BurnedState implements CharacterState{
 
 	@Override
 	public void handle(CharacterState state, Character affected) {
