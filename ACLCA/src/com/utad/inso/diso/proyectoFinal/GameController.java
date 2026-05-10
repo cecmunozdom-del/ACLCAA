@@ -52,6 +52,8 @@ public class GameController {
 		a = new BeastSlash(a);
 		a = new FenrirRoar(a);
 		a = new SigurdStone(a);
+		a = new MyriadTruths(a);
+		a = new Peck(a);
 		
 		//Escaneamos para saber el nombre
 		System.out.print("Introduce tu nombre: ");
