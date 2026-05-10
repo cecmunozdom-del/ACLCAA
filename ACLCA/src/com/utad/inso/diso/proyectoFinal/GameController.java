@@ -65,12 +65,23 @@ public class GameController {
 		a = new MyriadTruths(a);
 		a = new Peck(a);
 		
+		System.out.println("Introduca los datos, los recomendados son, en orden, 200, 30, 25, 10, 5");
 		//Escaneamos para saber el nombre
 		System.out.print("Introduce tu nombre: ");
 		
-        String nombre = sc.nextLine();
+        String name = sc.nextLine();
+        System.out.print("Introduce tu vida: ");
+        int hp = sc.nextInt();
+        System.out.print("Introduce tu ataque: ");
+        float dmg = sc.nextFloat();
+        System.out.print("Introduce tu defensa: ");
+        float def = sc.nextFloat();
+        System.out.print("Introduce tu agilidad: ");
+        float agi = sc.nextFloat();
+        System.out.print("Introduce tu esquive: ");
+        int dodge = sc.nextInt();
         //Creamos al Player
-		this.player = new PlayerBase(nombre, 100, 30, 10, 10, 5, new Sword(15, 95, WeaponType.NORMAL), a);
+		this.player = new PlayerBase(name, hp, dmg, def, agi, dodge, new Sword(15, 95, WeaponType.NORMAL), a);
 	}
 	
 	//Metodo que crea el nivel

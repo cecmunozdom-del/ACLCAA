@@ -4,7 +4,6 @@ import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
-import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.enemyBases.*;
@@ -24,7 +23,7 @@ public class WolfFactory implements EnemyFactory {
 	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType) {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
 		
-		essentialBP.add(new Head("Cabeza del lobo", 50, 10f, 2f, 0f, 40, new Jaws(5, 95, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		essentialBP.add(new Head("Cabeza del lobo", 10, 10f, 2f, 0f, 40, new Jaws(5, 95, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return essentialBP;
 	}
 
@@ -46,7 +45,7 @@ public class WolfFactory implements EnemyFactory {
 
 	//@Override
 	public BaseEnemy createEnemy(WeaponType weaponType) {
-		return new Wolf("Lobo", 20, 0f, 40f, 0f, 10, this.createWeapon(weaponType), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(weaponType), this.createMiscBP(weaponType), this.createBalanceBP(weaponType));
+		return new Wolf("Lobo", 20, 0f, 10f, 0f, 10, this.createWeapon(weaponType), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(weaponType), this.createMiscBP(weaponType), this.createBalanceBP(weaponType));
 	}
 
 }
