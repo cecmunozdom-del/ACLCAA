@@ -1,5 +1,7 @@
 package com.utad.inso.diso.proyectoFinal.characters.player;
 
+import java.util.*;
+
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
@@ -36,7 +38,7 @@ public abstract class PlayerDecorator extends Player {
 	    player = player.tickDecorator();
 	
 	    if (isPermanent) {
-	        return this;
+	        return this; 
 	    }
 	
 	    //quita un turno, y si no quedan, se elimina el decorator
@@ -54,7 +56,39 @@ public abstract class PlayerDecorator extends Player {
     }
 	
 	
-	
+
+	@Override
+	public Player removeDecoration(int pos) {
+		// TODO Auto-generated method stub
+		if(pos == findPos())
+			return player;
+		
+		player = player.removeDecoration(pos);
+		return this;
+		// Player prevDec = findDecorator(pos-1);
+		// Player nextDec = findDecorator(pos+1);
+		// nextDec.setPlayer(prevDec);
+	}
+
+
+	public void setPlayer(Player player) {
+		this.player = player;
+	}
+	@Override
+	public int findPos() {
+		// TODO Auto-generated method stub
+		return this.player.findPos() +1;
+	}
+
+
+	@Override
+	public Player findDecorator(int pos) {
+		// TODO Auto-generated method stub
+		
+
+		if(this.findPos() == pos) return this;
+		return this.player.findDecorator(pos);
+	}
 	
 	//GETTERS Y SETTERS
 	@Override
