@@ -11,7 +11,7 @@ public class AgroBehaviour implements EnemyBehaviour{
 	
 	@Override
 	public void handle(BaseEnemy base) {
-		if((base.getCurrentHP() / base.getMaxHp()) < 0.3f) base.setAttackState(new DefBehaviour());
+		if((base.getCurrentHP() / base.getMaxHp()) < 0.3f) base.setAttackBehaviour(new DefBehaviour());
 		
 	}
 
