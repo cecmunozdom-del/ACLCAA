@@ -22,7 +22,6 @@ public class Calculator {
 	}
 	
 	//solo devuelve true si el ataque se ha acertado y el otro no lo ha esquivado
-	//Holaaa
 	public boolean attackLogic (AttackAction attack, Character you, Character other) {
 		Random random = new Random();
 			
