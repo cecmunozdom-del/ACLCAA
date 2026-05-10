@@ -23,7 +23,7 @@ public class WolfFactory implements EnemyFactory {
 	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType) {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
 		
-		essentialBP.add(new Head("Cabeza del lobo", 10, 10f, 2f, 0f, 40, new Jaws(5, 95, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		essentialBP.add(new Head("Cabeza del lobo", 10, 10f, 2f, 0f, 25, new Jaws(5, 95, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return essentialBP;
 	}
 
