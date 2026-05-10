@@ -16,6 +16,7 @@ import com.utad.inso.diso.proyectoFinal.world.concreteWorld.*;
 import com.utad.inso.diso.proyectoFinal.world.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.concreteAbstractFactory.*;
 
+import java.lang.reflect.*;
 import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
@@ -29,7 +30,7 @@ public class GameController {
 	//singleton
 	private static GameController gameController;
 	private Scanner sc;
-	private Player player;
+	private Player player, playerAux;
 	private World currentWorld;
 	private int points;
 	
@@ -46,7 +47,8 @@ public class GameController {
 	public void startGame() {
 		
 		int i=0;
-		playerSetUp();
+		PlayerSetUp playerSetUp = new PlayerSetUp();
+		this.player = playerSetUp.playerSetUp();
 		//Bucle while que lo juega 
 		while(i<6) {
 			levelCreation(i);
@@ -55,67 +57,6 @@ public class GameController {
 		}		
 	}
 	
-	//Método para setear todos los parametros del player al iniciar la partida
-	private void playerSetUp(){
-		//Seteamos las Skills con las que empieza el Player
-		AttackAction a = new AttackBase(95, 10);
-		a = new BeastSlash(a);
-		a = new FenrirRoar(a);
-		a = new SigurdStone(a);
-		a = new MyriadTruths(a);
-		a = new Peck(a);
-		
-		String name="";
-        int hp=0;
-        float dmg=0;
-        float def=0;
-        float agi=0;
-        int dodge=0;
-        
-		while(((hp<=0)||(hp>1000))&&((dodge<=0)||(dodge>100))) {
-		System.out.println("Introduca los datos entre 1 y 1000, los recomendados son, en orden, 200, 30, 25, 10, 5");
-		//Escaneamos para saber el nombre
-		System.out.print("Introduce tu nombre: ");
-		
-        name = sc.nextLine();
-        System.out.print("Introduce tu vida: ");
-        hp = sc.nextInt();
-        System.out.print("Introduce tu ataque: ");
-        dmg = sc.nextFloat();
-        System.out.print("Introduce tu defensa: ");
-        def = sc.nextFloat();
-        System.out.print("Introduce tu agilidad: ");
-        agi = sc.nextFloat();
-        System.out.print("Introduce tu esquive: ");
-        dodge = sc.nextInt();
-		}
-        
-        System.out.println("Elige el arma: ");
-        System.out.println("1. Espada\n 2.Arco \n 3.Daga \n 4.Puños");
-        int opcion = sc.nextInt();
-        Weapon weapon;
-        switch (opcion) {
-        
-        	case 1:
-        		weapon = new Sword(15, 90, WeaponType.NORMAL);
-        		break;
-        	case 2:
-        		weapon = new Bow(10, 85, WeaponType.NORMAL);
-        		break;
-        	case 3:
-        		weapon = new Dagger(10, 100, WeaponType.NORMAL);
-        		break;
-        	case 4:
-        		weapon = new Fist(2, 100, WeaponType.NORMAL);
-        		break;
-        	default:
-        		weapon = new Sword(15, 90, WeaponType.NORMAL);
-        		break;
-        }
-        
-        //Creamos al Player
-		this.player = new PlayerBase(name, hp, dmg, def, agi, dodge, weapon, a);
-	}
 	
 	//Metodo que crea el nivel
 	private void levelCreation(int number) {
@@ -199,7 +140,10 @@ public class GameController {
 				player = player.removeDecoration(player.findPos());
 			player.tickDecorator();
 			
+			playerAux = player; //se copia el player como esté
 			player.playerTurn(enemy);
+			player = playerAux; //playerAux es una variable temporal que permite poner Decorators al player con los execute
+			
 			try {
 				Thread.sleep(1000);
 			} catch (InterruptedException e) {
@@ -262,6 +206,31 @@ public class GameController {
 				
 		}
 	}
+	
+	public  <T extends PlayerDecorator> void decoratePlayer(Class<T> decorator) {
+		try {
+			this.playerAux = decorator.getConstructor(Player.class).newInstance(this.player);
+		} catch (InstantiationException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IllegalArgumentException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (InvocationTargetException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (NoSuchMethodException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (SecurityException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
 	
 	public int getPoints() {
 		return this.points;

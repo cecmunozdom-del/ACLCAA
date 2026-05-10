@@ -22,7 +22,6 @@ public class Calculator {
 	}
 	
 	//solo devuelve true si el ataque se ha acertado y el otro no lo ha esquivado
-	//Holaaa
 	public boolean attackLogic (AttackAction attack, Character you, Character other) {
 		Random random = new Random();
 			
@@ -48,8 +47,6 @@ public class Calculator {
 				attack.applyState(you, other);
 			}
 		}
-		
-		System.out.println("dmg: " +attack.getDmg() + " def: "+other.getDef()+" actualDmg: "+ attack.getDmg() *(100 - other.getDef()) * 0.01f);
 		
 		other.takeDmg(attack.getDmg() * (100 - other.getDef()) * 0.01f);
 		try {
