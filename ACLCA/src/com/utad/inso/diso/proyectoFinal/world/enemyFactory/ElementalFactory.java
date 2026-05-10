@@ -45,4 +45,19 @@ public class ElementalFactory implements EnemyFactory{
 	public BaseEnemy createEnemy() {
 		return new Elementals("Elemenetal ", 120, 0f, 60f, 10f, 10, this.createWeapon(), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
 	}
+	
+	public Weapon createWeapon(WeaponType weaponType) {
+		return new ElementalPower(20f, 85, weaponType);
+	}
+	
+	public ArrayList<BodyPart> createMiscBP(WeaponType weaponType) {
+		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
+		miscBP.add(new Arm("Brazo derecha", 20, 15f, 10f, 0f, 10, new Claw(10f, 80, weaponType), new AttackBase(0f, 0f), new NormalState(), null));
+		miscBP.add(new Arm("Brazo izquierda", 20, 15f, 10f, 0f, 10, new Claw(10f, 80, weaponType), new AttackBase(0f, 0f), new NormalState(), null));
+		return miscBP;
+	}
+	
+	public BaseEnemy createEnemy(WeaponType weaponType) {
+		return new Elementals("Elemenetal ", 120, 0f, 60f, 10f, 10, this.createWeapon(weaponType), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(weaponType), this.createBalanceBP());
+	}
 }

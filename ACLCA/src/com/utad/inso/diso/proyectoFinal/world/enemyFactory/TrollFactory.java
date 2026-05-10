@@ -16,7 +16,7 @@ public class TrollFactory implements EnemyFactory {
 	
 	@Override
 	public Weapon createWeapon() {
-		return new Pillar(25, 75, WeaponType.NORMAL);
+		return new NoWeapon();
 	}
 
 	//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
@@ -34,7 +34,7 @@ public class TrollFactory implements EnemyFactory {
 	public ArrayList<BodyPart> createMiscBP() {
 		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
 		//(float dmg, int hitRate, WeaponType weapontype);
-		miscBP.add(new Arm("Brazo derecha", 40, 0f, 10f, 0f, 10, createWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		miscBP.add(new Arm("Brazo derecha", 40, 0f, 10f, 0f, 10, new Pillar(25, 75, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		miscBP.add(new Arm("Brazo izquierda", 40, 15f, 10f, 0f, 10, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return miscBP;
 	}
@@ -51,4 +51,15 @@ public class TrollFactory implements EnemyFactory {
 		return new Troll("Troll", 100, 0f, 30f, 0f, 10, new NoWeapon(), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
 	}
 	
+	public ArrayList<BodyPart> createMiscBP(WeaponType weaponType) {
+		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
+		//(float dmg, int hitRate, WeaponType weapontype);
+		miscBP.add(new Arm("Brazo derecha", 40, 0f, 10f, 0f, 10, new Pillar(25, 75, weaponType), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		miscBP.add(new Arm("Brazo izquierda", 40, 15f, 10f, 0f, 10, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		return miscBP;
+	}
+	
+	public BaseEnemy createEnemy(WeaponType weaponType) {
+		return new Troll("Troll", 100, 0f, 30f, 0f, 10, new NoWeapon(), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(weaponType), this.createBalanceBP());
+	}
 }

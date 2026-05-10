@@ -15,7 +15,7 @@ public class SlimeFactory implements EnemyFactory{
 	
 	@Override
 	public Weapon createWeapon() {
-		return new SlimeBall(5, 100, null);
+		return new SlimeBall(5, 100, WeaponType.NORMAL);
 	}
 
 	@Override
@@ -38,7 +38,15 @@ public class SlimeFactory implements EnemyFactory{
 
 	@Override
 	public BaseEnemy createEnemy() {
-		return new Slime("Slime verde", 30, 5f, 5f, 20f, 5, this.createWeapon(), new AttackBase(100f, 5f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
+		return new Slime("Slime", 30, 5f, 5f, 20f, 5, this.createWeapon(), new AttackBase(100f, 5f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
+	}
+	
+	public Weapon createWeapon(WeaponType weaponType) {
+		return new SlimeBall(5, 100, weaponType);
+	}
+	
+	public BaseEnemy createEnemy(WeaponType weaponType) {
+		return new Slime("Slime", 30, 5f, 5f, 20f, 5, this.createWeapon(weaponType), new AttackBase(100f, 5f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
 	}
 
 }

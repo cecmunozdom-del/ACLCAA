@@ -26,7 +26,7 @@ public class DraugrFactory implements EnemyFactory {
 	public ArrayList<BodyPart> createEssentialBP() {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
 		//(float hitRate, float dmg)
-		essentialBP.add(new Head("Cabeza de Draugr", 30, 2f, 20f, 0f, 25, new Jaws(5, 85, WeaponType.ROTTEN), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		essentialBP.add(new Head("Cabeza de Draugr", 30, 2f, 20f, 0f, 25, new Jaws(5, 85, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return essentialBP;
 	}
 
@@ -35,8 +35,8 @@ public class DraugrFactory implements EnemyFactory {
 	public ArrayList<BodyPart> createMiscBP() {
 		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
 		//(float dmg, int hitRate, WeaponType weapontype);
-		miscBP.add(new Arm("Brazo derecha", 20, 20f, 10f, 0f, 15, new Sword(5f, 85, WeaponType.ROTTEN), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
-		miscBP.add(new Arm("Brazo izquierda", 20, 20f, 10f, 0f, 15, new Fist(10f, 85, WeaponType.ROTTEN), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		miscBP.add(new Arm("Brazo derecha", 20, 20f, 10f, 0f, 15, new Sword(5f, 85, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		miscBP.add(new Arm("Brazo izquierda", 20, 20f, 10f, 0f, 15, new Fist(10f, 85, WeaponType.NORMAL), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return miscBP;
 	}
 
