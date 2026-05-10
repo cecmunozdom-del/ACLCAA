@@ -14,39 +14,31 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
 public class SlimeFactory implements EnemyFactory{
 	
 	@Override
-	public Weapon createWeapon() {
-		return new SlimeBall(5, 100, WeaponType.NORMAL);
+	public Weapon createWeapon(WeaponType weaponType) {
+		return new SlimeBall(5, 100, weaponType);
 	}
 
 	@Override
-	public ArrayList<BodyPart> createEssentialBP() {
+	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType) {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
 		return essentialBP;
 	}
 
 	@Override
-	public ArrayList<BodyPart> createMiscBP() {
+	public ArrayList<BodyPart> createMiscBP(WeaponType weaponType) {
 		ArrayList<BodyPart> miscBP = new ArrayList<BodyPart>();
 		return miscBP;
 	}
 
 	@Override
-	public ArrayList<BodyPart> createBalanceBP() {
+	public ArrayList<BodyPart> createBalanceBP(WeaponType weaponType) {
 		ArrayList<BodyPart> balanceBP = new ArrayList<BodyPart>();
 		return balanceBP;
 	}
 
 	@Override
-	public BaseEnemy createEnemy() {
-		return new Slime("Slime", 30, 5f, 5f, 20f, 5, this.createWeapon(), new AttackBase(100f, 5f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
-	}
-	
-	public Weapon createWeapon(WeaponType weaponType) {
-		return new SlimeBall(5, 100, weaponType);
-	}
-	
 	public BaseEnemy createEnemy(WeaponType weaponType) {
-		return new Slime("Slime", 30, 5f, 5f, 20f, 5, this.createWeapon(weaponType), new AttackBase(100f, 5f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
+		return new Slime("Slime", 30, 5f, 5f, 20f, 5, this.createWeapon(weaponType), new AttackBase(100f, 5f), null, new NormalState(), this.createEssentialBP(weaponType), this.createMiscBP(weaponType), this.createBalanceBP(weaponType));
 	}
 
 }

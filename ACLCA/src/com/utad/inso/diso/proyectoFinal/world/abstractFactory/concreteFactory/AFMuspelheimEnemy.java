@@ -5,6 +5,7 @@ import java.util.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Fire.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
+import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.world.abstractFactory.*;
 import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
 
@@ -20,7 +21,7 @@ public class AFMuspelheimEnemy extends AbstractFactoryEnemy{
 			BaseEnemy baseEnemy;
 			if(i == TAM - 1) {
 				this.factory = new ElementalFactory();
-				baseEnemy = factory.createEnemy();
+				baseEnemy = factory.createEnemy(WeaponType.FIRE);
 				baseEnemy.setAttackAction(new Combustion(baseEnemy.getAttackAction(), 0f, 0f, 0f));
 				baseEnemy.setAttackAction(new FlamesOfHelheim(baseEnemy.getAttackAction(), 0f, 0f, 0f));
 				baseEnemy.setAttackAction(new RoilingMagma(baseEnemy.getAttackAction(), 0f, 0f, 0f));
