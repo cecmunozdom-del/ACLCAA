@@ -18,10 +18,9 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
 import com.utad.inso.diso.proyectoFinal.world.abstractFactory.*;
 import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
 
-public class AFMidgardEnemy implements AbstractFactoryEnemy{
+public class AFMidgardEnemy extends AbstractFactoryEnemy{
 	
 	private final int TAM = 5;
-	private EnemyFactory factory;
 
 	@Override
 	public ArrayList<BaseEnemy> createWorldEnemyList() {

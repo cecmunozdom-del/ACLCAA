@@ -4,9 +4,13 @@ import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
+import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
 
-public interface AbstractFactoryEnemy {
+public abstract class AbstractFactoryEnemy {
+	
+	//Atributos
+	protected EnemyFactory factory;
 	
 	//Métodos
-	public ArrayList<BaseEnemy> createWorldEnemyList();
+	public abstract ArrayList<BaseEnemy> createWorldEnemyList();
 }

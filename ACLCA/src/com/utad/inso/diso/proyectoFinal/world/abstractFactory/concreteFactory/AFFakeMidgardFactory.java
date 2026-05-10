@@ -6,7 +6,7 @@ import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.world.abstractFactory.*;
 import com.utad.inso.diso.proyectoFinal.world.enemyFactory.*;
 
-public class AFFakeMidgardFactory implements AbstractFactoryEnemy{
+public class AFFakeMidgardFactory extends AbstractFactoryEnemy{
 
 	private EnemyFactory f;
 	
