@@ -42,4 +42,7 @@ public abstract class Player extends Character {
     public void setPlayer(Player player) {
     	
     }
+    
+
+
 }

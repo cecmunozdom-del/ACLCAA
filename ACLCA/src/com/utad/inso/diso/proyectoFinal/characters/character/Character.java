@@ -133,5 +133,9 @@ public abstract class Character {
 		this.attackAction = attackAction;
 	}
 	
+	public void setCurrentHP(float hp) {
+		this.currentHp = hp;
+	}
+	
 	
 }

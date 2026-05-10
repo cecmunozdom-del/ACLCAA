@@ -105,6 +105,10 @@ public class Inventory {
 	public void removeWeapon(int index) {
 		weapons.remove(index); //revisar
 	}
+	
+	public ArrayList<PlayerWeapons> getWeapons(){
+		return this.weapons;
+	}
 
 	
 	
