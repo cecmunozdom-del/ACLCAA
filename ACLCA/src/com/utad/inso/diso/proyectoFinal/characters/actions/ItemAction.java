@@ -20,7 +20,7 @@ public class ItemAction implements PlayerAction {
 	    			inv.showEdibles();
 		    		Edible chosenEdible = inv.chooseEdible();
 		    		if(chosenEdible != null)
-		    			player = chosenEdible.applyEffect(player);
+		    			chosenEdible.applyEffect(player);
 		    		break;
 	    	
 		    case 2:
