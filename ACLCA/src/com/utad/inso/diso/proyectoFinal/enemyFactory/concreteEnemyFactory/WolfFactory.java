@@ -40,7 +40,7 @@ public class WolfFactory implements EnemyFactory {
 	@Override
 	public ArrayList<BodyPart> createBalanceBP(WeaponType weaponType) {
 		ArrayList<BodyPart> balanceBP = new ArrayList<BodyPart>();
-		balanceBP.add(new Legs("Patas traseras del lobo", 0, 5f, 0f, 0f, 10, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		balanceBP.add(new Legs("Patas traseras del lobo", 5, 0f, 5f, 0f, 10, new NoWeapon(), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return balanceBP;
 	}
 
