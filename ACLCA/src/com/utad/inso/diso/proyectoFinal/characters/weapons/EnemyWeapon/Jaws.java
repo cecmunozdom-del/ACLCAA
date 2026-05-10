@@ -14,7 +14,7 @@ public class Jaws extends Weapon{
 		return super.WeaponString()+" las mandíbulas"+"\n";
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
-		other.setState(weaponApplyState);
+		other.getState().handle(weaponApplyState, other);
 	}
 	public String WeaponGetName(){
 		return "Mandíbulas";

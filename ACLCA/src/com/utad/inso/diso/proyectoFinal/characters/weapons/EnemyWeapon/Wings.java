@@ -14,7 +14,7 @@ public class Wings extends Weapon{
 		return super.toString()+" unas poderosas alas capaces de generar verdaderos daños"+"\n";
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
-		other.setState(weaponApplyState);
+		other.getState().handle(weaponApplyState, other);
 	}
 	public String WeaponGetName(){
 		return "Alas";
