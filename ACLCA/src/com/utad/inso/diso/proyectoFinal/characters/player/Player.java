@@ -31,4 +31,6 @@ public abstract class Player extends Character {
 	
 	//metodos en los que los decorators hacen su propia cosa
 	public abstract Player tickDecorator(); //método para quitar los decorators de player cada x turno
+
+	public abstract void setCurrentHP(int maxHp);
 }
