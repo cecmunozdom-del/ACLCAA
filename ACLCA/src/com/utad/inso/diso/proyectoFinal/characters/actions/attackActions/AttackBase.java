@@ -25,5 +25,5 @@ public class AttackBase extends AttackAction{
 		other.setState(you.getWeapon().getWeaponType().getState());
 		
 	}
-
+		
 }
