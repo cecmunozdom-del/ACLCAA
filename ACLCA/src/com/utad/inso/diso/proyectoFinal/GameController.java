@@ -65,12 +65,48 @@ public class GameController {
 		a = new MyriadTruths(a);
 		a = new Peck(a);
 		
+		System.out.println("Introduca los datos, los recomendados son, en orden, 200, 30, 25, 10, 5");
 		//Escaneamos para saber el nombre
 		System.out.print("Introduce tu nombre: ");
 		
-        String nombre = sc.nextLine();
+        String name = sc.nextLine();
+        System.out.print("Introduce tu vida: ");
+        int hp = sc.nextInt();
+        System.out.print("Introduce tu ataque: ");
+        float dmg = sc.nextFloat();
+        System.out.print("Introduce tu defensa: ");
+        float def = sc.nextFloat();
+        System.out.print("Introduce tu agilidad: ");
+        float agi = sc.nextFloat();
+        System.out.print("Introduce tu esquive: ");
+        int dodge = sc.nextInt();
+        
+        
+        System.out.println("Elige el arma: ");
+        System.out.println("1. Espada\n 2.Arco \n 3.Daga \n 4.Puños");
+        int opcion = sc.nextInt();
+        Weapon weapon;
+        switch (opcion) {
+        
+        	case 1:
+        		weapon = new Sword(15, 90, WeaponType.NORMAL);
+        		break;
+        	case 2:
+        		weapon = new Bow(10, 85, WeaponType.NORMAL);
+        		break;
+        	case 3:
+        		weapon = new Dagger(10, 100, WeaponType.NORMAL);
+        		break;
+        	case 4:
+        		weapon = new Fist(2, 100, WeaponType.NORMAL);
+        		break;
+        	default:
+        		weapon = new Sword(15, 90, WeaponType.NORMAL);
+        		break;
+        }
+        
         //Creamos al Player
-		this.player = new PlayerBase(nombre, 100, 30, 10, 10, 5, new Sword(15, 95, WeaponType.NORMAL), a);
+		this.player = new PlayerBase(name, hp, dmg, def, agi, dodge, weapon, a);
 	}
 	
 	//Metodo que crea el nivel
@@ -154,7 +190,7 @@ public class GameController {
 			
 			player.playerTurn(enemy);
 			try {
-				Thread.sleep(3000);
+				Thread.sleep(1000);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
@@ -162,7 +198,7 @@ public class GameController {
 			//turno de enemigo
 			enemy.enemyTurn(player);
 			try {
-				Thread.sleep(3000);
+				Thread.sleep(1000);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}

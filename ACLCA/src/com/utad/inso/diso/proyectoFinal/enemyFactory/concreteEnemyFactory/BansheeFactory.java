@@ -25,7 +25,7 @@ public class BansheeFactory implements EnemyFactory{
 	public ArrayList<BodyPart> createEssentialBP(WeaponType weaponType) {
 		ArrayList<BodyPart> essentialBP = new ArrayList<BodyPart>();
 		//(float hitRate, float dmg)
-		essentialBP.add(new Head("Cabeza de Banshee", 40, 0f, 30f, 0f, 40, new Voice(0, 0, WeaponType.ROTTEN), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
+		essentialBP.add(new Head("Cabeza de Banshee", 40, 0f, 30f, 0f, 35, new Voice(0, 0, WeaponType.ROTTEN), new AttackBase(0f, 0f), new NormalState(), new AttackBase(0f, 0f)));
 		return essentialBP;
 	}
 
