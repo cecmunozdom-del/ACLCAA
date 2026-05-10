@@ -13,7 +13,7 @@ public class GarmrBreath extends Skills{
 	
 	@Override
 	public void applyState(Character you, Character other) {
-		other.setState(new RottenState());
+		other.getState().handle(new RottenState(), other);
 	}
 	
 	public AttackAction getBase() {

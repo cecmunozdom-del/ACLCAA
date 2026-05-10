@@ -13,7 +13,7 @@ public class ValhallaShine extends Skills{
 	
 	@Override
 	public void applyState(Character you, Character other) {
-		other.setState(new BlindState());
+		other.getState().handle(new BlindState(), other);
 	}
 	
 	public AttackAction getBase() {

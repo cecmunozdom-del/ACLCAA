@@ -14,7 +14,7 @@ public class BleedingState implements CharacterState {
 	}
 
 	@Override
-	public String StateDescription() {
+	public String stateDescription() {
 		return "está sangrando";
 	}
 	

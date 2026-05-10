@@ -15,7 +15,7 @@ public class BurnedState implements CharacterState{
 
 	}
 	@Override
-	public String StateDescription() {
+	public String stateDescription() {
 		return "está quemado";
 	}
 }
