@@ -202,7 +202,7 @@ public class GameController {
 				int num = random.nextInt(weapons.size());
 
 				player.getInventory().addWeapon(weapons.get(num));
-				System.out.println("Se ha añadido un nuevo consumible a tu inventario.");
+				System.out.println("Se ha añadido una nueva arma a tu inventario.");
 				
 			}
 				
