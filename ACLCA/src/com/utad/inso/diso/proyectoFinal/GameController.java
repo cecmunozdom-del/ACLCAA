@@ -5,6 +5,7 @@ import com.utad.inso.diso.proyectoFinal.characters.player.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
+import com.utad.inso.diso.proyectoFinal.world.concreteWorld.*;
 import com.utad.inso.diso.proyectoFinal.world.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.concreteAbstractFactory.*;
 
@@ -65,22 +66,22 @@ public class GameController {
 		//Con este switch sabemos que mundo tenemos que crear
 		switch(number) {
 			case 0:
-				this.currentWorld = new Midgard("Midgard", new AF_Midgard());
+				this.currentWorld = new Midgard("Midgard", new AF_MidgardEnemies());
 				break;
 			case 1:
-				this.currentWorld = new Muspelheim("Muspelheim", new AF_Muspelheim());
+				this.currentWorld = new Muspelheim("Muspelheim", new AF_MuspelheimEnemies());
 				break;
 			case 2:
-				this.currentWorld = new Nilfheim("Nilfheim", new AF_Nilfheim());
+				this.currentWorld = new Nilfheim("Nilfheim", new AF_NilfheimEnemies());
 				break;
 			case 3:
-				this.currentWorld = new Vanaheim("Vanaheim", new AF_Vanaheim());
+				this.currentWorld = new Vanaheim("Vanaheim", new AF_VanaheimEnemies());
 				break;
 			case 4:
-				this.currentWorld = new Alfheim("Alfheim", new AF_Alfheim());
+				this.currentWorld = new Alfheim("Alfheim", new AF_AlfheimEnemies());
 				break;
 			case 5:
-				this.currentWorld = new Helheim("Helheim", new AF_Helheim());
+				this.currentWorld = new Helheim("Helheim", new AF_HelheimEnemies());
 				break;
 			default:
 				break;
