@@ -2,6 +2,7 @@ package com.utad.inso.diso.proyectoFinal.characters.inventory;
 
 import java.util.*;
 
+import com.utad.inso.diso.proyectoFinal.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.edibles.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
@@ -11,14 +12,12 @@ public class Inventory {
 	
 	protected ArrayList<Edible> edibles;
 	protected ArrayList<PlayerWeapons> weapons;
-	//protected ArrayList<Armors> armors
 	
 	public Inventory() {
 		edibles = new ArrayList<Edible>();
 	    weapons = new ArrayList<PlayerWeapons>();
-		//armors = new ArrayList<>();
 	    
-	    sc = new Scanner (System.in);
+	    sc = GameController.getInstance().getScanner();
 	}
 	
 	public int menuInventory() {
@@ -27,9 +26,8 @@ public class Inventory {
 		
 		do {
 			System.out.println("¿Qué quieres usar?");
-			System.out.println("1 - Comestibles");
-			System.out.println("2 - Armas");
-			//System.out.println("3 - Armaduras");
+			System.out.println("1 - Comestibles. Quedan: "+edibles.size());
+			System.out.println("2 - Armas. Tienes: "+weapons.size());
 			option = sc.nextInt();
 		}while(option < 1 || option > 2);
 		
@@ -54,15 +52,6 @@ public class Inventory {
 		}
 		
 	}
-	
-	/*
-	public void showArmors() {
-		
-		System.out.println("- Armaduras -\n");
-		
-		
-	}
-	*/
 	
 	public Edible chooseEdible() {
 		

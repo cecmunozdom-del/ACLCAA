@@ -116,6 +116,7 @@ public class PlayerActionMenu {
 		//este método devuelve qué bodypart queremos atacar si tenemos un attackAction, si no devuelve el enemy tal cual
 		public Enemy chooseAffectedBP(Player player, BaseEnemy enemy) {
 			
+			//ELEGIR TIPO DE PARTES DEL CUERPO
 			setStrategy(new BodyPartsMenu()); //estrategia -> menú de body parts
 			
 			if(!(player.getPlayerAction() instanceof AttackAction)) return enemy;
@@ -124,27 +125,30 @@ public class PlayerActionMenu {
 				int selection = menuStrategy.showMenu(player);
 				ArrayList<BodyPart> selectedList = null;
 				
+				
 				switch (selection){
 					
-				case 1:
-					selectedList = enemy.getEssentialBP();
-					break;
-					
-				case 2:
-					selectedList = enemy.getMiscBP();
-					break;
-					
-				case 3:
-					selectedList = enemy.getBalanceBP();
-					break;
-					
+					case 1:
+						selectedList = enemy.getEssentialBP();
+						break;
+						
+					case 2:
+						selectedList = enemy.getMiscBP();
+						break;
+						
+					case 3:
+						selectedList = enemy.getBalanceBP();
+						break;
+						
 				}
+				
 				
 				if (selectedList == null || selectedList.isEmpty()) {
 					return enemy;
 				}
 				
 				
+				//ELEGIR QUÉ BODY PART
 				int option = 0;
 				do {
 					enemy.showBodyParts(selectedList);
