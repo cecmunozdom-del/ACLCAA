@@ -7,6 +7,9 @@ import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
 import com.utad.inso.diso.proyectoFinal.world.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.concreteAbstractFactory.*;
+
+import java.util.Scanner;
+
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 
@@ -30,25 +33,36 @@ public class GameController {
 	public void startGame() {
 		
 		int i=0;
+		playerSetUp();
+		//Bucle while que lo juega 
 		while(i<6) {
-			playerSetUp();
 			levelCreation(i);
 			playLevel();
 			i++;
 		}		
 	}
 	
+	//Método para setear todos los parametros del player al inicar la partida
 	private void playerSetUp(){
+		//Seteamos las Skills con las que empieza el Player
 		AttackAction a = new AttackBase(95, 10);
 		a = new BeastSlash(a);
 		a = new FenrirRoar(a);
 		a = new SigurdStone(a);
-		this.player = new PlayerBase("Prueba", 100, 30, 10, 10, 5, new Sword(15, 95, WeaponType.FIRE), a);
+		
+		//Escaneamos para saber el nombre
+		Scanner sc = new Scanner(System.in);
+		System.out.print("Introduce tu nombre: ");
+        String nombre = sc.nextLine();
+        //Creamos al Player
+		this.player = new PlayerBase(nombre, 100, 30, 10, 10, 5, new Sword(15, 95, WeaponType.NORMAL), a);
+		sc.close();
 	}
 	
+	//Metodo que crea el nivel
 	private void levelCreation(int number) {
 		
-		
+		//Con este switch sabemos que mundo tenemos que crear
 		switch(number) {
 			case 0:
 				this.currentWorld = new Midgard("Midgard", new AF_Midgard());
@@ -110,8 +124,9 @@ public class GameController {
 			
 			//TODO: ENEMY APPLY STATE
 			player.getState().applyState(player);
-						
-
+		}
+		if(enemy.getState() instanceof DeadState) {
+			points+=1;
 		}
 	}
 	

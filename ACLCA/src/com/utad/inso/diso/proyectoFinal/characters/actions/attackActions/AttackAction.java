@@ -1,5 +1,6 @@
 package com.utad.inso.diso.proyectoFinal.characters.actions.attackActions;
 
+import com.utad.inso.diso.proyectoFinal.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 
@@ -17,8 +18,8 @@ public abstract class AttackAction implements PlayerAction, EnemyAction{
 	}
 	
 	public void execute(Character you, Character other) {
-		// TODO Auto-generated method stub
-		you.getWeapon().attack(you, other);
+		Calculator calc = Calculator.getInstance();
+		calc.attackLogic(this, you, other);
 	}
 	
 	public abstract void printSkill();
@@ -43,9 +44,8 @@ public abstract class AttackAction implements PlayerAction, EnemyAction{
 		return this.dmg;
 	}
 	
-	public void applyState(Character other) {
+	public abstract void applyState(Character you, Character other);
 		
-	}
 	
 	public float getEffectRate() {
 		return this.effectRate;

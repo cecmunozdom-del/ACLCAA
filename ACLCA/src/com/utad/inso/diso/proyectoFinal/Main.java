@@ -18,7 +18,7 @@ public class Main {
 		
 		game.startGame();
 		
-		
+		/*
 		AttackAction a = new AttackBase(95, 10);
 		//a = new LokiCalvary(a);
 		a = new Combustion(a);
@@ -36,7 +36,7 @@ public class Main {
 		System.out.println(enemy.getCurrentHP());
 		
 		player.getPlayerAction().execute(player, enemy);
-		
+		*/
 	}
 
 }

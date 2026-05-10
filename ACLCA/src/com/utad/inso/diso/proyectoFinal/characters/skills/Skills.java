@@ -12,14 +12,11 @@ public abstract class Skills extends AttackDecorator{
 		super(base, dmg, hitRate, effectRate);
 	}
 	
-	
 	public void execute(Character you, Character other) {
 		Calculator calc = Calculator.getInstance();
 		calc.attackLogic(this, you, other);
 	}
 	
-	public void applyState(Character other) {
-		other.setState(null);
-	}
+	
 
 }

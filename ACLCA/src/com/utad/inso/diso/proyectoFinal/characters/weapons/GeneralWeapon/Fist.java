@@ -13,4 +13,5 @@ public class Fist extends PlayerWeapons{
 	public String WeaponString(){
 		return super.WeaponString()+" los puños"+"\n";
 	}
+
 }

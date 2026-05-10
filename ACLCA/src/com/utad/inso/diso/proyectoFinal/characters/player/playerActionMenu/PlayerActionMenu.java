@@ -14,7 +14,7 @@ import com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.menuS
 public class PlayerActionMenu {
 
 	private Scanner sc;
-	private MenuStrategy menuStrategy;
+	private MenuStrategy menuStrategy = new TurnMenu();;
 	
 	public PlayerActionMenu() {
 		sc = new Scanner(System.in);
@@ -25,52 +25,7 @@ public class PlayerActionMenu {
 		
 	}
 	
-	//MENÚ PARA BODYPARTS
-	//este método devuelve qué bodypart queremos atacar si tenemos un attackAction, si no devuelve el enemy tal cual
-	public Enemy chooseAffectedBP(Player player, BaseEnemy enemy) {
-		
-		setStrategy(new BodyPartsMenu()); //estrategia -> menú de body parts
-		
-		if(!(player.getPlayerAction() instanceof AttackAction)) return enemy;
-		else {
-
-			int selection = menuStrategy.showMenu(player);
-			ArrayList<BodyPart> selectedList = null;
-			
-			switch (selection){
-				
-			case 1:
-				selectedList = enemy.getEssentialBP();
-				break;
-				
-			case 2:
-				selectedList = enemy.getMiscBP();
-				break;
-				
-			case 3:
-				selectedList = enemy.getBalanceBP();
-				break;
-				
-			}
-			
-			if (selectedList == null || selectedList.isEmpty()) {
-				return enemy;
-			}
-			
-			int option = 0;
-			do {
-				enemy.showBodyParts(selectedList);
-				System.out.println("Elige: ");
-				option = sc.nextInt();
-			}while (option < 1 || option > selectedList.size());
-			
-			return selectedList.get(option - 1);
-			
-		}
-		
-	}
 	
-
 	
 	//MENÚ DE TURNO PLAYER
 	
@@ -109,24 +64,7 @@ public class PlayerActionMenu {
 	}
 	
 	
-	//MENÚ DE TIPO DE ATAQUE
-	private void attackAction(Player player) {
-		
-		System.out.println("Elegiste atacar.");
-		//se settea su ataque decorado
-		player.setPlayerAction(attackMenuLogic(player)); 
-				
-	}
-	
-	private AttackAction attackMenuLogic(Player player) {
-		
-		setStrategy(new AttackMenu()); //estrategia -> menú de tipos de ataque
-		int selection = menuStrategy.showMenu(player);
-		return player.getAttackAction().findAttack(selection);
-		
-	}
-	
-	
+	//Tipos de acciones que salen de este menú:
 	private void defenceAction(Player player) {
 		
 		System.out.println("Elegiste defenderte.");
@@ -150,5 +88,75 @@ public class PlayerActionMenu {
 		
 	}
 	
+	
+	private void attackAction(Player player) {
+		
+		System.out.println("Elegiste atacar.");
+		//se settea su ataque decorado
+		player.setPlayerAction(attackMenuLogic(player)); 
+				
+	}
+	
+	
+	
+	private AttackAction attackMenuLogic(Player player) {
+		
+		setStrategy(new AttackMenu()); //estrategia -> menú de tipos de ataque
+		int selection = menuStrategy.showMenu(player);
+		if(selection == 0) playerLogic(player); //opción de volver atrás //TODO 
+		return player.getAttackAction().findAttack(selection);
+		
+	}
+	
+	
+	
+	
+	//MENÚ PARA BODYPARTS
+		//este método devuelve qué bodypart queremos atacar si tenemos un attackAction, si no devuelve el enemy tal cual
+		public Enemy chooseAffectedBP(Player player, BaseEnemy enemy) {
+			
+			setStrategy(new BodyPartsMenu()); //estrategia -> menú de body parts
+			
+			if(!(player.getPlayerAction() instanceof AttackAction)) return enemy;
+			else {
+
+				int selection = menuStrategy.showMenu(player);
+				ArrayList<BodyPart> selectedList = null;
+				
+				switch (selection){
+					
+				case 1:
+					selectedList = enemy.getEssentialBP();
+					break;
+					
+				case 2:
+					selectedList = enemy.getMiscBP();
+					break;
+					
+				case 3:
+					selectedList = enemy.getBalanceBP();
+					break;
+					
+				}
+				
+				if (selectedList == null || selectedList.isEmpty()) {
+					return enemy;
+				}
+				
+				int option = 0;
+				do {
+					enemy.showBodyParts(selectedList);
+					System.out.println("Elige: ");
+					option = sc.nextInt();
+				}while (option < 0 || option > selectedList.size());
+				
+				if(option == 0) playerLogic(player); //opción de volver atrás
+				return selectedList.get(option - 1);
+				
+			}
+			
+		}
+		
+
 	
 }

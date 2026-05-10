@@ -16,7 +16,7 @@ public abstract class BaseEnemy extends Enemy{
 	protected ArrayList<BodyPart> essentialBP;
 	protected ArrayList<BodyPart> miscBP;
 	protected ArrayList<BodyPart> balanceBP;
-	protected EnemyBehaviour currentAttackState;
+	protected EnemyBehaviour currentAttackBehaviour;
 	protected String description;
 	protected boolean hasBalance;
 
@@ -29,7 +29,7 @@ public abstract class BaseEnemy extends Enemy{
 		this.essentialBP = essentialBP;
 		this.miscBP = miscBP;
 		this.balanceBP = balanceBP;
-		this.currentAttackState = new AgroBehaviour();
+		this.currentAttackBehaviour = new AgroBehaviour();
 		this.description = this.getEnemyDescription();
 		this.hasBalance = true;
 		
@@ -116,7 +116,7 @@ public abstract class BaseEnemy extends Enemy{
 	protected void enemyLogic() {
 		//miramos si está en el state correcto respecto a la vida
 		//cambia la variable current state y cambia la acción de las body parts
-		currentAttackState.handle(this);
+		currentAttackBehaviour.handle(this);
 		
 	}
 
@@ -162,8 +162,8 @@ public abstract class BaseEnemy extends Enemy{
 		this.balanceBP.remove(bodyPart);
 	}*/
 	
-	public void setAttackState(EnemyBehaviour attackState) {
-		this.currentAttackState = attackState;
+	public void setAttackBehaviour(EnemyBehaviour attackBehaviour) {
+		this.currentAttackBehaviour = attackBehaviour;
 	}
 	
 	public ArrayList<BodyPart> getEssentialBP(){
