@@ -8,6 +8,6 @@ public class SlimeBall extends Weapon {
 		super(dmg, hitRate, weapontype);
 	}
 	public String WeaponString(){
-		return super.WeaponString()+" una bola de slime";
+		return super.WeaponString()+" una bola de slime"+weapontype.whatType() +"\n";
 	}
 }

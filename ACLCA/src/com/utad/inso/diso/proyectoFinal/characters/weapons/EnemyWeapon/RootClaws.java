@@ -12,7 +12,7 @@ public class RootClaws extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" ramas afiladas de arbol";
+		return super.toString()+" ramas afiladas de arbol"+"\n";
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);

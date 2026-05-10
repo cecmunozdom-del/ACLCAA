@@ -11,7 +11,7 @@ public class PowerOfNature extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" una enredadera ";
+		return super.toString()+" una enredadera "+"\n";
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);

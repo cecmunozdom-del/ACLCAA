@@ -25,9 +25,13 @@ public class Wolf extends BaseEnemy{
 
 	
 	public String getEnemyDescription() {
-		return super.getEnemyDescription() + "un lobo de grandes dimensiones.Si no fuera porque has visto a los suyos desmembrar a un humano, te pensarías si domesticarlos.\n"
-				+ "Un enemigo que ataca en grupo, donde te encuentres uno prepárate para que aparezcan más.\n"
-				+ "El lobo muestra sus dientes mientras te mira fijamente, acercándose lentamente.\n";
+		return super.getEnemyDescription() + "un lobo de grandes dimensiones.\n"
+				+ "Si no fuera porque has visto a los suyos desmembrar a un humano,\n"
+				+ "te pensarías si domesticarlos.\n"
+				+ "Un enemigo que ataca en grupo, donde te encuentres\n"
+				+ "uno prepárate para que aparezcan más.\n"
+				+ "El lobo muestra sus dientes mientras te mira fijamente,\n"
+				+ "acercándose lentamente.\n";
 	}
 	
 	public void setEnemyDescription(String description) {

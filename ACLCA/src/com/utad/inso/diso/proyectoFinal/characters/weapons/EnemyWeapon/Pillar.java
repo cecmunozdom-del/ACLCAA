@@ -9,6 +9,6 @@ public class Pillar extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" un pilar descomunal";
+		return super.toString()+" un pilar descomunal"+"\n";
 	}
 }

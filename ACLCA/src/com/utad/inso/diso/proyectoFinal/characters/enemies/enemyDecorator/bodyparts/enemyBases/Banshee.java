@@ -20,9 +20,12 @@ public class Banshee extends BaseEnemy{
 		// TODO Auto-generated constructor stub
 	}
 	public String enemyDescription() {
-		return super.getEnemyDescription() + "el espírutu de una anciana vestida de luto. Su cabellera pelirroja está despeinada por un viento que no parece existir.\n"
+		return super.getEnemyDescription() + "el espírutu de una anciana vestida de luto.\n"
+				+ "Su cabellera pelirroja está despeinada por un viento que no parece existir.\n"
 				+ "Un enemigo veloz y duradero, pero no muy resistentes.\n"
-				+ "Su rostro espantoso parece captar gran parte de tu atención, junto a un tenue brillo promeniente de su pecho. Sus manos son decoradas por largas uñas.\n";	
+				+ "Su rostro espantoso parece captar gran parte de tu atención,\n"
+				+ "junto a un tenue brillo promeniente de su pecho."
+				+ "\nSus manos son decoradas por largas uñas.\n";	
 	}
 	public void setEnemyDescription(String description) {
 		this.description = description;

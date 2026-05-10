@@ -11,7 +11,7 @@ public class ElementalPower extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" un poder elemental de "; //Ver si en los state de Strategy state podemos poner el tipo
+		return super.toString()+" un poder elemental de "+weapontype.whatType() +"\n" ;
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);

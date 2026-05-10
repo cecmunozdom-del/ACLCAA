@@ -21,9 +21,12 @@ public class Elementals extends BaseEnemy{
 	}
 
 	public String getEnemyDescription() {
-		return super.getEnemyDescription() + "un espíritu guardián de este mundo. Con un aspecto indecriptible para la comprensión de un humano aparte de una composición elemental.\n "
+		return super.getEnemyDescription() + "un espíritu guardián de este mundo.\n"
+				+ "Con un aspecto indecriptible para la comprensión de un humano aparte\n"
+				+ "de una composición elemental.\n "
 				+ "\n Un enemigo temible que no parece tener ningun aspecto a su contra.\n"
-				+ "Por lo poco que puedes comprender, puedes apreciar una especie de forma semi humana, en el centro se encuentra una piedra.\n";	
+				+ "Por lo poco que puedes comprender, puedes apreciar una especie de forma\n"
+				+ "semi humana, en el centro se encuentra una piedra.\n";	
 	}
 	
 	public void setEnemyDescription(String description) {

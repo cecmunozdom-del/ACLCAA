@@ -22,9 +22,11 @@ public class LightElf extends BaseEnemy{
 	}
 
 	public String getEnemyDescription() {
-		return super.getEnemyDescription() + "un elfo alado. Una criatura de gran belleza, que cuenta con unas grandes alas.\n"
+		return super.getEnemyDescription() + "un elfo alado.\n"
+				+ "Una criatura de gran belleza, que cuenta con unas grandes alas.\n"
 				+ "Un enemigo temido por su agilidad pero debil a los ataques directos.\n"
-				+ "El elfo te apunta desde lo lejos con su arco, sus alas parecen cada vez brillar más.\n";	
+				+ "El elfo te apunta desde lo lejos con su arco,\n"
+				+ "sus alas parecen cada vez brillar más.\n";	
 	}
 	
 	public void setEnemyDescription(String description) {

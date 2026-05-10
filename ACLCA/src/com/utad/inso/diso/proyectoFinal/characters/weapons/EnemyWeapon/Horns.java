@@ -10,6 +10,6 @@ public class Horns extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" los cuernos ";
+		return super.toString()+" los cuernos "+"\n";
 	}
 }

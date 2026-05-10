@@ -21,7 +21,8 @@ public class Witch extends BaseEnemy{
 	}
 
 	public String getEnemyDescription() {
-		return super.getEnemyDescription() + "una mujer de gran belleza. La forma en la que ríe hace que te pongas en la defensiva\n"
+		return super.getEnemyDescription() + "una mujer de gran belleza.\n"
+				+ "La forma en la que ríe hace que te pongas en la defensiva\n"
 				+ "Un enemigo cuya una cualidad resaltable son sus poderes mágicos\n"
 				+ "En sus manos cuenta con varita con la punta brillante, mientras más la miras más se ríe\n";
 				

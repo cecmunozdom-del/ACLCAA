@@ -11,7 +11,7 @@ public class Claw extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" las garras";
+		return super.toString()+" las garras"+"\n";
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);

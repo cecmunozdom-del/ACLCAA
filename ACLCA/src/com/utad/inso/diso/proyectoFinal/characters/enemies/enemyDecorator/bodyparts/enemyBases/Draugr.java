@@ -20,9 +20,11 @@ public class Draugr extends BaseEnemy{
 		// TODO Auto-generated constructor stub
 	}
 	public String enemyDescription() {
-		return super.getEnemyDescription() + "un guerrero caído. El olor a putrefacción es nauseabundo así como su aspecto.\n "
+		return super.getEnemyDescription() + "un guerrero caído.\n"
+				+ "El olor a putrefacción es nauseabundo así como su aspecto.\n "
 				+ "Un enemigo de fuerza sobre humana, aunque lentos y no muy resistentes.\n"
-				+ "Ante la apariencia descompuesta del Draugr, puedes observar cómo su hinchado brazo derecho sujeta una espada.\n";
+				+ "Ante la apariencia descompuesta del Draugr, puedes observar cómo su\n"
+				+ "hinchado brazo derecho sujeta una espada.\n";
 	}
 	public void setEnemyDescription(String description) {
 		this.description = description;

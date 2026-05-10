@@ -11,7 +11,7 @@ public class Voice extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" un terrible grito ";
+		return super.toString()+" un terrible grito "+"\n";
 	}
 	
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {

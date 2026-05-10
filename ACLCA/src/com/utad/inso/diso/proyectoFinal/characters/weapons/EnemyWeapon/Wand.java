@@ -11,7 +11,7 @@ public class Wand extends Weapon{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" una varita mágica ";
+		return super.toString()+" una varita mágica con poderes "+weapontype.whatType() +"\n";
 	}
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
 		other.setState(weaponApplyState);

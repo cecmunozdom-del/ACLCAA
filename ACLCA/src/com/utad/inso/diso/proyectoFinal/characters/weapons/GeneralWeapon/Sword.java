@@ -13,7 +13,7 @@ public class Sword extends PlayerWeapons{
 	}
 	
 	public String WeaponString(){
-		return super.toString()+" una afilada espada " + weapontype.whatType();
+		return super.toString()+" una afilada espada " + weapontype.whatType() +"\n";
 	}
 	
 	public void weaponApplyState(Character other, CharacterState weaponApplyState) {
