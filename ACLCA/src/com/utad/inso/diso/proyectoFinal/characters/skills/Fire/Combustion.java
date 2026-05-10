@@ -13,13 +13,13 @@ public class Combustion extends Skills{
 	}
 	
 	@Override
-	public void execute(Character you, Character other, CharacterState state) {
+	public void execute(Character you, Character other) {
 		Calculator calc = Calculator.getInstance();
 		calc.attackLogic(base, you, other);
 	}
 	
 	public void applyState(Character you, Character other) {
-		super.execute(you, other, new FrozenState());
+		super.execute(you, other, new BurnedState());
 	}
 	
 	public AttackAction getBase() {

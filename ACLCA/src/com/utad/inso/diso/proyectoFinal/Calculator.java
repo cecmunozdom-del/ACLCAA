@@ -21,25 +21,36 @@ public class Calculator {
 		return instance;
 	}
 	
-	public void attackLogic (AttackAction attack, Character you, Character other) {
-	Random random = new Random();
+	//solo devuelve true si el ataque se ha acertado y el otro no lo ha esquivado
+	public boolean attackLogic (AttackAction attack, Character you, Character other) {
+		Random random = new Random();
+			
+		float hitChance;
 		
-	if(random.nextInt(100) > attack.getHitRate() * you.getWeapon().getHitRate()) {
-		//TODO observable???
-		System.out.println(you.getName() + " ha fallado el ataque...");
-		return;
-	}
-
-	if (random.nextInt(100) < other.getDodgeChance()) {
-		System.out.println("¡¡¡" + other.getName() + " ha esquivado el ataque!!!");
-		return;	
-	}
+		if(attack instanceof AttackBase) hitChance = you.getWeapon().getHitRate();
+		else hitChance = attack.getHitRate();
+		
+		if(random.nextInt(100) >  hitChance) {
+			System.out.println(you.getName() + " ha fallado el ataque...");
+			return false;
+		}else {
+			System.out.println(you.getName() + " ha acertado el ataque! Dmg: " +attack.getDmg());
+		}
 	
-	if (random.nextInt(100) < attack.getEffectRate()) {
-		attack.applyState(you, other);
-	}
-		other.takeDmg(attack.getDmg() / other.getDef());
+		if (random.nextInt(100) < other.getDodgeChance()) {
+			System.out.println("¡¡¡" + other.getName() + " ha esquivado el ataque!!!");
+			return false;	
+		}else {
+			System.out.println("¡¡¡" + other.getName() + " no ha podido esquivar el ataque!!!");
+		}
 		
+		if (random.nextInt(100) < attack.getEffectRate()) {
+			attack.applyState(you, other);
+		}
+			other.takeDmg(attack.getDmg() / other.getDef());
+			
+		return true;
+			
 	}
 	
 	public AttackAction chooseAttack(AttackAction attacks) {

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackBase;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.NormalState;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.Enemy;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.BodyPart;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.enemyBases.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.normal.*;
@@ -41,7 +42,7 @@ public class ElementalFactory implements EnemyFactory{
 	}
 
 	@Override
-	public Enemy createEnemy() {
+	public BaseEnemy createEnemy() {
 		return new Elementals("Elemenetal ", 120, 0f, 60f, 10f, 10, this.createWeapon(), new AttackBase(0f, 0f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
 	}
 }

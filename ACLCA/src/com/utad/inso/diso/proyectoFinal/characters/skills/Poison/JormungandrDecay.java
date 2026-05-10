@@ -1,4 +1,4 @@
-package com.utad.inso.diso.proyectoFinal.characters.skills.Fire;
+package com.utad.inso.diso.proyectoFinal.characters.skills.Poison;
 
 import com.utad.inso.diso.proyectoFinal.Calculator;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackAction;
@@ -6,9 +6,9 @@ import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Skills;
 
-public class FlamesOfHelhaim extends Skills{
+public class JormungandrDecay extends Skills{
 
-	public FlamesOfHelhaim(AttackAction base, float dmg, float hitRate, float effectRate) {
+	public JormungandrDecay(AttackAction base, float dmg, float hitRate, float effectRate) {
 		super(base, dmg, hitRate, effectRate);
 	}
 	
@@ -19,17 +19,16 @@ public class FlamesOfHelhaim extends Skills{
 	}
 	
 	public void applyState(Character you, Character other) {
-		super.execute(you, other, new BurnedState());
+		super.execute(you, other, new PoisonState());
 	}
 	
 	public AttackAction getBase() {
 		return this.base;
 	}
-	
 
 }
 
 //Tier 3
-//dmg: 100
-//hitRate 75
-//effectRate 80
+//dmg: 85
+//hitRate 95
+//effectRate 100

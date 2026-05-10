@@ -6,6 +6,7 @@ import com.utad.inso.diso.proyectoFinal.characters.actions.DefenseAction;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.enemyBases.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.normal.*;
@@ -47,7 +48,7 @@ public class HelFactory implements EnemyFactory{
 	}
 
 	@Override
-	public Enemy createEnemy() {
+	public BaseEnemy createEnemy() {
 		//(String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon,
 		//EnemyAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
 		//ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP)

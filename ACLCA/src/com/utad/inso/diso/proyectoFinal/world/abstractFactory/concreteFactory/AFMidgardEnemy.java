@@ -20,10 +20,11 @@ public class AFMidgardEnemy implements AbstractFactoryEnemy{
 	//CombatAction action, CharacterState currentState, ArrayList<BodyPart> essentialBP,
 	//ArrayList<BodyPart> miscBP, ArrayList<BodyPart> balanceBP, String descripction) 
 
+	/*
 	@Override
-	public ArrayList<Enemy> createWorldEnemyList() {
+	public ArrayList<BaseEnemy> createWorldEnemyList() {
 		Random rand = new Random();
-		ArrayList<Enemy> enemyList = new ArrayList<Enemy>();
+		ArrayList<BaseEnemy> enemyList = new ArrayList<BaseEnemy>();
 		for(int i = 0; i < TAM; i++) {
 			if(i == TAM - 1) {
 				//String name, int maxHp, float dmg, float def, float agility, int dodgeChance, Weapon weapon, Action action,
@@ -34,6 +35,6 @@ public class AFMidgardEnemy implements AbstractFactoryEnemy{
 			}
 		}
 		return enemyList;
-	}
+	}*/
 
 }

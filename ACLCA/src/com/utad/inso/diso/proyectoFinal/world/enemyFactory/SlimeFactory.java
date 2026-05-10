@@ -5,6 +5,7 @@ import java.util.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.enemyBases.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
@@ -36,7 +37,7 @@ public class SlimeFactory implements EnemyFactory{
 	}
 
 	@Override
-	public Enemy createEnemy() {
+	public BaseEnemy createEnemy() {
 		return new Slime("Slime verde", 30, 5f, 5f, 20f, 5, this.createWeapon(), new AttackBase(100f, 5f), null, new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
 	}
 

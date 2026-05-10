@@ -3,6 +3,7 @@ package com.utad.inso.diso.proyectoFinal.world.enemyFactory;
 import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
@@ -14,5 +15,5 @@ public interface EnemyFactory {
 	public ArrayList<BodyPart> createEssentialBP();
 	public ArrayList<BodyPart> createMiscBP();
 	public ArrayList<BodyPart> createBalanceBP();
-	public Enemy createEnemy();
+	public BaseEnemy createEnemy();
 }

@@ -4,6 +4,8 @@ import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 
@@ -20,6 +22,19 @@ public class PlayerActionMenu {
 	public void playerLogic(Player player) {
 		int selection = menuSelection();
 		menuLogic(selection, player);
+	}
+	
+	//este método devuelve qué bodypart queremos atacar si tenemos un attackAction, si no devuelve el enemy tal cual
+	public Enemy chooseAffectedBP(Player player, BaseEnemy enemy) {
+		
+		if(!(player.getPlayerAction() instanceof AttackAction)) return enemy;
+		else {
+			//TODO: hacer menu para que se puedan elegir las bodyparts
+			//que primero se elija el tipo de bodypart, luego se muestren los arrays y se elija de ahí
+			//se devuelve lo que se elija
+			return enemy;
+		}
+		
 	}
 	
 	private int menuSelection() {

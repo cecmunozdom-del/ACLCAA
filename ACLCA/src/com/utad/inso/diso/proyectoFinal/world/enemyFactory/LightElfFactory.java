@@ -6,6 +6,7 @@ import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.AttackBase;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.NormalState;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.Enemy;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.enemyBases.LightElf;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.normal.*;
@@ -43,7 +44,7 @@ public class LightElfFactory implements EnemyFactory{
 	}
 	
 	@Override
-	public Enemy createEnemy() {
+	public BaseEnemy createEnemy() {
 		return new LightElf("Elfo deslumbrante", 50, 0f, 20f, 30f, 30, this.createWeapon(), new AttackBase(100f, 5f), new DefenseAction(), new NormalState(), this.createEssentialBP(), this.createMiscBP(), this.createBalanceBP());
 	}
 

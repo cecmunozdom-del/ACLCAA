@@ -14,7 +14,7 @@ public abstract class Skills extends AttackDecorator{
 	}
 	
 	
-	public void execute(Character you, Character other, CharacterState state) {
+	public void execute(Character you, Character other) {
 		Random random = new Random();
 		
 		if(random.nextInt(100) > hitRate) {

@@ -4,6 +4,7 @@ import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.character.Character;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
+import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.Weapon;
@@ -15,7 +16,7 @@ public abstract class Player extends Character {
 		super(name, maxHp, dmg, def, agility, dodgeChance, weapon, attackAction);
 	}
 	
-	public void playerTurn(Enemy enemy) {
+	public void playerTurn(BaseEnemy enemy) {
 		this.getMenu().playerLogic(this);
 		//se le pasa el player con los decorators que tenga desde el que se llame este
 		this.getPlayerAction().execute(this, enemy);
