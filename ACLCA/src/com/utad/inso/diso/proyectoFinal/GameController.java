@@ -30,7 +30,7 @@ public class GameController {
 	//singleton
 	private static GameController gameController;
 	private Scanner sc;
-	private Player player;
+	private Player player, playerAux;
 	private World currentWorld;
 	private int points;
 	
@@ -189,7 +189,10 @@ public class GameController {
 				player = player.removeDecoration(player.findPos());
 			player.tickDecorator();
 			
+			playerAux = player; //se copia el player como esté
 			player.playerTurn(enemy);
+			player = playerAux; //playerAux es una variable temporal que permite poner Decorators al player con los execute
+			
 			try {
 				Thread.sleep(1000);
 			} catch (InterruptedException e) {
@@ -255,8 +258,7 @@ public class GameController {
 	
 	public  <T extends PlayerDecorator> void decoratePlayer(Class<T> decorator) {
 		try {
-			this.player = decorator.getConstructor(Player.class).newInstance(this.player);
-			System.out.println(player.getClass());
+			this.playerAux = decorator.getConstructor(Player.class).newInstance(this.player);
 		} catch (InstantiationException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -278,30 +280,6 @@ public class GameController {
 		}
 	}
 	
-	public  <T extends PlayerDecorator> void decoratePlayer(Class<T> decorator) {
-		try {
-			this.player = decorator.getConstructor(Player.class).newInstance(this.player);
-			System.out.println(player.getClass());
-		} catch (InstantiationException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (IllegalAccessException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (IllegalArgumentException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (InvocationTargetException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (NoSuchMethodException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (SecurityException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-	}
 	
 	public int getPoints() {
 		return this.points;
