@@ -28,3 +28,8 @@ public class ScarletAeonia extends Skills{
 	
 
 }
+
+//Tier 3
+//dmg: 120
+//hitRate 50
+//effectRate 90

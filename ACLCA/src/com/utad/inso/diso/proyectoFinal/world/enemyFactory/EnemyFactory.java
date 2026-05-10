@@ -2,8 +2,6 @@ package com.utad.inso.diso.proyectoFinal.world.enemyFactory;
 
 import java.util.*;
 
-import com.utad.inso.diso.proyectoFinal.characters.actions.*;
-import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;

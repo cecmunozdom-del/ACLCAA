@@ -28,3 +28,8 @@ public class LokiCalvary extends Skills{
 	
 
 }
+
+//Tier 3
+//dmg: 90
+//hitRate 75
+//effectRate 30

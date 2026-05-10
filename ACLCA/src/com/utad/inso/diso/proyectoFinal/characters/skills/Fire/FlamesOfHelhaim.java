@@ -28,3 +28,8 @@ public class FlamesOfHelhaim extends Skills{
 	
 
 }
+
+//Tier 3
+//dmg: 100
+//hitRate 75
+//effectRate 80

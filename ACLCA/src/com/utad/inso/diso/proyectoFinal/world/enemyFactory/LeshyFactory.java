@@ -10,7 +10,6 @@ import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodypa
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.EnemyWeapon.*;
-import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
 
 public class LeshyFactory implements EnemyFactory{
 

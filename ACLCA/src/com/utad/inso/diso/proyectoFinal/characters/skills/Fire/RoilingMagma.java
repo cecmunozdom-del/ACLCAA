@@ -27,3 +27,8 @@ public class RoilingMagma extends Skills{
 	}
 
 }
+
+//Tier 2
+//dmg: 40
+//hitRate 95
+//effectRate 80

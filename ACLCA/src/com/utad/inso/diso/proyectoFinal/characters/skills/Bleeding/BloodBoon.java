@@ -28,3 +28,9 @@ public class BloodBoon extends Skills{
 	
 
 }
+
+
+//Tier 1
+//dmg: 15
+//hitRate 98
+//effectRate 80

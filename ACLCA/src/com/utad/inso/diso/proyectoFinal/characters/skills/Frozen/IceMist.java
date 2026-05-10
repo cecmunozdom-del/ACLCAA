@@ -27,3 +27,8 @@ public class IceMist extends Skills{
 	}
 
 }
+
+//Tier 1
+//dmg: 10
+//hitRate 98
+//effectRate 90

@@ -28,3 +28,7 @@ public class BeastSlash extends Skills{
 	
 
 }
+
+//Tier 1
+//dmg: 30
+//hitRate 90

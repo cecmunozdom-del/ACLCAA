@@ -28,3 +28,8 @@ public class LightBeam extends Skills{
 	
 
 }
+
+//Tier 1
+//dmg: 15
+//hitRate 85
+//effectRate 100

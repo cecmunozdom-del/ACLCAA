@@ -27,3 +27,8 @@ public class JörmungandrDecay extends Skills{
 	}
 
 }
+
+//Tier 3
+//dmg: 85
+//hitRate 95
+//effectRate 100

@@ -28,3 +28,7 @@ public class CorpsePiler extends Skills{
 	
 
 }
+//Tier 2
+//dmg: 30
+//hitRate 95
+//effectRate 60

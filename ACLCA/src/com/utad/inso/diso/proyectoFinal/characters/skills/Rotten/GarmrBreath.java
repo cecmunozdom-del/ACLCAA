@@ -28,3 +28,8 @@ public class GarmrBreath extends Skills{
 	
 
 }
+
+//Tier 2
+//dmg: 37
+//hitRate 98
+//effectRate 90

@@ -28,3 +28,8 @@ public class Combustion extends Skills{
 	
 
 }
+
+//Tier 1
+//dmg: 25
+//hitRate 95
+//effectRate 80

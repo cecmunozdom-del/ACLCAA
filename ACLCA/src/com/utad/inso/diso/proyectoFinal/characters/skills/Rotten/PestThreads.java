@@ -28,3 +28,9 @@ public class PestThreads extends Skills{
 	
 
 }
+
+
+//Tier 1
+//dmg: 30
+//hitRate 85
+//effectRate 40

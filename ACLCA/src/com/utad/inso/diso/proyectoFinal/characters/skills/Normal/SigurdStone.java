@@ -28,3 +28,7 @@ public class SigurdStone extends Skills{
 	
 
 }
+
+//Tier 2
+//dmg: 80
+//hitRate 65

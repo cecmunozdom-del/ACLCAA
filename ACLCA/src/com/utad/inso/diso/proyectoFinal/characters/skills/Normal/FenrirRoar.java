@@ -28,3 +28,7 @@ public class FenrirRoar extends Skills{
 	
 
 }
+
+//Tier 3
+//dmg: 180
+//hitRate 50

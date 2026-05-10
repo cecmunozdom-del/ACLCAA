@@ -28,3 +28,8 @@ public class MimirWell extends Skills{
 	
 
 }
+
+//Tier 2
+//dmg: 35
+//hitRate 97
+//effectRate 100

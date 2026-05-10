@@ -28,3 +28,8 @@ public class ValhallaShine extends Skills{
 	
 
 }
+
+//Tier 3
+//dmg: 110
+//hitRate 70
+//effectRate 100
