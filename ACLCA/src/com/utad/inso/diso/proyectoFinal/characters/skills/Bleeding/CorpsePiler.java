@@ -13,7 +13,7 @@ public class CorpsePiler extends Skills{
 	
 	@Override
 	public void applyState(Character you, Character other) {
-		other.setState(new BleedingState());
+		other.getState().handle(new BleedingState(), other);
 	}
 	
 	public AttackAction getBase() {

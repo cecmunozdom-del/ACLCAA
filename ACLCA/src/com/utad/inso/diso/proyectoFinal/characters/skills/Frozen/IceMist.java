@@ -13,7 +13,7 @@ public class IceMist extends Skills{
 	
 	@Override
 	public void applyState(Character you, Character other) {
-		other.setState(new FrozenState());
+		other.getState().handle(new FrozenState(), other);
 	}
 	
 	public AttackAction getBase() {

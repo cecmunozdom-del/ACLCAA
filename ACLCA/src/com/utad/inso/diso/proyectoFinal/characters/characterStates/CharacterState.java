@@ -7,5 +7,5 @@ public interface CharacterState {
 	public void handle(CharacterState state, Character you);
 	//Para que te de el efecto
 	public void applyState(Character affected);
-	public String StateDescription();
+	public String stateDescription();
 }
