@@ -5,6 +5,7 @@ import java.util.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Poison.*;
+import com.utad.inso.diso.proyectoFinal.characters.skills.Rotten.PestThreads;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.enemyFactory.concreteEnemyFactory.*;
 import com.utad.inso.diso.proyectoFinal.world.concreteWorld.abstractFactoryEnemies.*;
@@ -21,7 +22,7 @@ public class AF_VanaheimEnemies extends AbstractFactoryEnemies{
 			if(i == TAM - 1) {
 				this.factory = new LeshyFactory();
 				baseEnemy = factory.createEnemy(WeaponType.POISON);
-				baseEnemy.setAttackAction(new GasSecrete(baseEnemy.getAttackAction()));
+				baseEnemy.setAttackAction(new PestThreads(baseEnemy.getAttackAction()));
 				baseEnemy.setAttackAction(new JormungandrDecay(baseEnemy.getAttackAction()));
 				baseEnemy.setAttackAction(new PoisonMist(baseEnemy.getAttackAction()));
 				baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
@@ -41,8 +42,7 @@ public class AF_VanaheimEnemies extends AbstractFactoryEnemies{
 					this.factory = new TrollFactory();
 					baseEnemy = factory.createEnemy(WeaponType.POISON);
 					baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new GasSecrete(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new JormungandrDecay(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}
@@ -50,8 +50,6 @@ public class AF_VanaheimEnemies extends AbstractFactoryEnemies{
 					this.factory = new DraugrFactory();
 					baseEnemy = factory.createEnemy(WeaponType.POISON);
 					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new PoisonMist(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new JormungandrDecay(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}

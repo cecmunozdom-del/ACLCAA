@@ -23,7 +23,7 @@ public class AF_NilfheimEnemies extends AbstractFactoryEnemies{
 			if(i == TAM - 1) {
 				this.factory = new ElementalFactory();
 				baseEnemy = factory.createEnemy(WeaponType.ICE);
-				baseEnemy.setAttackAction(new IceAge(baseEnemy.getAttackAction()));
+				baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction()));
 				baseEnemy.setAttackAction(new IceMist(baseEnemy.getAttackAction()));
 				baseEnemy.setAttackAction(new IceStorm(baseEnemy.getAttackAction()));
 				baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
@@ -41,8 +41,6 @@ public class AF_NilfheimEnemies extends AbstractFactoryEnemies{
 					this.factory = new DraugrFactory();
 					baseEnemy = factory.createEnemy(WeaponType.ICE);
 					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new IceMist(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new IceAge(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}
@@ -50,8 +48,7 @@ public class AF_NilfheimEnemies extends AbstractFactoryEnemies{
 					this.factory = new TrollFactory();
 					baseEnemy = factory.createEnemy(WeaponType.ICE);
 					baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new IceStorm(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new IceAge(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}

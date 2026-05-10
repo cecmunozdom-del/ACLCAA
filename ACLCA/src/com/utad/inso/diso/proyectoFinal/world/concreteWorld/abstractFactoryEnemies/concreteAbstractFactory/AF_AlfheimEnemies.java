@@ -32,8 +32,7 @@ public class AF_AlfheimEnemies extends AbstractFactoryEnemies{
 					this.factory = new TrollFactory();
 					baseEnemy = factory.createEnemy(WeaponType.LIGHT);
 					baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new LightBeam(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new ValhallaShine(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}
@@ -41,8 +40,6 @@ public class AF_AlfheimEnemies extends AbstractFactoryEnemies{
 					this.factory = new DraugrFactory();
 					baseEnemy = factory.createEnemy(WeaponType.LIGHT);
 					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new LightBeam(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new ValhallaShine(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}

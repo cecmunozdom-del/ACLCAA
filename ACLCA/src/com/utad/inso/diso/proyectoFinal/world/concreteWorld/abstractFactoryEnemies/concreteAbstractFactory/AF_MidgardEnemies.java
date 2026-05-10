@@ -23,9 +23,7 @@ public class AF_MidgardEnemies extends AbstractFactoryEnemies{
 			if(i == TAM - 1) {
 				this.factory = new TrollFactory();
 				baseEnemy = factory.createEnemy(WeaponType.NORMAL);
-				baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction()));
-				baseEnemy.setAttackAction(new CorpsePiler(baseEnemy.getAttackAction()));
-				baseEnemy.setAttackAction(new LokiCalvary(baseEnemy.getAttackAction()));
+				baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
 				baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 				enemyList.add(baseEnemy);
 			}else {
@@ -33,17 +31,13 @@ public class AF_MidgardEnemies extends AbstractFactoryEnemies{
 				if(numRandom == 0 || numRandom == 1) {
 					this.factory = new WolfFactory();
 					baseEnemy = factory.createEnemy(WeaponType.NORMAL);
-					baseEnemy.setAttackAction(new FenrirRoar(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
 					baseEnemy.setAttackAction(new BloodBoon(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}else {
 					this.factory = new DraugrFactory();
 					baseEnemy = factory.createEnemy(WeaponType.NORMAL);
-					baseEnemy.setAttackAction(new BloodBoon(baseEnemy.getAttackAction()));
 					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new LokiCalvary(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}

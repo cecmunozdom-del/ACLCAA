@@ -24,7 +24,7 @@ public class AF_MuspelheimEnemies extends AbstractFactoryEnemies{
 				this.factory = new ElementalFactory();
 				baseEnemy = factory.createEnemy(WeaponType.FIRE);
 				baseEnemy.setAttackAction(new Combustion(baseEnemy.getAttackAction()));
-				baseEnemy.setAttackAction(new FlamesOfHelheim(baseEnemy.getAttackAction()));
+				baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction()));
 				baseEnemy.setAttackAction(new RoilingMagma(baseEnemy.getAttackAction()));
 				baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 				enemyList.add(baseEnemy);
@@ -41,8 +41,6 @@ public class AF_MuspelheimEnemies extends AbstractFactoryEnemies{
 					this.factory = new DraugrFactory();
 					baseEnemy = factory.createEnemy(WeaponType.FIRE);
 					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new Combustion(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new FlamesOfHelheim(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}
@@ -50,8 +48,7 @@ public class AF_MuspelheimEnemies extends AbstractFactoryEnemies{
 					this.factory = new TrollFactory();
 					baseEnemy = factory.createEnemy(WeaponType.FIRE);
 					baseEnemy.setAttackAction(new SigurdStone(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new Combustion(baseEnemy.getAttackAction()));
-					baseEnemy.setAttackAction(new FlamesOfHelheim(baseEnemy.getAttackAction()));
+					baseEnemy.setAttackAction(new BeastSlash(baseEnemy.getAttackAction()));
 					baseEnemy.setEnemyAction(baseEnemy.getAttackAction());
 					enemyList.add(baseEnemy);
 				}
