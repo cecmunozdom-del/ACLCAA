@@ -1,13 +1,9 @@
 package com.utad.inso.diso.proyectoFinal.characters.player;
 
-import java.util.*;
-
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
-import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
-import com.utad.inso.diso.proyectoFinal.characters.inventory.edibles.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
