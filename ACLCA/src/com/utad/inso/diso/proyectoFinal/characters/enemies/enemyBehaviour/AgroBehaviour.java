@@ -22,7 +22,6 @@ public class AgroBehaviour implements EnemyBehaviour{
 		
 		for(BodyPart mbp : base.getMiscBP()) {
 			mbp.setEnemyAction(calc.chooseAttack(base.getAttackAction()));
-			System.out.println(mbp.getEnemyAction());
 		}
 		
 		for(BodyPart ebp : base.getEssentialBP()) {
