@@ -51,6 +51,8 @@ public abstract class BaseEnemy extends Enemy{
 			enemyLogic();
 			bodyPartExecute(other);
 		}
+		if(!hasBalance)
+			System.out.println(this.getName() + " perdio el equilibrio");
 	}
 	
 	
@@ -79,6 +81,7 @@ public abstract class BaseEnemy extends Enemy{
 				ebp.setDodge(5);
 			}
 			hasBalance = false;
+			;
 		}
 		
 	}
