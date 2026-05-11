@@ -1,7 +1,5 @@
 package com.utad.inso.diso.proyectoFinal.characters.player;
 
-import java.util.*;
-
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 import com.utad.inso.diso.proyectoFinal.characters.inventory.*;

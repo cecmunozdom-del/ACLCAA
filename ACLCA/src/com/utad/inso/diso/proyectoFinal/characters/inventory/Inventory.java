@@ -3,7 +3,6 @@ package com.utad.inso.diso.proyectoFinal.characters.inventory;
 import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.*;
-import com.utad.inso.diso.proyectoFinal.characters.inventory.edibles.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 
 public class Inventory {

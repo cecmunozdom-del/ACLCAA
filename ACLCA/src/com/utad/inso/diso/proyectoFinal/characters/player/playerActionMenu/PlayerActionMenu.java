@@ -8,7 +8,6 @@ import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.*;
 import com.utad.inso.diso.proyectoFinal.characters.enemies.enemyDecorator.bodyparts.*;
-import com.utad.inso.diso.proyectoFinal.characters.inventory.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.*;
 import com.utad.inso.diso.proyectoFinal.characters.player.playerActionMenu.menuStrategy.*;
 

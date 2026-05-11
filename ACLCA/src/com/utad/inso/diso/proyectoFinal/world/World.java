@@ -9,13 +9,11 @@ public abstract class World {
 	
 	//Atributos
 	private String name;
-	private AbstractFactoryEnemies factory;
 	private ArrayList<BaseEnemy> enemyList;
 	
 	//Constructores
 	public World(String name, AbstractFactoryEnemies factory) {
 		this.name = name;
-		this.factory = factory;
 		this.enemyList = factory.createWorldEnemyList();
 	}
 	

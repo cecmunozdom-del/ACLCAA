@@ -8,7 +8,6 @@ import com.utad.inso.diso.proyectoFinal.characters.skills.Bleeding.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Fire.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Frozen.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Light.*;
-import com.utad.inso.diso.proyectoFinal.characters.skills.Normal.*;
 import com.utad.inso.diso.proyectoFinal.characters.skills.Poison.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.*;
 import com.utad.inso.diso.proyectoFinal.characters.weapons.GeneralWeapon.*;
@@ -20,7 +19,6 @@ import java.lang.reflect.*;
 import java.util.*;
 
 import com.utad.inso.diso.proyectoFinal.characters.actions.*;
-import com.utad.inso.diso.proyectoFinal.characters.actions.attackActions.*;
 import com.utad.inso.diso.proyectoFinal.characters.characterStates.*;
 
 public class GameController {

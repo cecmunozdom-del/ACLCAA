@@ -1,11 +1,5 @@
 package com.utad.inso.diso.proyectoFinal.characters.weapons;
 
-import java.util.*;
-
-import com.utad.inso.diso.proyectoFinal.*;
-import com.utad.inso.diso.proyectoFinal.characters.character.Character;
-import com.utad.inso.diso.proyectoFinal.characters.characterStates.CharacterState;
-
 public abstract class Weapon {
 	
 	protected float dmg;
