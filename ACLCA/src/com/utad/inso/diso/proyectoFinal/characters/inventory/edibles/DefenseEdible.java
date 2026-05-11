@@ -12,6 +12,10 @@ public class DefenseEdible extends Edible {
 	public void applyEffect(Player player) {
 		GameController.getInstance().decoratePlayer(DefenseDecorator.class);
 	}
+	
+	public String toString() {
+		return "Consumible de defensa";
+	}
 
 	
 }

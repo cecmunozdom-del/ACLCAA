@@ -13,5 +13,9 @@ public class StrengthEdible extends Edible {
 		GameController.getInstance().decoratePlayer(StrengthDecorator.class);
 	}
 	
+	public String toString() {
+		return "Consumible de fuerza";
+	}
+	
 	
 }

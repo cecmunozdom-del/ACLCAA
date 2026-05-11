@@ -52,7 +52,7 @@ public abstract class BaseEnemy extends Enemy{
 			bodyPartExecute(other);
 		}
 		if(!hasBalance)
-			System.out.println(this.getName() + " perdio el equilibrio");
+			System.out.println(this.getName() + " perdió el equilibrio");
 	}
 	
 	

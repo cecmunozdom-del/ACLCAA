@@ -48,7 +48,7 @@ public class PlayerSetUp {
 		}
         
         System.out.println("Elige el arma: ");
-        System.out.println("1. Espada\n 2.Arco \n 3.Daga \n 4.Puños");
+        System.out.println("1. Espada\n2. Arco \n3. Daga \n4. Puños");
         int opcion = sc.nextInt();
         Weapon weapon;
         switch (opcion) {

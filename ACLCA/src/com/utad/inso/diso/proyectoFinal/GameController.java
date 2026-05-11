@@ -128,8 +128,15 @@ public class GameController {
 		
 		System.out.println("Te enfrentas a "+ enemy.getName());
 		
+		try {
+			Thread.sleep(1000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		
 		//si el enemigo tiene más agilidad, empieza el
 		if(enemy.getAgility() > player.getAgility()) {
+			System.out.println("El enemigo es más rápido que tú!");
 			enemy.enemyTurn(player);
 		}
 		
@@ -171,7 +178,20 @@ public class GameController {
 		if(enemy.getState() instanceof DeadState) {
 			points+=1;
 			System.out.println(enemy.getName()+" ha sido derrotado\n");
+			
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+			
 			System.out.println("Parece que ha soltado algo... Lo recoges.");
+			
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
 			
 			int chance = random.nextInt(2);
 			
@@ -204,6 +224,12 @@ public class GameController {
 				player.getInventory().addWeapon(weapons.get(num));
 				System.out.println("Se ha añadido una nueva arma a tu inventario.");
 				
+			}
+			
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
 			}
 				
 		}

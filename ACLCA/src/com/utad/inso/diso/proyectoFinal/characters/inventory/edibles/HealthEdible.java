@@ -13,6 +13,10 @@ public class HealthEdible extends Edible {
 		GameController.getInstance().decoratePlayer(HealthDecorator.class);
 	}
 	
+	public String toString() {
+		return "Consumible de vida";
+	}
+	
 	
 	
 }

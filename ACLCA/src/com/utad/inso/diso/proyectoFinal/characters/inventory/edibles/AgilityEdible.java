@@ -13,5 +13,9 @@ public class AgilityEdible extends Edible {
 		GameController.getInstance().decoratePlayer(AgilityDecorator.class);
 	}
 	
+	public String toString() {
+		return "Consumible de agilidad";
+	}
+	
 
 }

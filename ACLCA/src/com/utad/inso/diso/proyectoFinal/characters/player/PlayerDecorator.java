@@ -26,10 +26,6 @@ public abstract class PlayerDecorator extends Player {
         this.player = player;
     }
 	
-	public void showStats() {
-		this.player.showStats();
-	}
-	
 	@Override
 	public Player tickDecorator() {
 		

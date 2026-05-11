@@ -93,15 +93,5 @@ public class PlayerBase extends Player {
 	}
 
 
-	@Override
-	public void showStats() {
-		System.out.println("\n\t\t Estadísticas de "+ name);
-		System.out.println("\t -Vida actual: " + currentHp);
-		System.out.println("\t -Daño: " + dmg);
-		System.out.println("\t -Defensa " + def);
-		System.out.println("\t -Agilidad: " + agility);
-		System.out.println("\t -Posibiliad de esquive: " + dodgeChance);
-		System.out.println("\t -Arma: " + weapon.WeaponGetName());
-	}
 	
 }
